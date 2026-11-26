@@ -196,11 +196,11 @@ export function ProductsPageView() {
                           {cat.badge}
                         </div>
 
-                        <h3 className="font-sans text-xl sm:text-2xl font-normal text-white group-hover:text-brand-accent transition-colors mb-2 tracking-tight">
+                        <h3 className="font-sans text-lg sm:text-xl font-medium text-white group-hover:text-brand-accent transition-colors mb-2 tracking-tight">
                           {cat.title}
                         </h3>
 
-                        <p className="font-sans text-sm sm:text-[15.5px] text-white/70 leading-[1.65] mb-5">
+                        <p className="font-sans text-base text-[#5a5a5a] dark:text-[#a2a2a1] leading-relaxed mb-5">
                           {cat.description}
                         </p>
                       </div>

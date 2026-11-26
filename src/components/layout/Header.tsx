@@ -183,7 +183,7 @@ export function Header() {
                     <option value="hero2" className={isDark ? "bg-neutral-900 text-white" : "bg-white text-neutral-900"}>Hero 2</option>
                   </select>
                 </div>
-              ) : pathname === "/work" || pathname === "/products" ? (
+              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" ? (
                 <Link
                   href="/"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -200,6 +200,25 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   >
                     HOME
+                  </span>
+                </Link>
+              ) : pathname.startsWith("/services/") ? (
+                <Link
+                  href="/services"
+                  className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
+                  style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                >
+                  <span
+                    className="font-bold transition-transform duration-300 group-hover:-translate-x-0.5"
+                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                  >
+                    ←
+                  </span>
+                  <span
+                    className="text-xs sm:text-sm font-semibold tracking-wider transition-colors"
+                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                  >
+                    ALL SERVICES
                   </span>
                 </Link>
               ) : pathname.startsWith("/products/") ? (
@@ -330,6 +349,8 @@ export function Header() {
                         ? "/work"
                         : label === "PRODUCTS"
                         ? "/products"
+                        : label === "SERVICES"
+                        ? "/services"
                         : isHome
                         ? `#${label.toLowerCase().replace(/\s+/g, "-")}`
                         : `/#${label.toLowerCase().replace(/\s+/g, "-")}`

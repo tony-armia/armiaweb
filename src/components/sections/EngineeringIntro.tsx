@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export function EngineeringIntro() {
@@ -40,21 +40,21 @@ export function EngineeringIntro() {
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center relative z-10">
         {/* ── Left Column: Giant Editorial Statement ── */}
         <motion.div style={{ y: yHeadline }} className="lg:col-span-7 will-change-transform">
-          <h2 className="font-sans font-light text-[clamp(1.85rem,4.8vw,5.2rem)] leading-[1.08] tracking-[-0.02em]" style={{ color: 'var(--foreground)' }}>
-            <span className="block">We don’t chase</span>
-            <span className="block">trends.</span>
-            <span className="block">We engineer what</span>
-            <span className="block">deserves to</span>
-            <span className="block">live on the</span>
-            <span className="block text-brand-accent font-normal tracking-[-0.02em] transition-colors hover:text-brand-accent-hover">
-              internet
+          <h2 className="font-sans font-light text-[clamp(2.1rem,4.8vw,5.0rem)] leading-[1.08] tracking-[-0.02em]" style={{ color: 'var(--foreground)' }}>
+            <span className="block">Technology with</span>
+            <span className="block text-brand-accent font-normal tracking-[-0.02em]">
+              purpose.
+            </span>
+            <span className="block">Engineering with</span>
+            <span className="block text-brand-accent font-normal tracking-[-0.02em]">
+              precision.
             </span>
           </h2>
         </motion.div>
 
         {/* ── Right Column: Metadata & Editorial Storytelling ── */}
         <motion.div style={{ y: yContent }} className="lg:col-span-5 flex flex-col justify-center will-change-transform">
-          <div className="max-w-xl space-y-5 sm:space-y-7 text-sm sm:text-base md:text-[17px] leading-[1.7] sm:leading-[1.8] font-normal" style={{ color: 'var(--foreground-muted)' }}>
+          <div className="max-w-xl space-y-6 sm:space-y-8 text-base sm:text-[17px] leading-[1.75] sm:leading-[1.8] font-normal" style={{ color: 'var(--foreground-muted)' }}>
             {/* Top Metadata Row matching Elysium with standardized SectionEyebrow */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b text-xs sm:text-sm md:text-base tracking-[0.12em] uppercase" style={{ borderColor: 'var(--border)' }}>
               <SectionEyebrow number="02" label="WHO WE ARE" className="!mb-0" />
@@ -66,29 +66,22 @@ export function EngineeringIntro() {
             </div>
 
             <p style={{ color: 'var(--foreground)' }}>
-              We&apos;re a digital engineering studio focused on building thoughtful, high-performance
-              software for high-growth enterprises and modern platforms.
+              Armia Systems is a global technology company specializing in web and mobile application
+              development, custom software engineering, and digital solutions. Since 2003, we have
+              partnered with startups and enterprises to solve complex business challenges through
+              technology. We combine thoughtful design, technical expertise, and collaborative
+              development to build reliable, scalable software that evolves with your business.
             </p>
 
-            <p>
-              We work at the intersection of design and engineering &mdash; where clarity,
-              performance, and aesthetics are treated with equal importance.
-            </p>
-
-            <p>
-              Starting from a clean slate allows us to question defaults, avoid unnecessary
-              complexity, and focus on what truly matters.
-            </p>
-
-            <p>
-              Every detail is intentional, from typography and motion to cloud infrastructure,
-              API latency, and long-term maintainability.
-            </p>
-
-            <p style={{ color: 'var(--foreground)' }}>
-              We don&apos;t believe in disposable software. We build digital products designed to
-              last, evolve, and age gracefully.
-            </p>
+            <div>
+              <a
+                href="#services"
+                className="inline-flex items-center gap-3 font-mono text-sm sm:text-base font-medium tracking-[0.06em] text-brand-accent hover:text-brand-accent-hover transition-colors group"
+              >
+                <span>Discover Armia</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>
