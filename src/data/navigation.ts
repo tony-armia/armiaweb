@@ -14,6 +14,6 @@ export const HERO_STRIP_ITEMS: NavItem[] = [
   { label: "AI & ML", href: "#ai" },
   { label: "CLOUD", href: "#cloud" },
   { label: "DEVOPS", href: "#devops" },
-  { label: "PRODUCT", href: "#product" },
+  { label: "PRODUCTS", href: "/products" },
   { label: "CONTACT", href: "#contact" },
 ];

@@ -294,6 +294,12 @@ export function FooterSection() {
                     </Link>
                   </div>
                   <div>
+                    <Link href="/products" className="text-sm sm:text-[15px] text-white/70 hover:text-brand-accent transition-colors flex items-center gap-1.5 group">
+                      <span>PRODUCTS &amp; PLATFORMS</span>
+                      <ArrowUpRight className="w-4 h-4 text-brand-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </div>
+                  <div>
                     <Link href="/#services" className="text-sm sm:text-[15px] text-white/70 hover:text-brand-accent transition-colors">
                       CORE SERVICES
                     </Link>

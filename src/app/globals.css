@@ -526,18 +526,18 @@ header button[aria-controls="mobile-nav"] .bg-brand-accent * {
 }
 
 /* ── White circular badge inside orange buttons: icon/text must NEVER be white ── */
-[class*="bg-brand-accent"] [class*="bg-white"],
-[class*="bg-brand-accent"] [class*="bg-white"] *,
-[class*="bg-[#FF5A00]"] [class*="bg-white"],
-[class*="bg-[#FF5A00]"] [class*="bg-white"] *,
-[class*="bg-[#ff5a00]"] [class*="bg-white"],
-[class*="bg-[#ff5a00]"] [class*="bg-white"] *,
-.light [class*="bg-brand-accent"] [class*="bg-white"],
-.light [class*="bg-brand-accent"] [class*="bg-white"] *,
-.light [data-theme="section"] [class*="bg-brand-accent"] [class*="bg-white"],
-.light [data-theme="section"] [class*="bg-brand-accent"] [class*="bg-white"] *,
-.light [data-theme="section"] [class*="bg-[#ff5a00]"] [class*="bg-white"],
-.light [data-theme="section"] [class*="bg-[#ff5a00]"] [class*="bg-white"] * {
+[class~="bg-brand-accent"] [class~="bg-white"],
+[class~="bg-brand-accent"] [class~="bg-white"] *,
+[class~="bg-[#FF5A00]"] [class~="bg-white"],
+[class~="bg-[#FF5A00]"] [class~="bg-white"] *,
+[class~="bg-[#ff5a00]"] [class~="bg-white"],
+[class~="bg-[#ff5a00]"] [class~="bg-white"] *,
+.light [class~="bg-brand-accent"] [class~="bg-white"],
+.light [class~="bg-brand-accent"] [class~="bg-white"] *,
+.light [data-theme="section"] [class~="bg-brand-accent"] [class~="bg-white"],
+.light [data-theme="section"] [class~="bg-brand-accent"] [class~="bg-white"] *,
+.light [data-theme="section"] [class~="bg-[#ff5a00]"] [class~="bg-white"],
+.light [data-theme="section"] [class~="bg-[#ff5a00]"] [class~="bg-white"] * {
   color: #ff5a00 !important;
   stroke: #ff5a00 !important;
 }
