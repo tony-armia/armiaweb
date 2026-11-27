@@ -5,15 +5,22 @@ import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import {
-  ShieldCheck,
-  Lock,
-  Target,
-  ArrowRight,
-  ArrowDown,
-  Compass,
+  Search,
   Layers,
+  Map,
+  LayoutTemplate,
+  Network,
+  MousePointer,
   Code2,
+  RotateCw,
+  GitBranch,
+  ClipboardCheck,
+  ShieldCheck,
+  Gauge,
   Rocket,
+  Activity,
+  RefreshCw,
+  ArrowRight,
 } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -30,7 +37,6 @@ interface PhaseData {
   id: string;
   num: string;
   label: string;
-  category: string;
   title: string;
   description: string;
   features: FeatureItem[];
@@ -41,51 +47,49 @@ const PHASES: PhaseData[] = [
     id: "01",
     num: "01",
     label: "Discovery",
-    category: "STRATEGY",
-    title: "Discovery & Technical Due Diligence",
+    title: "Discovery & Strategy",
     description:
-      "We turn high-level business goals into a risk-managed technical roadmap, auditing existing systems and defining architectural benchmarks.",
+      "We understand your business, define project requirements and establish a clear roadmap aligned with your goals.",
     features: [
       {
-        icon: Compass,
-        title: "ARCHITECTURE AUDIT",
-        description: "Audit legacy stack & uncover hidden bottlenecks.",
+        icon: Search,
+        title: "Business Analysis",
+        description: "Understand your objectives, challenges and opportunities.",
       },
       {
-        icon: Lock,
-        title: "SECURITY MATRIX",
-        description: "Establish SOC-2 & compliance baselines early.",
+        icon: Layers,
+        title: "Technical Assessment",
+        description: "Identify the right technologies and technical requirements.",
       },
       {
-        icon: Target,
-        title: "ROADMAP BLUEPRINT",
-        description: "Sprint milestones & architectural deliverables locked.",
+        icon: Map,
+        title: "Project Roadmap",
+        description: "Define the scope, milestones and delivery strategy.",
       },
     ],
   },
   {
     id: "02",
     num: "02",
-    label: "Planning",
-    category: "ARCHITECTURE & UX",
-    title: "System Architecture & UX Design",
+    label: "Design",
+    title: "Design & Architecture",
     description:
-      "We define data schemas, API contracts, and interactive Figma design systems to ensure pixel-perfect clarity before engineering begins.",
+      "We translate requirements into intuitive digital experiences and a scalable technical foundation.",
     features: [
       {
-        icon: Layers,
-        title: "COMPONENT TOKENS",
-        description: "Design systems with WCAG 2.1 AA compliance.",
+        icon: LayoutTemplate,
+        title: "UI/UX Design",
+        description: "Create intuitive, user-centered digital experiences.",
       },
       {
-        icon: Compass,
-        title: "API CONTRACTS",
-        description: "Event streams, databases & microservices defined.",
+        icon: Network,
+        title: "System Architecture",
+        description: "Establish a secure and scalable software foundation.",
       },
       {
-        icon: Target,
-        title: "USER VALIDATION",
-        description: "High-fidelity clickable prototypes tested with users.",
+        icon: MousePointer,
+        title: "Interactive Prototypes",
+        description: "Validate ideas and user journeys before development.",
       },
     ],
   },
@@ -93,51 +97,49 @@ const PHASES: PhaseData[] = [
     id: "03",
     num: "03",
     label: "Development",
-    category: "EXECUTION",
-    title: "Agile Sprints & CI/CD Pipelines",
+    title: "Agile Development",
     description:
-      "Two-week iterative sprints with automated testing gates, clean code reviews, and transparent Jira telemetry tracking daily velocity.",
+      "We bring your product to life through iterative development, continuous collaboration and modern engineering practices.",
     features: [
       {
         icon: Code2,
-        title: "BI-WEEKLY BUILDS",
-        description: "Demonstrable working software every sprint.",
+        title: "Software Engineering",
+        description: "Build reliable, maintainable and scalable applications.",
       },
       {
-        icon: ShieldCheck,
-        title: "AUTOMATED CI/CD",
-        description: "Automated test suites on every pull request.",
+        icon: RotateCw,
+        title: "Agile Delivery",
+        description: "Deliver in iterations with regular progress updates.",
       },
       {
-        icon: Target,
-        title: "PRODUCTION APIS",
-        description: "Microservices engineered for sub-second latency.",
+        icon: GitBranch,
+        title: "Continuous Integration",
+        description: "Maintain code quality through testing and integration.",
       },
     ],
   },
   {
     id: "04",
     num: "04",
-    label: "Assurance",
-    category: "ASSURANCE",
-    title: "Security Audits & Performance",
+    label: "Testing",
+    title: "Testing & Quality Assurance",
     description:
-      "Automated regression test suites, penetration testing, and load stress audits guarantee 99.99% resilience before going live.",
+      "We evaluate functionality, usability, security and performance to prepare your product for a reliable launch.",
     features: [
       {
+        icon: ClipboardCheck,
+        title: "Functional Testing",
+        description: "Validate features and identify issues before release.",
+      },
+      {
         icon: ShieldCheck,
-        title: "AUTOMATED TEST SUITES",
-        description: "Catch issues early, ship with confidence.",
+        title: "Security Testing",
+        description: "Identify vulnerabilities and strengthen application security.",
       },
       {
-        icon: Lock,
-        title: "SECURITY AUDITS",
-        description: "Find and fix risks before they hit users.",
-      },
-      {
-        icon: Target,
-        title: "LOAD & STRESS PROFILING",
-        description: "Built for scale, ready for growth.",
+        icon: Gauge,
+        title: "Performance Testing",
+        description: "Evaluate speed, stability and scalability.",
       },
     ],
   },
@@ -145,25 +147,24 @@ const PHASES: PhaseData[] = [
     id: "05",
     num: "05",
     label: "Launch",
-    category: "DEPLOYMENT & SRE",
-    title: "Zero-Downtime Rollout & Scale",
+    title: "Launch & Continuous Support",
     description:
-      "Canary and blue-green cloud deployments with multi-region DNS routing, 24/7 observability, and guaranteed 99.99% uptime.",
+      "We prepare your product for deployment and help it evolve as your business and technology needs change.",
     features: [
       {
         icon: Rocket,
-        title: "BLUE-GREEN DEPLOY",
-        description: "Zero disruption for active enterprise users.",
+        title: "Deployment",
+        description: "Plan and manage a smooth product launch.",
       },
       {
-        icon: ShieldCheck,
-        title: "24/7 TELEMETRY",
-        description: "Real-time latency alerts and automated monitoring.",
+        icon: Activity,
+        title: "Performance Monitoring",
+        description: "Monitor application health and performance as agreed.",
       },
       {
-        icon: Target,
-        title: "ENTERPRISE SLA",
-        description: "Guaranteed uptime with automated disaster recovery.",
+        icon: RefreshCw,
+        title: "Ongoing Support",
+        description: "Maintain, enhance and scale your software over time.",
       },
     ],
   },
@@ -248,7 +249,7 @@ export function ProcessSection() {
           className="absolute bottom-10 left-10 w-[600px] h-[400px] bg-[#FF5A00]/[0.035] rounded-full blur-[160px] pointer-events-none"
         />
 
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
           
           {/* ── Left Column: Phase Details & Interactive Timeline (7 cols) ── */}
           <div className="lg:col-span-7 flex flex-col justify-between">
@@ -263,35 +264,41 @@ export function ProcessSection() {
                 {/* Phase Eyebrow */}
                 <div className="flex items-center gap-2.5 mb-3.5">
                   <span className="w-4 h-[2px] bg-[#FF5A00] inline-block" />
-                  <span className="font-mono text-xs sm:text-base tracking-[0.14em] text-white/70 uppercase font-semibold">
-                    PHASE {activePhase.num} // {activePhase.category}
+                  <span className="font-mono text-xs sm:text-sm tracking-[0.14em] text-[#FF5A00] uppercase font-semibold">
+                    PHASE {activePhase.num} / 05
                   </span>
                 </div>
 
                 {/* Phase Title */}
-                <h3 className="font-sans text-2xl sm:text-4xl lg:text-[3.0rem] font-light tracking-tight text-white leading-[1.08] mb-4 sm:mb-5">
+                <h3 className="font-sans text-2xl sm:text-4xl lg:text-[2.85rem] font-normal tracking-tight text-white leading-[1.08] mb-4">
                   {activePhase.title}
                 </h3>
 
                 {/* Phase Description */}
-                <p className="font-sans text-base sm:text-[17px] text-white/75 leading-[1.75] max-w-xl mb-10">
+                <p className="font-sans text-base sm:text-[17px] text-white/75 leading-[1.7] max-w-xl mb-10">
                   {activePhase.description}
                 </p>
 
-                {/* 3 Features Row matching mockup */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+                {/* 3 Features Row matching Process Spec */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 mb-12">
                   {activePhase.features.map((feat, i) => {
                     const FeatIcon = feat.icon;
                     return (
-                      <div key={i} className="flex flex-col gap-3">
-                        <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white/90">
-                          <FeatIcon className="w-6 h-6 stroke-[1.5]" />
+                      <div
+                        key={feat.title}
+                        className={`flex flex-col gap-3.5 ${
+                          i > 0 ? "sm:border-l sm:pl-6" : ""
+                        } ${i < activePhase.features.length - 1 ? "sm:pr-6" : ""}`}
+                        style={{ borderColor: "var(--border)" }}
+                      >
+                        <div className="w-11 h-11 rounded-xl bg-[#FF5A00]/[0.12] border border-[#FF5A00]/25 flex items-center justify-center text-[#FF5A00]">
+                          <FeatIcon className="w-5 h-5 stroke-[1.75]" />
                         </div>
                         <div>
-                          <h4 className="font-mono text-base font-semibold tracking-wide text-white uppercase mb-1.5">
+                          <h4 className="font-sans text-base sm:text-[17px] font-medium text-white mb-1.5">
                             {feat.title}
                           </h4>
-                          <p className="text-base text-white/60 leading-relaxed">
+                          <p className="font-sans text-sm sm:text-[15px] text-white/60 leading-relaxed">
                             {feat.description}
                           </p>
                         </div>
@@ -302,48 +309,72 @@ export function ProcessSection() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Horizontal Phase Stepper Timeline matching mockup */}
-            <div className="pt-6 border-t border-white/[0.08]">
-              <div className="flex items-center justify-between gap-2 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {/* Horizontal Step Tabs matching Process Spec */}
+            <div className="pt-4">
+              <div
+                role="tablist"
+                aria-label="Delivery Process Steps"
+                className="flex flex-wrap sm:flex-nowrap items-stretch gap-2 sm:gap-1.5 xl:gap-2.5 pb-1"
+              >
                 {PHASES.map((p, idx) => {
                   const isActive = activeIdx === idx;
                   return (
-                    <React.Fragment key={p.id}>
-                      <button
-                        onClick={() => setActiveIdx(idx)}
-                        className="relative pb-3 text-left transition-all cursor-pointer group shrink-0 min-w-[75px]"
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveIdx(idx)}
+                      style={
+                        isActive
+                          ? {
+                              background:
+                                "linear-gradient(180deg, rgba(255, 90, 0, 0.05) 0%, rgba(255, 90, 0, 0.2) 100%)",
+                            }
+                          : undefined
+                      }
+                      className={`relative sm:flex-auto flex items-center justify-center gap-1.5 xl:gap-2 px-3 sm:px-2 xl:px-3.5 py-2.5 sm:py-3 text-center transition-all duration-300 cursor-pointer group ${
+                        isActive
+                          ? "rounded-t-xl shadow-[inset_0_1px_0_rgba(255,90,0,0.16)]"
+                          : "hover:opacity-90"
+                      }`}
+                    >
+                      <span
+                        className="font-mono text-[11px] xl:text-[13px] font-semibold transition-colors shrink-0"
+                        style={{
+                          color: isActive ? "#FF5A00" : "var(--foreground-subtle)",
+                        }}
                       >
-                        <span
-                          className={`block font-mono text-base font-semibold transition-colors ${
-                            isActive ? "text-[#FF5A00]" : "text-white/40 group-hover:text-white"
-                          }`}
-                        >
-                          {p.num}
-                        </span>
-                        <span
-                          className={`block font-sans text-base transition-colors ${
-                            isActive ? "text-white font-medium" : "text-white/60 group-hover:text-white"
-                          }`}
-                        >
-                          {p.label}
-                        </span>
-                        {isActive && (
-                          <motion.span
-                            layoutId="activePhaseBar"
-                            className="absolute bottom-0 left-0 h-[2.5px] w-full bg-[#FF5A00] rounded-full"
-                          />
-                        )}
-                      </button>
+                        {p.num}
+                      </span>
+                      <span
+                        className={`font-sans text-[12.5px] xl:text-[14.5px] whitespace-nowrap transition-colors ${
+                          isActive ? "font-medium" : "font-normal"
+                        }`}
+                        style={{
+                          color: isActive ? "var(--foreground)" : "var(--foreground-muted)",
+                        }}
+                      >
+                        {p.label}
+                      </span>
 
-                      {idx < PHASES.length - 1 && (
-                        <div className="h-[1px] flex-1 min-w-[20px] bg-white/10 self-center -mt-2" />
+                      {/* Bottom Rule / Active Animated Accent Bar */}
+                      {isActive ? (
+                        <motion.span
+                          layoutId="activePhaseBar"
+                          className="absolute bottom-0 left-0 h-[2.5px] w-full bg-[#FF5A00] rounded-full shadow-[0_0_10px_rgba(255,90,0,0.5)]"
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-0 h-[1px] w-full transition-colors group-hover:opacity-80"
+                          style={{ backgroundColor: "var(--border-strong)" }}
+                        />
                       )}
-                    </React.Fragment>
+                    </button>
                   );
                 })}
               </div>
-
-
             </div>
 
           </div>
