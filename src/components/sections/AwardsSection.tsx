@@ -120,41 +120,31 @@ export function AwardsSection() {
 
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] relative z-10 flex flex-col justify-between h-full">
         
-        {/* ── 1. Header Row (Matching Reference Layout) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-8 sm:mb-12">
-          {/* Left Column: Eyebrow + Big Heading + Subtitle */}
-          <div className="lg:col-span-6">
+        {/* ── 1. Header Row ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-8 sm:mb-12">
+          {/* Left Column: Eyebrow + Big Heading */}
+          <div className="lg:col-span-7">
             <SectionEyebrow number="07" label="RECOGNITION" className="!mb-3.5" />
             <motion.h2
               variants={fadeUp}
               initial="hidden"
               whileInView="show"
               viewport={VIEWPORT_ONCE}
-              className="font-sans text-[clamp(2.0rem,4.2vw,4.5rem)] font-light tracking-[-0.035em] leading-[0.96] text-left uppercase"
+              className="font-sans text-[clamp(2.0rem,3.6vw,3.9rem)] font-light tracking-[-0.03em] leading-[0.98] text-left uppercase"
             >
               <span className="block" style={{ color: 'var(--foreground)' }}>AWARDS &amp;</span>
-              <span className="block text-[#FF5A00] font-normal">RECOGNITION.</span>
+              <span className="block text-brand-accent font-normal">RECOGNITION.</span>
             </motion.h2>
-
-            <p className="font-mono text-sm sm:text-base md:text-[17px] leading-relaxed mt-4 uppercase tracking-[0.1em] max-w-lg" style={{ color: 'var(--foreground-muted)' }}>
-              RECOGNIZED GLOBALLY BY LEADING RESEARCH AND ANALYST PLATFORMS.
-            </p>
           </div>
 
-          {/* Right Column: 20+ Years of Excellence + A Legacy of Trust and Impact */}
-          <div className="lg:col-span-6 flex items-start justify-between gap-6 lg:pl-8 lg:border-l" style={{ borderColor: 'var(--border)' }}>
-            <div className="space-y-2.5 max-w-xl">
-              <div className="flex items-center gap-2 font-mono text-base text-[#FF5A00] tracking-[0.14em] uppercase font-medium">
-                <span className="h-2 w-2 rounded-full bg-[#FF5A00] animate-pulse" />
-                <span>20+ YEARS OF EXCELLENCE</span>
-              </div>
-
-              <h3 className="font-sans text-xl sm:text-2xl md:text-[26px] font-light tracking-tight leading-snug" style={{ color: 'var(--foreground)' }}>
-                A LEGACY OF TRUST AND IMPACT.
-              </h3>
-
-              <p className="font-sans text-base sm:text-[17px] leading-relaxed" style={{ color: 'var(--foreground-muted)' }}>
-                Global recognition for engineering excellence, product design and enterprise software innovation.
+          {/* Right Column: Supporting Copy with Hairline Divider */}
+          <div className="lg:col-span-5 lg:border-l lg:pl-7 pb-1" style={{ borderColor: 'var(--border)' }}>
+            <div className="space-y-2 max-w-md">
+              <p className="font-mono text-xs sm:text-sm text-brand-accent tracking-[0.14em] uppercase font-semibold">
+                20+ YEARS OF EXCELLENCE
+              </p>
+              <p className="font-sans text-sm sm:text-base md:text-[17px] leading-[1.7] font-normal" style={{ color: 'var(--foreground-muted)' }}>
+                Global recognition for engineering excellence, product design, and enterprise software innovation across leading research and analyst platforms.
               </p>
             </div>
           </div>

@@ -193,25 +193,28 @@ export function PortfolioServicesSection() {
       <div className="w-full max-w-[1920px] mx-auto relative z-10">
         
         {/* ── Upper Header Row matching 10.8% / 30.3% / 69.3% Grid ── */}
-        <div className="relative w-full flex flex-col md:flex-row items-start mb-6 md:mb-8">
+        <div className="relative w-full flex flex-col md:flex-row items-start md:items-end mb-8 md:mb-12">
           {/* Far Left Section Marker: 10.8% to 30.3% */}
-          <div className="w-full md:w-[19.5%] md:ml-[10.8%] px-4 sm:px-6 md:px-0 pt-1 mb-4 md:mb-0">
+          <div className="w-full md:w-[19.5%] md:ml-[10.8%] px-4 sm:px-6 md:px-0 self-start pt-1.5 mb-3 md:mb-0">
             <SectionEyebrow number="04" label="CASE STUDIES" className="!mb-0" />
           </div>
 
           {/* Heading Block: 30.3% to 69.3% */}
-          <div className="w-full md:w-[39.0%] px-4 sm:px-6 md:px-0 pt-0.5 mb-4 md:mb-0">
-            <h2 className="font-sans text-[clamp(2.0rem,3.2vw,3.85rem)] font-light tracking-[-0.035em] leading-[0.98] text-left">
+          <div className="w-full md:w-[39.0%] px-4 sm:px-6 md:px-0 mb-5 md:mb-0">
+            <h2 className="font-sans text-[clamp(2.0rem,3.6vw,3.9rem)] font-light tracking-[-0.03em] leading-[0.98] text-left uppercase">
               <span className="block" style={{ color: 'var(--foreground)' }}>CASE</span>
-              <span className="block font-normal" style={{ color: 'var(--foreground-muted)' }}>STUDIES.</span>
+              <span className="block text-brand-accent font-normal">STUDIES.</span>
             </h2>
           </div>
 
           {/* Right Supporting Copy / Link: 69.3% to 88.8% */}
-          <div className="w-full md:w-[19.5%] px-4 sm:px-6 md:px-0 pt-1 flex justify-start">
+          <div className="w-full md:w-[19.5%] px-4 sm:px-6 md:px-0 md:border-l md:pl-6 pb-1 flex flex-col gap-3 justify-end" style={{ borderColor: 'var(--border)' }}>
+            <p className="font-sans text-sm sm:text-[15px] leading-[1.6]" style={{ color: 'var(--foreground-muted)' }}>
+              Selected enterprise builds engineered for scale and measurable outcomes.
+            </p>
             <Link
               href="/work"
-              className="font-mono text-sm sm:text-base md:text-[17px] text-brand-accent tracking-[0.12em] uppercase hover:text-white transition-colors flex items-center gap-2 group cursor-pointer"
+              className="font-mono text-sm sm:text-base text-brand-accent tracking-[0.12em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-2 group cursor-pointer w-fit"
             >
               <span>ALL WORK</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

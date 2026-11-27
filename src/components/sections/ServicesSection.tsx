@@ -277,20 +277,20 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 sm:mb-16"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-10 sm:mb-16"
         >
-          <div className="lg:col-span-8">
-            <SectionEyebrow number="03" label="SOLUTIONS" className="!mb-4" />
-            <h2 className="font-sans font-light text-[clamp(1.9rem,4.2vw,4.2rem)] leading-[1.04] tracking-[-0.03em]" style={{ color: 'var(--foreground)' }}>
+          <div className="lg:col-span-7">
+            <SectionEyebrow number="03" label="SOLUTIONS" className="!mb-3.5" />
+            <h2 className="font-sans font-light text-[clamp(2.0rem,3.6vw,3.9rem)] leading-[1.02] tracking-[-0.03em]" style={{ color: 'var(--foreground)' }}>
               Beyond Development.{" "}
-              <span className="block text-brand-accent font-normal tracking-[-0.02em]">
+              <span className="block text-brand-accent font-normal tracking-[-0.025em]">
                 We Deliver Transformation.
               </span>
             </h2>
           </div>
 
-          <div className="lg:col-span-4 lg:pl-6 pb-2">
-            <p className="text-sm sm:text-base md:text-[17px] leading-[1.7] sm:leading-[1.8] font-normal" style={{ color: 'var(--foreground-muted)' }}>
+          <div className="lg:col-span-5 lg:border-l lg:pl-7 pb-1" style={{ borderColor: 'var(--border)' }}>
+            <p className="text-sm sm:text-base md:text-[17px] leading-[1.7] font-normal max-w-md" style={{ color: 'var(--foreground-muted)' }}>
               Enterprise technology succeeds when architecture, intelligence, and execution align.
               We build systems that can last, scale responsibly, and stand up to real-world complexity.
             </p>

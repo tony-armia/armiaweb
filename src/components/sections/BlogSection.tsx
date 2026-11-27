@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { BLOG_ARTICLES } from "@/data/blog";
 import { GridLines } from "@/components/ui/GridLines";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { VIEWPORT_ONCE, EASE_CUSTOM } from "@/lib/motion";
 
 export function BlogSection() {
@@ -43,18 +44,13 @@ export function BlogSection() {
       <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] mb-6 md:mb-8 shrink-0">
         {/* Top Eyebrow Row: INSIGHTS & VIEW ALL ARTICLES */}
         <div className="flex items-center justify-between mb-4 md:mb-5">
-          {/* Left Eyebrow with glowing orange node */}
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_#FF5A00] inline-block shrink-0" />
-            <span className="font-mono text-sm sm:text-base md:text-[17px] tracking-[0.14em] uppercase font-semibold" style={{ color: 'var(--foreground)' }}>
-              INSIGHTS
-            </span>
-          </div>
+          {/* Standardized Eyebrow */}
+          <SectionEyebrow number="09" label="INSIGHTS" className="!mb-0" />
 
           {/* Right Action Link */}
           <a
             href="#blog"
-            className="font-mono text-xs sm:text-base md:text-[17px] text-brand-accent tracking-[0.12em] uppercase transition-colors flex items-center gap-1.5 sm:gap-2 group cursor-pointer hover:underline"
+            className="font-mono text-xs sm:text-base md:text-[17px] text-brand-accent tracking-[0.12em] uppercase transition-opacity flex items-center gap-1.5 sm:gap-2 group cursor-pointer hover:opacity-75"
           >
             <span>VIEW ALL ARTICLES</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -65,11 +61,9 @@ export function BlogSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           {/* Main Title & Center Divider Block */}
           <div className="flex flex-col md:flex-row md:items-end gap-6 lg:gap-10">
-            <h2 className="font-sans text-[clamp(2.0rem,4.2vw,4.5rem)] font-light tracking-[-0.035em] leading-[0.92] text-left shrink-0">
+            <h2 className="font-sans text-[clamp(2.0rem,3.6vw,3.9rem)] font-light tracking-[-0.03em] leading-[0.96] text-left uppercase shrink-0">
               <span className="block" style={{ color: 'var(--foreground)' }}>LATEST</span>
-              <span className="block font-normal" style={{ color: 'var(--foreground)' }}>
-                INSIGHTS<span className="text-brand-accent">.</span>
-              </span>
+              <span className="block text-brand-accent font-normal">INSIGHTS.</span>
             </h2>
 
             {/* Hairline Divider + Engineering Strategy text (Clean baseline alignment) */}

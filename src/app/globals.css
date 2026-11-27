@@ -666,8 +666,7 @@ header button[aria-controls="mobile-nav"] .bg-brand-accent * {
 
 /* ── Portfolio / Blog sections: heading text-white spans ── */
 .light [data-theme="section"] span.block.text-white,
-.light [data-theme="section"] h2 span.block.text-white,
-.light [data-theme="section"] h2 span.block {
+.light [data-theme="section"] h2 span.block.text-white {
   color: #111111 !important;
 }
 
@@ -990,4 +989,134 @@ body {
   color: transparent;
   transform: translateZ(0);
   backface-visibility: hidden;
+}
+
+/* ── iOS Liquid Glass Card & Pill (Dark + Light Mode High-Contrast) ── */
+.liquid-glass-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(24, 28, 42, 0.56) 0%,
+    rgba(12, 14, 22, 0.72) 55%,
+    rgba(16, 19, 30, 0.64) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(28px) saturate(185%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 28px 65px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.34),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.liquid-glass-sheen {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 62%
+  );
+}
+
+.liquid-glass-body {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 18, 0.32) 0%,
+    rgba(8, 10, 16, 0.54) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.liquid-glass-pill {
+  background: rgba(16, 18, 26, 0.48);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38);
+}
+
+.liquid-glass-divider {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.liquid-glass-title,
+.liquid-glass-cta {
+  color: #ffffff;
+}
+
+.liquid-glass-copy {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.liquid-glass-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.light .liquid-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(246, 247, 251, 0.78) 55%,
+    rgba(255, 255, 255, 0.62) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.03);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    0 24px 55px -14px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .liquid-glass-sheen {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.08) 36%,
+    transparent 62%
+  );
+}
+
+.light .liquid-glass-body {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(248, 249, 252, 0.62) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.light .liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 #ffffff !important;
+}
+
+.light .liquid-glass-pill span:not([class*="bg-"]) {
+  color: #111111 !important;
+}
+
+.light .liquid-glass-divider {
+  border-color: rgba(0, 0, 0, 0.10) !important;
+}
+
+.light .liquid-glass-title,
+.light .liquid-glass-cta {
+  color: #111111 !important;
+}
+
+.light .liquid-glass-copy {
+  color: #333338 !important;
+}
+
+.light .liquid-glass-label {
+  color: #52525b !important;
 }

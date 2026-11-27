@@ -43,10 +43,10 @@ export function FAQSection() {
               initial="hidden"
               whileInView="show"
               viewport={VIEWPORT_ONCE}
-              className="font-sans text-[clamp(1.9rem,3.2vw,3.85rem)] font-light tracking-[-0.035em] leading-[0.98] text-left uppercase"
+              className="font-sans text-[clamp(2.0rem,3.6vw,3.9rem)] font-light tracking-[-0.03em] leading-[0.98] text-left uppercase"
             >
-              <span className="block" style={{ color: 'var(--foreground-muted)' }}>FREQUENTLY</span>
-              <span className="block font-normal" style={{ color: 'var(--foreground)' }}>ASKED QUESTIONS.</span>
+              <span className="block" style={{ color: 'var(--foreground)' }}>FREQUENTLY</span>
+              <span className="block text-brand-accent font-normal">ASKED QUESTIONS.</span>
             </motion.h2>
 
             <p className="font-mono text-sm sm:text-base md:text-[17px] leading-relaxed mt-3 md:mt-5 uppercase tracking-[0.1em] max-w-[400px]" style={{ color: 'var(--foreground-muted)' }}>

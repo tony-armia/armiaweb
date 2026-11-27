@@ -174,7 +174,7 @@ const PHASES: PhaseData[] = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function ProcessSection() {
-  const [activeIdx, setActiveIdx] = useState<number>(2); // Default to Phase 03 Development
+  const [activeIdx, setActiveIdx] = useState<number>(0); // Default to Phase 01 Discovery
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -196,29 +196,24 @@ export function ProcessSection() {
       style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }}
       aria-label="Delivery Framework and Process"
     >
-      {/* ── 1. Top Dark Header Strip ── */}
+      {/* ── 1. Top Header Strip ── */}
       <div className="w-full py-8 sm:py-10 transition-colors duration-400" style={{ backgroundColor: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          {/* Left: Standardized Section Indicator */}
-          <div className="flex items-center gap-3">
-            <SectionEyebrow number="05" label="PROCESS" className="!mb-0" />
-          </div>
-
-          {/* Center: Main Headline */}
-          <div className="flex flex-col">
-            <div className="font-mono text-xs sm:text-base tracking-[0.14em] text-white/60 uppercase font-semibold mb-1 flex items-center gap-2">
-              <span className="w-2.5 h-[1.5px] bg-[#FF5A00]" />
-              <span>PROVEN METHODOLOGY</span>
-            </div>
-            <h2 className="font-sans font-light text-2xl sm:text-3xl lg:text-[2.6rem] tracking-tight text-white leading-none uppercase">
-              DELIVERY FRAMEWORK
-              <span className="text-[#FF5A00] font-normal">.</span>
+        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-[10.8%] grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-10">
+          {/* Left: Standardized Section Indicator & Headline */}
+          <div className="lg:col-span-7">
+            <SectionEyebrow number="05" label="PROCESS" className="!mb-3" />
+            <h2
+              className="font-sans font-light text-[clamp(2.0rem,3.6vw,3.9rem)] tracking-[-0.03em] leading-[1.0] uppercase"
+              style={{ color: "var(--foreground)" }}
+            >
+              DELIVERY{" "}
+              <span className="text-brand-accent font-normal">FRAMEWORK.</span>
             </h2>
           </div>
 
-          {/* Right: Subtitle Copy */}
-          <div className="max-w-xs lg:border-l lg:border-white/10 lg:pl-6">
-            <p className="font-sans text-sm sm:text-[17px] text-white/70 leading-[1.6]">
+          {/* Right: Supporting Copy */}
+          <div className="lg:col-span-5 lg:border-l lg:pl-7 pb-1" style={{ borderColor: "var(--border)" }}>
+            <p className="font-sans text-sm sm:text-base md:text-[17px] leading-[1.7] font-normal max-w-md" style={{ color: "var(--foreground-muted)" }}>
               Every engagement follows the same rigorous five-phase process &mdash; refined over 20+ years.
             </p>
           </div>
@@ -353,12 +348,17 @@ export function ProcessSection() {
 
           </div>
 
-          {/* ── Right Column: Floating Dark Card with Engineer Photo (5 cols) ── */}
+          {/* ── Right Column: iOS Liquid Glass Card with Engineer Photo (5 cols) ── */}
           <motion.div style={{ y: yCard }} className="lg:col-span-5 will-change-transform mt-2 sm:mt-4 lg:mt-0">
-            <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-[#0c0d14] text-white border border-white/10">
-              
+            <div className="liquid-glass-card rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-400">
+              {/* Continuous Specular Glass Sheen */}
+              <div
+                aria-hidden="true"
+                className="liquid-glass-sheen pointer-events-none absolute inset-0 z-20 rounded-[inherit]"
+              />
+
               {/* Top Photo with Code Monitor & Trusted Tag */}
-              <div className="relative w-full h-[200px] sm:h-[240px] xl:h-[260px] overflow-hidden bg-neutral-900 dark:bg-black">
+              <div className="relative w-full h-[200px] sm:h-[240px] xl:h-[260px] overflow-hidden">
                 {/* Dark Mode Photo */}
                 <div className="absolute inset-0 img-dark-mode">
                   <Image
@@ -368,7 +368,7 @@ export function ProcessSection() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 pointer-events-none" />
                 </div>
 
                 {/* Light Mode Photo */}
@@ -380,98 +380,57 @@ export function ProcessSection() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white/35 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Top Right Floating Badge */}
-                <div className="trusted-brands-pill absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 flex items-center gap-2.5 px-3 py-1.5 sm:px-3.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 shadow-sm transition-all duration-300">
+                {/* Top Right Floating Liquid Glass Pill */}
+                <div className="liquid-glass-pill absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 flex items-center gap-2.5 px-3 py-1.5 sm:px-3.5 rounded-full transition-all duration-300">
                   <span className="w-2.5 h-[1.5px] bg-[#FF5A00] inline-block shrink-0" />
-                  <span className="font-mono text-xs sm:text-[13px] tracking-[0.12em] text-white uppercase font-medium">
+                  <span className="font-mono text-xs tracking-[0.12em] text-white uppercase font-medium">
                     TRUSTED BY GLOBAL BRANDS
                   </span>
                 </div>
               </div>
 
-              {/* Bottom Dark Card Body */}
-              <div className="p-5 sm:p-6 lg:p-7 bg-[#0e1018]">
-                {/* Header Row: Title on Left, Metric on Right */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-white/[0.08]">
-                  <div className="flex-1 min-w-0">
-                    <div className="font-mono text-xs sm:text-[13px] tracking-[0.14em] text-[#FF5A00] uppercase font-semibold mb-1">
-                      // WHAT WE DELIVER
-                    </div>
-                    <h4 className="font-sans font-normal text-base sm:text-lg lg:text-xl text-white leading-snug">
-                      Built for Security.
-                      <br className="hidden sm:inline" />{" "}
-                      Engineered for Performance.
-                    </h4>
-                  </div>
+              {/* Bottom Liquid Glass Body (High-Contrast Readability) */}
+              <div className="liquid-glass-body relative z-10 p-5 sm:p-6 lg:p-7 space-y-5">
+                {/* Header Row: Statement on Left, Key SLA Metric on Right */}
+                <div className="liquid-glass-divider flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b">
+                  <h4 className="liquid-glass-title font-sans font-normal text-lg sm:text-xl leading-snug">
+                    Built for Security.
+                    <br />
+                    Engineered for Performance.
+                  </h4>
 
-                  <div className="flex items-center sm:flex-col sm:items-end justify-between sm:justify-center gap-2 sm:gap-1 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-white/10 sm:pl-4">
-                    <div className="font-sans font-medium text-2xl sm:text-3xl lg:text-4xl text-[#FF5A00] leading-none whitespace-nowrap">
+                  <div className="liquid-glass-divider flex items-baseline sm:flex-col sm:items-end justify-between sm:justify-center gap-2 sm:gap-1 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-l sm:pl-5">
+                    <div className="font-sans font-medium text-2xl sm:text-3xl text-[#FF5A00] leading-none whitespace-nowrap">
                       99.99%
                     </div>
-                    <div className="font-mono text-[9px] sm:text-[10px] xl:text-[11px] tracking-wider uppercase text-white/60 font-medium sm:text-right leading-tight">
-                      RESILIENCE GUARANTEE
+                    <div className="liquid-glass-label font-mono text-[11px] tracking-[0.12em] uppercase font-medium sm:text-right">
+                      SLA UPTIME
                     </div>
                   </div>
                 </div>
 
-                {/* 3 Points Checklist matching reference */}
-                <div className="space-y-2.5 sm:space-y-3 py-4 sm:py-5">
-                  <div className="flex items-start gap-3">
-                    <span className="font-mono text-xs sm:text-sm text-[#FF5A00] font-semibold shrink-0 mt-0.5">
-                      01
-                    </span>
-                    <span className="font-sans text-sm sm:text-base text-white/90 font-normal leading-snug">
-                      Dedicated engineers &amp; sprint leads
-                    </span>
-                  </div>
+                {/* Concise Summary */}
+                <p className="liquid-glass-copy font-sans text-sm sm:text-base leading-[1.65]">
+                  Dedicated sprint leads, 2-week Jira iterations, and automated quality gates built into every release.
+                </p>
 
-                  <div className="flex items-start gap-3">
-                    <span className="font-mono text-xs sm:text-sm text-[#FF5A00] font-semibold shrink-0 mt-0.5">
-                      02
+                {/* Primary CTA */}
+                <div className="pt-1">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-3 group"
+                  >
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FF5A00] text-white flex items-center justify-center shadow-md shadow-[#FF5A00]/25 transition-transform duration-300 group-hover:scale-105 shrink-0">
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                    <span className="liquid-glass-cta font-mono text-xs sm:text-[13px] tracking-[0.1em] uppercase font-medium group-hover:!text-[#FF5A00] transition-colors">
+                      SCHEDULE A TECHNICAL AUDIT
                     </span>
-                    <span className="font-sans text-sm sm:text-base text-white/90 font-normal leading-snug">
-                      2-week sprints with transparent Jira boards
-                    </span>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="font-mono text-xs sm:text-sm text-[#FF5A00] font-semibold shrink-0 mt-0.5">
-                      03
-                    </span>
-                    <span className="font-sans text-sm sm:text-base text-white/90 font-normal leading-snug">
-                      Automated testing &amp; 99.99% SLA uptime
-                    </span>
-                  </div>
+                  </a>
                 </div>
-
-                {/* Card Action Row matching mockup */}
-                <div className="pt-4 sm:pt-5 border-t border-white/[0.08]">
-                  <div className="flex items-center justify-between flex-wrap gap-x-4 gap-y-2.5">
-                    <a
-                      href="#contact"
-                      className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
-                    >
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FF5A00] text-white flex items-center justify-center shadow-md shadow-[#FF5A00]/25 transition-transform duration-300 group-hover:scale-105 shrink-0">
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                      <span className="font-mono text-xs sm:text-[13px] tracking-wide uppercase text-white font-medium group-hover:text-[#FF5A00] transition-colors whitespace-nowrap">
-                        SCHEDULE A TECHNICAL AUDIT
-                      </span>
-                    </a>
-
-                    <a
-                      href="#services"
-                      className="font-mono text-xs sm:text-[13px] tracking-wide uppercase text-white/60 hover:text-white flex items-center gap-1.5 transition-colors group/learn shrink-0 pl-11 sm:pl-0"
-                    >
-                      <span>LEARN MORE</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/learn:translate-x-1" />
-                    </a>
-                  </div>
-                </div>
-
               </div>
             </div>
           </motion.div>
