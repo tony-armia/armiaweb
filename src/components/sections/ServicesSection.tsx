@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { motion } from "framer-motion";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import {
   Compass,
@@ -9,7 +10,7 @@ import {
   Brain,
   ShieldCheck,
   ArrowUpRight,
-  Sparkles,
+  Users,
   Server,
   Cpu,
   Layers,
@@ -27,7 +28,7 @@ import {
 } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 1. Core Service Pillars (Appinventiv Flagship Transformation Model)
+// 1. Core Solutions (Aligned with armia.com & /services)
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface Pillar {
@@ -40,81 +41,86 @@ interface Pillar {
   deliverables: string[];
   badge: string;
   ctaText: string;
+  ctaHref: string;
 }
 
 const PILLARS: Pillar[] = [
   {
-    id: "consulting",
+    id: "web-mobile",
     num: "01",
-    title: "Strategic Technology Consulting",
-    tagline: "Aligning architectural strategy with high-impact business outcomes.",
+    title: "Custom Web & Mobile Engineering",
+    tagline: "Full-lifecycle web applications, mobile apps, and scalable SaaS platforms.",
     description:
-      "From technical architecture audits to digital transformation strategy, we help enterprise leaders eliminate technical debt, modernize legacy workflows, and ensure technology investments deliver measurable ROI.",
-    icon: Compass,
-    deliverables: [
-      "Architecture Audits & Technical Due Diligence",
-      "Digital Transformation Strategy & TCO Modeling",
-      "Enterprise Cloud Migration Roadmaps",
-      "Legacy Decoupling & Modernization Plans",
-    ],
-    badge: "24+ Years Advisory",
-    ctaText: "Explore Technology Consulting",
-  },
-  {
-    id: "engineering",
-    num: "02",
-    title: "Digital Product Development & Engineering",
-    tagline: "Full-lifecycle engineering from cloud-native software to enterprise SaaS.",
-    description:
-      "As your digital product engineering company, we handle the full lifecycle of software development—from custom web portals and native mobile applications to high-concurrency microservices and multi-tenant SaaS platforms.",
+      "We design and engineer dependable digital products built around how your business operates—from customer-facing web portals and native mobile apps to multi-user SaaS platforms and fast backend APIs.",
     icon: Code2,
     deliverables: [
-      "Custom Enterprise Web & SaaS Engineering",
-      "Native iOS, Android & Cross-Platform Mobile",
-      "Event-Driven Microservices & API Gateways",
-      "High-Concurrency Distributed Systems",
+      "Custom Web Applications & Portals (Next.js, React, Node.js, PHP)",
+      "Native iOS, Android & Cross-Platform Mobile Apps (React Native, Flutter)",
+      "Multi-Tenant SaaS Platforms & Subscription Billing",
+      "Connected Backend Services & Third-Party API Integrations",
     ],
-    badge: "500+ Deployments",
-    ctaText: "Explore Product Engineering",
+    badge: "20+ Years Delivery",
+    ctaText: "Explore Web & Mobile",
+    ctaHref: "/services/web-application-development",
   },
   {
-    id: "ai",
-    num: "03",
-    title: "AI, Data & Autonomous Intelligence",
-    tagline: "Production LLM architectures, agentic systems & predictive modeling.",
+    id: "ecommerce-product",
+    num: "02",
+    title: "E-Commerce, Marketplaces & Product Builds",
+    tagline: "High-converting online stores, multi-vendor platforms, and custom product engineering.",
     description:
-      "We integrate advanced AI, generative models, and autonomous multi-agent workflows into operational business systems—automating manual processes, unlocking proprietary knowledge, and scaling decision intelligence.",
+      "Whether launching a custom marketplace, modernizing an online storefront, or customizing open-source software, we build commerce and product platforms designed for conversion, scale, and smooth checkout.",
+    icon: ShoppingBag,
+    deliverables: [
+      "Custom & Multi-Vendor Marketplaces (iScripts MultiCart, Shopify, Magento)",
+      "Fast Storefront UX, Inventory Sync & Global Checkout Flows",
+      "Custom Software Product Builds & Open-Source Customization",
+      "ERP, Payment Gateway, Shipping & Tax Integrations",
+    ],
+    badge: "500+ Launches",
+    ctaText: "Explore E-Commerce",
+    ctaHref: "/services/ecommerce-design",
+  },
+  {
+    id: "ai-cloud",
+    num: "03",
+    title: "AI, Data & Cloud Engineering",
+    tagline: "Practical AI integration, smart automation, and resilient cloud architecture.",
+    description:
+      "We integrate applied AI, machine learning, and automated data pipelines into your software while hosting and scaling your infrastructure reliably across AWS, Google Cloud, and Microsoft Azure.",
     icon: Brain,
     deliverables: [
-      "Enterprise RAG Pipelines & Semantic Search",
-      "Autonomous Agentic Workflow Orchestration",
-      "Domain Model Fine-Tuning & Quantization",
-      "Zero-Data-Retention Security & Guardrails",
+      "Applied AI Assistants, NLP & Private Company Data Search",
+      "Recommendation Engines, Computer Vision & Predictive Analytics",
+      "Multi-Region Cloud Setup & Migration (AWS / GCP / Azure)",
+      "Automated CI/CD Release Pipelines & Cost Optimization",
     ],
-    badge: "Enterprise SOC-2",
-    ctaText: "Explore AI & Data Solutions",
+    badge: "AI & Cloud Native",
+    ctaText: "Explore AI & Cloud",
+    ctaHref: "/services/ai-cloud-engineering",
   },
   {
-    id: "cloud",
+    id: "dedicated-support",
     num: "04",
-    title: "Cloud Operations & Zero-Trust Cybersecurity",
-    tagline: "Elastic cloud topologies, automated GitOps & impenetrable resilience.",
+    title: "Dedicated Teams, Consulting & 24/7 Support",
+    tagline: "Startup advisory, exclusive engineering pods, and round-the-clock infrastructure ops.",
     description:
-      "We engineer cloud-native environments rooted in Zero-Trust principles, automated Infrastructure as Code (Terraform), and continuous GitOps pipelines—ensuring your infrastructure is as scalable as it is impenetrable.",
+      "From validating a startup MVP and modernizing legacy software to scaling with a full-time dedicated team or 24/7 server administration (SupportPRO), we give you consistent senior engineering capacity.",
     icon: ShieldCheck,
     deliverables: [
-      "Multi-Region Kubernetes (AWS / Azure / GCP)",
-      "Automated CI/CD & Infrastructure as Code",
-      "Zero-Trust Architecture & Threat Hardening",
-      "24/7 SRE & 99.99% Availability SLAs",
+      "Dedicated Full-Time Developers (168 hrs/mo) with PM Included",
+      "Startup MVP Scoping, Architecture Audits & Product Roadmaps",
+      "Legacy System Upgrades Without Daily Disruption",
+      "24/7 Server Monitoring, Security Hardening & Technical Support",
     ],
-    badge: "99.99% SLA Uptime",
-    ctaText: "Explore Cloud & Cybersecurity",
+    badge: "99.99% SLA Support",
+    ctaText: "Explore Dedicated Teams",
+    ctaHref: "/services/dedicated-development",
   },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 2. Deep Technical Expertise (Appinventiv 12-Card Matrix)
+// 2. Capabilities & Tech (12 Distinct Specialties)
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface TechCard {
@@ -125,69 +131,69 @@ interface TechCard {
 
 const TECH_EXPERTISE: TechCard[] = [
   {
-    title: "Artificial Intelligence",
-    description: "Embedding intelligence directly into core business operations to drive automated decision-making at scale.",
-    icon: Brain,
-  },
-  {
-    title: "Generative AI & LLMs",
-    description: "Integrating domain-adapted foundation models with internal knowledge systems under enterprise governance.",
-    icon: Sparkles,
-  },
-  {
-    title: "Agentic AI Workflows",
-    description: "Autonomous multi-agent ecosystems executing complex, multi-step asynchronous business logic.",
-    icon: Workflow,
-  },
-  {
-    title: "Cloud & Kubernetes",
-    description: "Resilient containerized topologies with automated failover and elastic multi-region orchestration.",
-    icon: Server,
-  },
-  {
-    title: "Zero-Trust Cybersecurity",
-    description: "End-to-end identity verification, automated vulnerability scanning, and proactive intrusion defenses.",
-    icon: Lock,
-  },
-  {
-    title: "Full-Stack Web Engineering",
-    description: "Modern Next.js, TypeScript, React, and Go backends delivering sub-100ms response times globally.",
+    title: "Web Platforms & Portals",
+    description: "Fast, responsive web apps built with React, Next.js, TypeScript, Node.js, and PHP/MySQL.",
     icon: Globe,
   },
   {
     title: "Mobile App Development",
-    description: "High-performance native iOS, Android, and Flutter applications engineered for smooth 60fps UX.",
+    description: "Smooth native iOS, Android, and cross-platform apps synced seamlessly with your cloud backend.",
     icon: Smartphone,
   },
   {
-    title: "Data Science & Analytics",
-    description: "Real-time streaming pipelines, predictive churn models, and executive business intelligence dashboards.",
+    title: "E-Commerce & Marketplaces",
+    description: "Multi-seller platforms, subscriptions, and high-converting checkouts on custom or Shopify/Magento stacks.",
+    icon: ShoppingBag,
+  },
+  {
+    title: "Dedicated Engineering Pods",
+    description: "Full-time engineers working exclusively on your roadmap with QA, UI/UX, and weekly sprint demos.",
+    icon: Users,
+  },
+  {
+    title: "AI & Machine Learning",
+    description: "Custom AI assistants, NLP search, and smart workflow automation integrated into daily operations.",
+    icon: Brain,
+  },
+  {
+    title: "Data Analytics & BI",
+    description: "Clean data pipelines, forecasting models, and real-time dashboards for clearer business decisions.",
     icon: Database,
   },
   {
-    title: "Legacy Modernization",
-    description: "Deconstructing legacy monoliths into scalable microservices without business disruption.",
-    icon: Layers,
-  },
-  {
-    title: "Microservices & APIs",
-    description: "Event-driven distributed architectures powered by Kafka, gRPC, and high-throughput REST gateways.",
-    icon: Cpu,
-  },
-  {
-    title: "DevOps & GitOps Pipelines",
-    description: "Automated pipelines deploying code from commit to production with automated testing and canary rollouts.",
+    title: "Cloud & DevOps (AWS / GCP)",
+    description: "Elastic cloud hosting, automated testing pipelines, and reliable multi-region deployments.",
     icon: Server,
   },
   {
-    title: "Data Privacy & Compliance",
-    description: "Architectural alignment with HIPAA, GDPR, SOC-2 Type II, and ISO 27001 regulatory standards.",
-    icon: CheckCircle2,
+    title: "IoT & Connected Devices",
+    description: "Smart home, office, and industrial sensor apps pairing real-time telemetry with mobile control.",
+    icon: Cpu,
+  },
+  {
+    title: "Startup MVP & Consulting",
+    description: "Rapid prototyping, technical scoping, and cost-smart architecture to launch faster with less risk.",
+    icon: Compass,
+  },
+  {
+    title: "Legacy Modernization",
+    description: "Upgrading older monoliths into clean, modular software without interrupting active users.",
+    icon: Layers,
+  },
+  {
+    title: "APIs & System Integrations",
+    description: "Secure REST/GraphQL APIs connecting your apps cleanly to CRMs, ERPs, and payment gateways.",
+    icon: Workflow,
+  },
+  {
+    title: "Security & Compliance",
+    description: "Built-in encryption, Zero-Trust access controls, and alignment with HIPAA, GDPR, SOC-2, and PCI standards.",
+    icon: Lock,
   },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 3. Industry Solutions (Appinventiv Sector Experience)
+// 3. Industry Solutions (5 Core Sectors)
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface Industry {
@@ -201,49 +207,49 @@ interface Industry {
 
 const INDUSTRIES: Industry[] = [
   {
-    id: "fintech",
-    name: "FinTech & Banking",
-    icon: CreditCard,
-    headline: "High-throughput financial protocols and automated fraud defenses.",
+    id: "ecommerce",
+    name: "Retail & E-Commerce",
+    icon: ShoppingBag,
+    headline: "Scalable storefronts, marketplaces, and omni-channel shopping experiences.",
     description:
-      "We modernize core banking infrastructure, payment gateways, and trading platforms with real-time AI fraud detection, regulatory compliance, and microsecond ledger synchronization.",
-    highlights: ["AI Fraud Detection", "Sub-Millisecond Ledgers", "Automated AML / KYC", "PCI-DSS Level 1"],
+      "Custom online stores and multi-vendor platforms engineered to handle peak traffic spikes, real-time inventory sync, loyalty programs, and AI-assisted product discovery.",
+    highlights: ["Multi-Vendor Ready", "AI Product Discovery", "Real-Time Inventory", "Fast Global Checkout"],
   },
   {
     id: "healthcare",
     name: "Healthcare & MedTech",
     icon: HeartPulse,
-    headline: "HIPAA-compliant digital care platforms & predictive diagnostics.",
+    headline: "HIPAA-compliant digital care platforms and secure patient workflows.",
     description:
-      "We develop secure healthcare solutions that enhance patient care, streamline clinical workflows, and protect sensitive health data with end-to-end encryption.",
-    highlights: ["HIPAA & HITECH Compliant", "Telehealth & Remote Care", "EHR / EMR Interoperability", "Predictive Patient Analytics"],
-  },
-  {
-    id: "ecommerce",
-    name: "eCommerce & Retail",
-    icon: ShoppingBag,
-    headline: "Headless commerce architectures built for flash sales and global scale.",
-    description:
-      "Our custom retail platforms optimize conversion, support millions of concurrent sessions, and deliver hyper-personalized shopping experiences powered by AI recommendations.",
-    highlights: ["Headless Commerce", "AI Personalized Discovery", "Real-Time Inventory Sync", "Sub-Second Checkout"],
+      "Reliable healthcare applications for clinics, telehealth providers, and wellness platforms—built with end-to-end encryption, patient record integration, and strict regulatory compliance.",
+    highlights: ["HIPAA Compliant", "Telehealth & Care Apps", "Patient Record Sync (EHR)", "Encrypted Health Data"],
   },
   {
     id: "saas",
-    name: "Enterprise SaaS",
+    name: "SaaS & Startups",
     icon: Building2,
-    headline: "Multi-tenant platforms engineered for rapid scale and enterprise retention.",
+    headline: "Multi-user B2B platforms and MVPs engineered to launch fast and scale cleanly.",
     description:
-      "We build resilient B2B software products with granular role-based access, automated recurring billing, self-healing database sharding, and frictionless onboarding.",
-    highlights: ["Multi-Tenant Architecture", "Usage-Based Metering", "Enterprise SSO & SCIM", "SOC-2 Type II Ready"],
+      "Turn product ideas into dependable cloud software with team roles and permissions, automated subscription billing, Single Sign-On (SSO), and clean onboarding flows.",
+    highlights: ["Multi-User Permissions", "Subscription Billing", "Enterprise SSO", "Rapid MVP Launch"],
+  },
+  {
+    id: "fintech",
+    name: "FinTech & Banking",
+    icon: CreditCard,
+    headline: "Secure financial platforms, payment flows, and real-time fraud protection.",
+    description:
+      "Modern payment systems, digital wallets, and financial dashboards built with real-time ledger tracking, automated identity checks (KYC), and bank-grade security standards.",
+    highlights: ["AI Fraud Detection", "Real-Time Ledgers", "Automated KYC / AML", "PCI-DSS Security"],
   },
   {
     id: "logistics",
-    name: "Logistics & Supply Chain",
+    name: "Logistics & Mobility",
     icon: Truck,
-    headline: "End-to-end supply chain visibility and predictive fleet intelligence.",
+    headline: "Live fleet visibility, smart route planning, and automated dispatch systems.",
     description:
-      "We engineer real-time freight tracking, intelligent route optimization, and automated warehouse management platforms that reduce operational drag and improve delivery margins.",
-    highlights: ["AI Route Optimization", "IoT Fleet Telemetry", "Predictive Maintenance", "Automated Dispatch"],
+      "End-to-end tracking, warehouse coordination, and intelligent routing tools that cut delivery delays, lower fuel costs, and keep operators updated in real time.",
+    highlights: ["Smart Route Planning", "Live GPS Telemetry", "Fleet Maintenance Alerts", "Automated Dispatch"],
   },
 ];
 
@@ -253,7 +259,7 @@ const INDUSTRIES: Industry[] = [
 
 export function ServicesSection() {
   const [activeTab, setActiveTab] = useState<"pillars" | "expertise" | "industries">("pillars");
-  const [selectedIndustry, setSelectedIndustry] = useState<string>("fintech");
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("ecommerce");
 
   const currentIndustryData = INDUSTRIES.find((i) => i.id === selectedIndustry) || INDUSTRIES[0];
 
@@ -291,13 +297,13 @@ export function ServicesSection() {
 
           <div className="lg:col-span-5 lg:border-l lg:pl-7 pb-1" style={{ borderColor: 'var(--border)' }}>
             <p className="text-sm sm:text-base md:text-[17px] leading-[1.7] font-normal max-w-md" style={{ color: 'var(--foreground-muted)' }}>
-              Enterprise technology succeeds when architecture, intelligence, and execution align.
-              We build systems that can last, scale responsibly, and stand up to real-world complexity.
+              Great software comes from smart planning, practical AI, and reliable engineering.
+              We build systems that last, scale smoothly, and solve real-world business problems.
             </p>
           </div>
         </motion.div>
 
-        {/* ── Perspective Navigation Tabs (Appinventiv Model) ── */}
+        {/* ── Perspective Navigation Tabs ── */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 pb-6 sm:pb-8 mb-8 sm:mb-12" style={{ borderBottom: "1px solid var(--border)" }}>
           <button
             onClick={() => setActiveTab("pillars")}
@@ -312,7 +318,7 @@ export function ServicesSection() {
               border: "1px solid var(--border-strong)"
             } : {}}
           >
-            Core Service Lines
+            Core Solutions
           </button>
 
           <button
@@ -328,7 +334,7 @@ export function ServicesSection() {
               border: "1px solid var(--border-strong)"
             } : {}}
           >
-            Deep Technical Expertise (12)
+            Capabilities &amp; Tech (12)
           </button>
 
           <button
@@ -413,13 +419,13 @@ export function ServicesSection() {
 
                   {/* Bottom Action Button */}
                   <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
-                    <a
-                      href="#contact"
-                      className="font-mono text-base tracking-[0.1em] uppercase text-brand-accent hover:text-white transition-colors flex items-center gap-2 group/link"
+                    <Link
+                      href={pillar.ctaHref}
+                      className="font-mono text-base tracking-[0.1em] uppercase text-brand-accent hover:opacity-80 transition-opacity flex items-center gap-2 group/link"
                     >
                       <span>{pillar.ctaText}</span>
                       <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                    </a>
+                    </Link>
                   </div>
                 </motion.div>
               );
@@ -460,7 +466,7 @@ export function ServicesSection() {
 
                   <div className="pt-5 mt-5 border-t border-black/[0.06] dark:border-white/[0.05]">
                     <span className="font-mono text-base tracking-[0.08em] uppercase text-neutral-500 dark:text-white/50 group-hover:text-brand-accent transition-colors">
-                      Production Ready &bull; Tier 1
+                      Enterprise Ready &bull; Proven
                     </span>
                   </div>
                 </motion.div>

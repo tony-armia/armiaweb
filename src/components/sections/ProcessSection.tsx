@@ -325,18 +325,8 @@ export function ProcessSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveIdx(idx)}
-                      style={
-                        isActive
-                          ? {
-                              background:
-                                "linear-gradient(180deg, rgba(255, 90, 0, 0.05) 0%, rgba(255, 90, 0, 0.2) 100%)",
-                            }
-                          : undefined
-                      }
-                      className={`relative sm:flex-auto flex items-center justify-center gap-1.5 xl:gap-2 px-3 sm:px-2 xl:px-3.5 py-2.5 sm:py-3 text-center transition-all duration-300 cursor-pointer group ${
-                        isActive
-                          ? "rounded-t-xl shadow-[inset_0_1px_0_rgba(255,90,0,0.16)]"
-                          : "hover:opacity-90"
+                      className={`relative sm:flex-auto flex items-center justify-center gap-1.5 xl:gap-2 px-3 sm:px-2 xl:px-3.5 py-2.5 sm:py-3 text-center transition-colors duration-300 cursor-pointer group ${
+                        isActive ? "" : "hover:opacity-90"
                       }`}
                     >
                       <span

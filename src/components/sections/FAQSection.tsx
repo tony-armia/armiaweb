@@ -49,9 +49,9 @@ export function FAQSection() {
               <span className="block text-brand-accent font-normal">ASKED QUESTIONS.</span>
             </motion.h2>
 
-            <p className="font-mono text-sm sm:text-base md:text-[17px] leading-relaxed mt-3 md:mt-5 uppercase tracking-[0.1em] max-w-[400px]" style={{ color: 'var(--foreground-muted)' }}>
-              COMMON QUESTIONS ABOUT <br />
-              <strong className="font-medium" style={{ color: 'var(--foreground)' }}>ARMIA SYSTEMS</strong> &amp; ENGAGEMENTS.
+            <p className="font-mono text-sm sm:text-base md:text-[17px] leading-relaxed mt-3 md:mt-5 tracking-normal max-w-[400px]" style={{ color: 'var(--foreground-muted)' }}>
+              Common questions about <br />
+              <strong className="font-medium" style={{ color: 'var(--foreground)' }}>Armia Systems</strong> &amp; engagements.
             </p>
           </div>
 

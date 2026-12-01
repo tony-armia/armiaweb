@@ -5,13 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight } from "lucide-react";
+import { X, ChevronRight, ChevronDown } from "lucide-react";
 import { EASE_CUSTOM } from "@/lib/motion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_ITEMS = [
   "SERVICES",
   "PRODUCTS",
+  "TECHNOLOGY",
   "WORK",
   "ABOUT",
   "AI & ML",
@@ -170,20 +171,25 @@ export function Header() {
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               {isHome ? (
                 /* Hero Switcher Dropdown */
-                <div className="relative">
+                <div className="relative flex items-center">
                   <select
                     value={activeHero}
                     onChange={(e) => handleHeroChange(e.target.value as "hero1" | "hero2")}
                     aria-label="Hero Version Switcher"
                     suppressHydrationWarning
-                    className={`backdrop-blur-md border text-xs sm:text-base font-mono tracking-wide px-2 sm:px-3 h-[38px] sm:h-[42px] md:h-[44px] rounded-full outline-none focus:border-neutral-500 transition-all duration-300 cursor-pointer shadow-sm ${pillBase}`}
+                    className={`appearance-none backdrop-blur-md border text-xs sm:text-base font-mono tracking-wide pl-3.5 pr-8 sm:pl-4 sm:pr-9 h-[38px] sm:h-[42px] md:h-[44px] rounded-full outline-none focus:border-neutral-500 transition-all duration-300 cursor-pointer shadow-sm ${pillBase}`}
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   >
                     <option value="hero1" className={isDark ? "bg-neutral-900 text-white" : "bg-white text-neutral-900"}>Hero 1</option>
                     <option value="hero2" className={isDark ? "bg-neutral-900 text-white" : "bg-white text-neutral-900"}>Hero 2</option>
                   </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 sm:right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 opacity-80"
+                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                  />
                 </div>
-              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" ? (
+              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" ? (
                 <Link
                   href="/"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -351,6 +357,10 @@ export function Header() {
                         ? "/products"
                         : label === "SERVICES"
                         ? "/services"
+                        : label === "TECHNOLOGY"
+                        ? "/technology"
+                        : label === "ABOUT"
+                        ? "/company"
                         : isHome
                         ? `#${label.toLowerCase().replace(/\s+/g, "-")}`
                         : `/#${label.toLowerCase().replace(/\s+/g, "-")}`

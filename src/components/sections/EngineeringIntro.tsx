@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -74,13 +75,13 @@ export function EngineeringIntro() {
             </p>
 
             <div>
-              <a
-                href="#services"
+              <Link
+                href="/company"
                 className="inline-flex items-center gap-3 font-mono text-sm sm:text-base font-medium tracking-[0.06em] text-brand-accent hover:text-brand-accent-hover transition-colors group"
               >
                 <span>Discover Armia</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

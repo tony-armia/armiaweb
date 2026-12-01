@@ -1,7 +1,7 @@
 import { NavItem } from "@/types";
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
-  { label: "COMPANY", href: "#company" },
+  { label: "COMPANY", href: "/company" },
   { label: "SERVICES", href: "/services" },
   { label: "WORK", href: "#work" },
   { label: "INSIGHTS", href: "#insights" },

@@ -68,19 +68,19 @@ export function BlogSection() {
 
             {/* Hairline Divider + Engineering Strategy text (Clean baseline alignment) */}
             <div className="hidden md:flex items-end pl-6 border-l pb-1" style={{ borderColor: 'var(--border-strong)' }}>
-              <p className="font-mono text-sm sm:text-base leading-relaxed uppercase tracking-[0.1em] max-w-[340px]" style={{ color: 'var(--foreground-muted)' }}>
-                ENGINEERING ARCHITECTURE,
+              <p className="font-mono text-sm sm:text-base leading-relaxed tracking-normal max-w-[340px]" style={{ color: 'var(--foreground-muted)' }}>
+                Engineering architecture,
                 <br />
-                AI SYSTEMS &amp; TECH STRATEGY.
+                AI systems &amp; tech strategy.
               </p>
             </div>
           </div>
 
           {/* Far Right 3-tier label list — Right-aligned and Baseline Aligned */}
-          <div className="hidden lg:flex flex-col items-end text-right font-mono text-xs sm:text-sm tracking-[0.14em] uppercase leading-relaxed pb-1 pr-0" style={{ color: 'var(--foreground-subtle)' }}>
-            <span>IDEAS</span>
-            <span>SYSTEMS</span>
-            <span>REAL IMPACT</span>
+          <div className="hidden lg:flex flex-col items-end text-right font-mono text-xs sm:text-sm tracking-[0.04em] leading-relaxed pb-1 pr-0" style={{ color: 'var(--foreground-subtle)' }}>
+            <span>Ideas</span>
+            <span>Systems</span>
+            <span>Real impact</span>
           </div>
         </div>
       </div>
