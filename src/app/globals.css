@@ -1120,3 +1120,75 @@ body {
 .light .liquid-glass-label {
   color: #52525b !important;
 }
+
+/* ── Minimal Live Animated Card Border ── */
+@property --live-bx {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+@property --live-by {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+@keyframes live-border-travel {
+  0%   { --live-bx: 0%;   --live-by: 0%; }
+  44%  { --live-bx: 100%; --live-by: 0%; }
+  50%  { --live-bx: 100%; --live-by: 100%; }
+  94%  { --live-bx: 0%;   --live-by: 100%; }
+  100% { --live-bx: 0%;   --live-by: 0%; }
+}
+
+.live-border-card {
+  position: relative;
+}
+
+.live-border-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    radial-gradient(
+      240px 64px at var(--live-bx) var(--live-by),
+      rgba(255, 198, 155, 0.92) 0%,
+      rgba(255, 90, 0, 0.72) 34%,
+      rgba(255, 90, 0, 0.15) 66%,
+      transparent 100%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: live-border-travel 8s linear infinite;
+}
+
+.light .live-border-card::after {
+  background:
+    radial-gradient(
+      240px 64px at var(--live-bx) var(--live-by),
+      rgba(255, 120, 40, 0.95) 0%,
+      rgba(255, 90, 0, 0.65) 36%,
+      rgba(255, 90, 0, 0.14) 68%,
+      transparent 100%
+    ),
+    linear-gradient(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.09));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-border-card::after {
+    animation: none;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+  }
+
+  .light .live-border-card::after {
+    background: linear-gradient(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.09));
+  }
+}

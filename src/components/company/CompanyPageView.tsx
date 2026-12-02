@@ -129,7 +129,7 @@ export function CompanyPageView() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: EASE_CUSTOM }}
-              className="mt-8 sm:mt-10 rounded-2xl border border-white/[0.1] bg-[#0d0d0d] overflow-hidden"
+              className="live-border-card mt-8 sm:mt-10 rounded-2xl bg-[#0d0d0d] overflow-hidden"
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
                 {COMPANY_HERO.stats.map((stat, idx) => (

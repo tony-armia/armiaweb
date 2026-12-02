@@ -189,7 +189,7 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   />
                 </div>
-              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" ? (
+              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" || pathname === "/careers" ? (
                 <Link
                   href="/"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -361,6 +361,8 @@ export function Header() {
                         ? "/technology"
                         : label === "ABOUT"
                         ? "/company"
+                        : label === "CAREERS"
+                        ? "/careers"
                         : isHome
                         ? `#${label.toLowerCase().replace(/\s+/g, "-")}`
                         : `/#${label.toLowerCase().replace(/\s+/g, "-")}`
