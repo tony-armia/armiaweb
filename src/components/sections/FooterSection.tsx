@@ -12,6 +12,7 @@ import { EASE_CUSTOM, fadeUp, VIEWPORT_ONCE } from "@/lib/motion";
 const FOOTER_LINKS = [
   { label: "Company Overview", href: "/company", externalArrow: true },
   { label: "Technologies", href: "/technology", externalArrow: true },
+  { label: "Project Portfolio", href: "/portfolio", externalArrow: true },
   { label: "Careers & Openings", href: "/careers", externalArrow: true },
   { label: "Case Studies & Work", href: "/work", externalArrow: true },
   { label: "Products & Platforms", href: "/products", externalArrow: true },

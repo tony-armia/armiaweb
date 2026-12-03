@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { GridLines } from "@/components/ui/GridLines";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { useSmoothScroll } from "@/components/parallax/SmoothScrollProvider";
 import { EASE_CUSTOM, VIEWPORT_ONCE } from "@/lib/motion";
 import {
   CAREERS_HERO,
@@ -52,6 +53,7 @@ export function CareersPageView() {
     JOB_OPENINGS[0]?.id ?? null
   );
   const [applyRole, setApplyRole] = useState<string | null>(null);
+  const { lenis } = useSmoothScroll();
   const [applicant, setApplicant] = useState({
     name: "",
     email: "",
@@ -95,14 +97,22 @@ export function CareersPageView() {
 
   useEffect(() => {
     if (!applyRole) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setApplyRole(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [applyRole]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      lenis?.start();
+    };
+  }, [applyRole, lenis]);
 
   const openApplyModal = (roleTitle: string) => {
     setIsSubmitted(false);
@@ -744,18 +754,20 @@ export function CareersPageView() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="apply-modal-title"
           >
             <motion.div
               data-theme="dark"
+              data-lenis-prevent
               initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: EASE_CUSTOM }}
-              className="relative w-full max-w-xl rounded-2xl sm:rounded-3xl bg-[#0e0e0e] border border-white/15 p-6 sm:p-8 text-white shadow-2xl my-auto"
+              className="relative w-full max-w-xl rounded-2xl sm:rounded-3xl bg-[#0e0e0e] border border-white/15 p-6 sm:p-8 text-white shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
               style={{ backgroundColor: "#0e0e0e", color: "#ffffff" }}
             >
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-5">

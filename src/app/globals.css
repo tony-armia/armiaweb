@@ -1192,3 +1192,46 @@ body {
     background: linear-gradient(rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.09));
   }
 }
+
+/* ── Smooth Image-to-Content Seam Gradients (Portfolio Horizontal Cards) ── */
+.portfolio-seam-right {
+  background: linear-gradient(
+    to left,
+    #0d0d0d 0%,
+    rgba(13, 13, 13, 0.88) 18%,
+    rgba(13, 13, 13, 0.52) 48%,
+    rgba(13, 13, 13, 0.16) 78%,
+    transparent 100%
+  );
+}
+
+.portfolio-seam-bottom {
+  background: linear-gradient(
+    to top,
+    #0d0d0d 0%,
+    rgba(13, 13, 13, 0.85) 24%,
+    rgba(13, 13, 13, 0.4) 60%,
+    transparent 100%
+  );
+}
+
+.light .portfolio-seam-right {
+  background: linear-gradient(
+    to left,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.88) 18%,
+    rgba(255, 255, 255, 0.54) 48%,
+    rgba(255, 255, 255, 0.16) 78%,
+    transparent 100%
+  );
+}
+
+.light .portfolio-seam-bottom {
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.86) 24%,
+    rgba(255, 255, 255, 0.4) 60%,
+    transparent 100%
+  );
+}
