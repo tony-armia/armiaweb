@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function CaseStudiesRedirect() {
-  redirect("/work");
+  redirect("/portfolio");
 }

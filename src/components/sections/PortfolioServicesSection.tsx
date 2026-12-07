@@ -213,10 +213,10 @@ export function PortfolioServicesSection() {
               Selected enterprise builds engineered for scale and measurable outcomes.
             </p>
             <Link
-              href="/work"
+              href="/portfolio"
               className="font-mono text-sm sm:text-base text-brand-accent tracking-[0.12em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-2 group cursor-pointer w-fit"
             >
-              <span>ALL WORK</span>
+              <span>ALL PORTFOLIO</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </div>

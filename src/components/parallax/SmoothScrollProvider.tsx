@@ -1,16 +1,19 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useMemo, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 interface SmoothScrollContextType {
-  lenis: Lenis | null;
+  stop: () => void;
+  start: () => void;
   scrollTo: (target: string | HTMLElement | number, options?: Record<string, unknown>) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextType>({
-  lenis: null,
+  stop: () => {},
+  start: () => {},
   scrollTo: () => {},
 });
 
@@ -19,7 +22,7 @@ export function useSmoothScroll() {
 }
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -27,6 +30,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       return;
+    }
+
+    // Ensure native scroll starts at 0 before Lenis reads initial scrollY (unless targeting a hash)
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     // Initialize Lenis with direct-response lerp for zero input lag and buttery momentum
@@ -41,7 +49,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     });
 
     lenisRef.current = lenis;
-    setLenisInstance(lenis);
+
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
 
     // Continuous requestAnimationFrame loop
     let rafId: number;
@@ -77,25 +88,55 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
-      setLenisInstance(null);
     };
   }, []);
 
-  const scrollTo = (target: string | HTMLElement | number, options?: Record<string, unknown>) => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, options);
-    } else if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: "smooth" });
-    } else if (typeof target === "string") {
-      const el = document.querySelector(target);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    } else if (target instanceof HTMLElement) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  // Reset Lenis & window scroll to top when navigating between routes sharing SmoothScrollProvider
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash) return;
+
+    const resetTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    };
+
+    resetTop();
+    const rafId = requestAnimationFrame(resetTop);
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname]);
+
+  const stop = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+
+  const start = useCallback(() => {
+    lenisRef.current?.start();
+  }, []);
+
+  const scrollTo = useCallback(
+    (target: string | HTMLElement | number, options?: Record<string, unknown>) => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, options);
+      } else if (typeof target === "number") {
+        window.scrollTo({ top: target, behavior: "smooth" });
+      } else if (typeof target === "string") {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else if (target instanceof HTMLElement) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    []
+  );
+
+  const value = useMemo(
+    () => ({ stop, start, scrollTo }),
+    [stop, start, scrollTo]
+  );
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis: lenisInstance, scrollTo }}>
+    <SmoothScrollContext.Provider value={value}>
       {children}
     </SmoothScrollContext.Provider>
   );

@@ -14,7 +14,6 @@ const NAV_ITEMS = [
   "PRODUCTS",
   "TECHNOLOGY",
   "PORTFOLIO",
-  "WORK",
   "ABOUT",
   "AI & ML",
   "CLOUD",
@@ -190,7 +189,7 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   />
                 </div>
-              ) : pathname === "/work" || pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" || pathname === "/careers" || pathname === "/portfolio" ? (
+              ) : pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" || pathname === "/careers" || pathname === "/portfolio" ? (
                 <Link
                   href="/"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -247,7 +246,7 @@ export function Header() {
                     ALL PRODUCTS
                   </span>
                 </Link>
-              ) : pathname.startsWith("/portfolio/") ? (
+              ) : (
                 <Link
                   href="/portfolio"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -264,25 +263,6 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   >
                     ALL PORTFOLIO
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href="/work"
-                  className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
-                  style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
-                >
-                  <span
-                    className="font-bold transition-transform duration-300 group-hover:-translate-x-0.5"
-                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
-                  >
-                    ←
-                  </span>
-                  <span
-                    className="text-xs sm:text-sm font-semibold tracking-wider transition-colors"
-                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
-                  >
-                    ALL WORK
                   </span>
                 </Link>
               )}
@@ -371,9 +351,7 @@ export function Header() {
                 >
                   <Link
                     href={
-                      label === "WORK"
-                        ? "/work"
-                        : label === "PRODUCTS"
+                      label === "PRODUCTS"
                         ? "/products"
                         : label === "SERVICES"
                         ? "/services"

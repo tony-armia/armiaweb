@@ -14,7 +14,6 @@ const FOOTER_LINKS = [
   { label: "Technologies", href: "/technology", externalArrow: true },
   { label: "Project Portfolio", href: "/portfolio", externalArrow: true },
   { label: "Careers & Openings", href: "/careers", externalArrow: true },
-  { label: "Case Studies & Work", href: "/work", externalArrow: true },
   { label: "Products & Platforms", href: "/products", externalArrow: true },
   { label: "Core Services", href: "/services", externalArrow: true },
   { label: "Delivery Process", href: "/#process", externalArrow: false },

@@ -34,7 +34,7 @@ export function PortfolioPageView() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [activeProject, setActiveProject] = useState<PortfolioItem | null>(null);
-  const { lenis } = useSmoothScroll();
+  const { stop, start } = useSmoothScroll();
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -92,7 +92,7 @@ export function PortfolioPageView() {
     if (!activeProject) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    lenis?.stop();
+    stop();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveProject(null);
@@ -101,9 +101,9 @@ export function PortfolioPageView() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      lenis?.start();
+      start();
     };
-  }, [activeProject, lenis]);
+  }, [activeProject, stop, start]);
 
   return (
     <div className="relative w-full min-h-screen transition-colors duration-400 select-none">
@@ -186,18 +186,12 @@ export function PortfolioPageView() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/work"
-                    className="inline-flex items-center gap-2.5 h-[44px] px-5 rounded-full bg-brand-accent hover:bg-[#ff4500] text-white font-mono text-xs tracking-[0.12em] uppercase font-semibold transition-all duration-300 shadow-[0_0_20px_rgba(255,90,0,0.3)]"
-                  >
-                    <span>EXPLORE CASE STUDIES</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 h-[44px] px-5 rounded-full border border-white/[0.15] hover:border-brand-accent/60 text-white hover:text-brand-accent font-mono text-xs tracking-[0.12em] uppercase font-medium transition-colors"
+                    className="inline-flex items-center gap-2.5 h-[44px] px-5 rounded-full bg-brand-accent hover:bg-[#ff4500] text-white font-mono text-xs tracking-[0.12em] uppercase font-semibold transition-all duration-300 shadow-[0_0_20px_rgba(255,90,0,0.3)]"
                   >
                     <span>DISCUSS A PROJECT</span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
               </motion.div>
@@ -310,17 +304,15 @@ export function PortfolioPageView() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono text-xs tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer border ${
-                        active
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono text-xs tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer border ${active
                           ? "bg-brand-accent border-brand-accent text-white shadow-[0_0_16px_rgba(255,90,0,0.3)]"
                           : "bg-white/[0.03] border-white/[0.1] text-white/75 hover:border-brand-accent/45 hover:text-white"
-                      }`}
+                        }`}
                     >
                       <span>{cat}</span>
                       <span
-                        className={`text-[11px] font-semibold ${
-                          active ? "text-white/90" : "text-brand-accent"
-                        }`}
+                        className={`text-[11px] font-semibold ${active ? "text-white/90" : "text-brand-accent"
+                          }`}
                       >
                         {String(count).padStart(2, "0")}
                       </span>
@@ -479,9 +471,8 @@ export function PortfolioPageView() {
                           : `LOAD ALL ${filteredItems.length} PROJECTS`}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-brand-accent transition-transform duration-300 ${
-                          showAll ? "rotate-180" : ""
-                        }`}
+                        className={`w-4 h-4 text-brand-accent transition-transform duration-300 ${showAll ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                   </div>

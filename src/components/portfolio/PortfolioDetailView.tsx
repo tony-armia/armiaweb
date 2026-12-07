@@ -44,13 +44,13 @@ export function PortfolioDetailView({
   );
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-  const { lenis } = useSmoothScroll();
+  const { stop, start } = useSmoothScroll();
 
   useEffect(() => {
     if (!lightboxSrc) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    lenis?.stop();
+    stop();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxSrc(null);
@@ -59,9 +59,9 @@ export function PortfolioDetailView({
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      lenis?.start();
+      start();
     };
-  }, [lightboxSrc, lenis]);
+  }, [lightboxSrc, stop, start]);
 
   const heroVisual = item.heroImage || item.image;
   const featureHeading = item.featureSectionTitle || "Key Features";

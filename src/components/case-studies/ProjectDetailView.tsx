@@ -56,17 +56,17 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 font-mono text-xs sm:text-base tracking-[0.14em] text-white/70 uppercase font-medium">
                 <Link href="/" className="hover:text-brand-accent transition-colors">HOME</Link>
                 <span className="text-white/30">/</span>
-                <Link href="/work" className="hover:text-brand-accent transition-colors">CASE STUDIES</Link>
+                <Link href="/portfolio" className="hover:text-brand-accent transition-colors">PORTFOLIO</Link>
                 <span className="text-white/30">/</span>
                 <span className="text-brand-accent font-semibold">{project.title.toUpperCase()}</span>
               </div>
 
               <Link
-                href="/work"
+                href="/portfolio"
                 className="inline-flex items-center gap-2 font-mono text-xs sm:text-base tracking-[0.14em] uppercase text-white/80 hover:text-brand-accent transition-colors group font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span>ALL CASE STUDIES</span>
+                <span>ALL PORTFOLIO</span>
               </Link>
             </motion.div>
 
@@ -342,10 +342,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               </div>
 
               <Link
-                href="/work"
+                href="/portfolio"
                 className="font-mono text-xs sm:text-base tracking-[0.1em] text-brand-accent hover:text-white transition-colors flex items-center gap-2 group shrink-0 font-medium"
               >
-                <span>ALL CASE STUDIES</span>
+                <span>ALL PORTFOLIO</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1 font-bold">→</span>
               </Link>
             </div>
@@ -437,10 +437,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                   </a>
 
                   <Link
-                    href="/work"
+                    href="/portfolio"
                     className="inline-flex items-center justify-center h-[46px] sm:h-[52px] px-6 sm:px-8 rounded-full font-mono text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.14em] uppercase text-white/85 hover:text-white border border-white/20 hover:border-white/40 bg-white/[0.04] hover:bg-white/[0.08] transition-all duration-300 font-semibold w-full sm:w-auto"
                   >
-                    <span>BROWSE MORE WORK</span>
+                    <span>EXPLORE PORTFOLIO</span>
                   </Link>
                 </div>
               </div>
