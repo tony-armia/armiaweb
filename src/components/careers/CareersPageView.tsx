@@ -53,7 +53,7 @@ export function CareersPageView() {
     JOB_OPENINGS[0]?.id ?? null
   );
   const [applyRole, setApplyRole] = useState<string | null>(null);
-  const { lenis } = useSmoothScroll();
+  const { stop, start } = useSmoothScroll();
   const [applicant, setApplicant] = useState({
     name: "",
     email: "",
@@ -99,7 +99,7 @@ export function CareersPageView() {
     if (!applyRole) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    lenis?.stop();
+    stop();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -110,9 +110,9 @@ export function CareersPageView() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      lenis?.start();
+      start();
     };
-  }, [applyRole, lenis]);
+  }, [applyRole, stop, start]);
 
   const openApplyModal = (roleTitle: string) => {
     setIsSubmitted(false);
