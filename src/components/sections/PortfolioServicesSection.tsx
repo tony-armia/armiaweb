@@ -11,10 +11,10 @@ import { useRotator } from "@/hooks/useRotator";
 import { RotatorTabStrip } from "@/components/ui/RotatorTabStrip";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Portfolio Data (5 Case Studies)
+// Portfolio Data (5 Featured Projects)
 // ─────────────────────────────────────────────────────────────────────────────
 
-interface CaseStudyItem {
+interface PortfolioItem {
   id: string;
   num: string;
   category: string;
@@ -25,7 +25,7 @@ interface CaseStudyItem {
   link?: string;
 }
 
-const servicesData: CaseStudyItem[] = [
+const servicesData: PortfolioItem[] = [
   {
     id: "01",
     num: "/01",
@@ -196,27 +196,27 @@ export function PortfolioServicesSection() {
         <div className="relative w-full flex flex-col md:flex-row items-start md:items-end mb-8 md:mb-12">
           {/* Far Left Section Marker: 10.8% to 30.3% */}
           <div className="w-full md:w-[19.5%] md:ml-[10.8%] px-4 sm:px-6 md:px-0 self-start pt-1.5 mb-3 md:mb-0">
-            <SectionEyebrow number="04" label="CASE STUDIES" className="!mb-0" />
+            <SectionEyebrow number="04" label="PORTFOLIO" className="!mb-0" />
           </div>
 
           {/* Heading Block: 30.3% to 69.3% */}
           <div className="w-full md:w-[39.0%] px-4 sm:px-6 md:px-0 mb-5 md:mb-0">
             <h2 className="font-sans text-[clamp(2.0rem,3.6vw,3.9rem)] font-light tracking-[-0.03em] leading-[0.98] text-left uppercase">
-              <span className="block" style={{ color: 'var(--foreground)' }}>CASE</span>
-              <span className="block text-brand-accent font-normal">STUDIES.</span>
+              <span className="block" style={{ color: 'var(--foreground)' }}>SELECTED</span>
+              <span className="block text-brand-accent font-normal">PROJECTS.</span>
             </h2>
           </div>
 
           {/* Right Supporting Copy / Link: 69.3% to 88.8% */}
           <div className="w-full md:w-[19.5%] px-4 sm:px-6 md:px-0 md:border-l md:pl-6 pb-1 flex flex-col gap-3 justify-end" style={{ borderColor: 'var(--border)' }}>
             <p className="font-sans text-sm sm:text-[15px] leading-[1.6]" style={{ color: 'var(--foreground-muted)' }}>
-              Selected enterprise builds engineered for scale and measurable outcomes.
+              Enterprise software engineered for scale and measurable outcomes.
             </p>
             <Link
               href="/portfolio"
-              className="font-mono text-sm sm:text-base text-brand-accent tracking-[0.12em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-2 group cursor-pointer w-fit"
+              className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
             >
-              <span>ALL PORTFOLIO</span>
+              <span>View Full Portfolio</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </div>
@@ -230,7 +230,7 @@ export function PortfolioServicesSection() {
         >
           <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-14 items-center">
             
-            {/* ── Left Column: Large Hero Case Study Image Showcase (7 cols) ── */}
+            {/* ── Left Column: Large Featured Project Visual (7 cols) ── */}
             <div className="md:col-span-7 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -254,7 +254,7 @@ export function PortfolioServicesSection() {
                     </span>
                   </motion.div>
 
-                  {/* Large High-Impact Case Study Device / Product Image */}
+                  {/* Large High-Impact Project Visual */}
                   <motion.div
                     variants={imageVariants}
                     className="relative overflow-hidden w-full aspect-[16/10] bg-neutral-900 border border-white/10 shadow-2xl rounded-2xl group"
@@ -274,7 +274,7 @@ export function PortfolioServicesSection() {
                         {/* Hover Overlay Badge */}
                         <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
                           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-[#ff5a00]/60 text-white font-mono text-xs tracking-wider uppercase shadow-[0_0_16px_rgba(255,90,0,0.4)]">
-                            <span>EXPLORE CASE STUDY</span>
+                            <span>OPEN PROJECT</span>
                             <span className="text-[#ff5a00] font-bold">↗</span>
                           </div>
                         </div>
@@ -359,14 +359,14 @@ export function PortfolioServicesSection() {
                       </ul>
                     </div>
 
-                    {/* Prominent Case Study Button */}
+                    {/* Prominent Project CTA Button */}
                     {service.link && (
                       <motion.div variants={fadeUpVariants} className="mb-6">
                         <Link
                           href={service.link}
                           className="inline-flex items-center justify-between gap-4 bg-brand-accent hover:bg-[#ff4500] text-white h-[46px] sm:h-[48px] px-6 rounded-full font-mono text-xs sm:text-sm tracking-[0.12em] uppercase font-semibold transition-all duration-300 shadow-[0_0_20px_rgba(255,90,0,0.35)] hover:shadow-[0_0_28px_rgba(255,90,0,0.55)] group/btn cursor-pointer"
                         >
-                          <span>READ {service.title.toUpperCase()} CASE STUDY</span>
+                          <span>VIEW {service.title.toUpperCase()}</span>
                           <div className="flex items-center justify-center h-6 w-6 rounded-full bg-white text-brand-accent transition-transform duration-300 group-hover/btn:translate-x-0.5 shrink-0 shadow-sm">
                             <span className="text-brand-accent text-sm font-bold leading-none select-none" style={{ color: "#ff5a00" }}>›</span>
                           </div>
