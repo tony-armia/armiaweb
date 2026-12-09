@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useSyncExternalStore } from "react";
 import { motion, useTransform, useScroll } from "framer-motion";
 import { HeroGlobeVisual } from "@/components/effects/HeroGlobeVisual";
 import { DaqBackgroundVisual } from "@/components/effects/DaqBackgroundVisual";
@@ -8,13 +8,22 @@ import { HeroStatsTimeline } from "@/components/ui/HeroStatsTimeline";
 import { HeroRotatingStatement } from "@/components/ui/HeroRotatingStatement";
 import { DaqAnimatedTitle } from "@/components/ui/DaqAnimatedTitle";
 import { useAppReady } from "@/hooks/useAppReady";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { useSmoothScroll } from "@/components/parallax/SmoothScrollProvider";
+import { ArrowUpRight, ArrowRight, ArrowDown } from "lucide-react";
+
+const emptySubscribe = () => () => {};
 
 export function HeroSection() {
   const [activeHero, setActiveHero] = useState<"hero1" | "hero2">("hero1");
   const containerRef = useRef<HTMLDivElement>(null);
   const isAppReady = useAppReady();
   const [isThemeLight, setIsThemeLight] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const { scrollTo } = useSmoothScroll();
 
   // Synchronize active hero with URL query parameters (e.g. ?hero=Hero+2 or ?hero=hero2)
   useEffect(() => {
@@ -67,10 +76,12 @@ export function HeroSection() {
 
   const yParallaxBottom = useTransform(scrollY, [0, 300], [0, 40]);
   const opacityParallaxBottom = useTransform(scrollY, [0, 200], [1, 0]);
-  const opacityParallaxWatermark = useTransform(scrollY, [0, 200], [0.08, 0]);
 
   const handleScrollDown = () => {
-    if (typeof window !== "undefined") {
+    const nextSection = containerRef.current?.nextElementSibling as HTMLElement | null;
+    if (nextSection) {
+      scrollTo(nextSection, { duration: 1.0 });
+    } else if (typeof window !== "undefined") {
       window.scrollBy({
         top: window.innerHeight,
         behavior: "smooth",
@@ -108,17 +119,20 @@ export function HeroSection() {
       {activeHero === "hero1" ? (
         <div className="relative w-full min-h-[100svh] lg:h-full flex items-center justify-center pointer-events-none">
           {/* DAQ-inspired animated SVG and liquid fluid background */}
-          <motion.div className="absolute inset-0 z-0 will-change-transform" style={{ y: yParallaxGlobe, opacity: opacityParallaxGlobe }}>
+          <motion.div
+            className="absolute inset-0 z-0 will-change-transform"
+            style={hasMounted ? { y: yParallaxGlobe, opacity: opacityParallaxGlobe } : undefined}
+          >
             <DaqBackgroundVisual isLight={isLight} />
           </motion.div>
 
-          <div className="relative z-10 w-full max-w-[1920px] mx-auto pointer-events-auto min-h-[100svh] lg:h-full pt-24 sm:pt-32 md:pt-40 pb-20 sm:pb-24 lg:pb-0 flex flex-col justify-center">
+          <div className="relative z-10 w-full max-w-[1920px] mx-auto pointer-events-auto min-h-[100svh] lg:h-full pt-24 sm:pt-32 md:pt-40 pb-24 sm:pb-28 lg:pb-0 flex flex-col justify-center">
             <div className="w-full px-4 sm:px-6 md:px-0 md:w-[78%] md:ml-[10.8%] flex flex-col items-start justify-start text-left">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={isAppReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                style={{ y: yParallaxText, opacity: opacityParallaxText }}
+                style={hasMounted ? { y: yParallaxText, opacity: opacityParallaxText } : undefined}
                 className="max-w-5xl lg:max-w-6xl will-change-transform"
               >
                 {/* Minimal Trust Separator */}
@@ -190,33 +204,73 @@ export function HeroSection() {
             </div>
           </div>
 
+          {/* Bottom-Center Minimal Scroll Indicator */}
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12 }}
+            animate={isAppReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
+            onClick={handleScrollDown}
+            aria-label="Scroll to next section"
+            className={`group absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer ${
+              isLight
+                ? "text-neutral-600 hover:text-neutral-900"
+                : "text-white/55 hover:text-white"
+            }`}
+          >
+            <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase font-medium">
+              SCROLL
+            </span>
+            <span
+              className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${
+                isLight
+                  ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
+                  : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
+              }`}
+            >
+              <motion.span
+                animate={{ y: [-1, 2, -1] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                className="flex items-center justify-center"
+              >
+                <ArrowDown className="w-3.5 h-3.5 stroke-[1.75]" />
+              </motion.span>
+            </span>
+          </motion.button>
+
           {/* Huge Faint Watermark (Bottom Right) */}
           <motion.div
-            style={{ y: yParallaxBottom, opacity: opacityParallaxWatermark }}
-            className={`absolute bottom-6 right-4 sm:bottom-8 sm:right-6 md:right-[10.8%] flex flex-col items-end pointer-events-none select-none z-10 will-change-transform transition-all duration-700 ease-in-out ${
+            style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
+            className={`absolute bottom-6 right-4 sm:bottom-8 sm:right-6 md:right-[10.8%] pointer-events-none select-none z-10 will-change-transform ${
               isLight ? "mix-blend-multiply" : "mix-blend-screen"
             }`}
           >
-            <span
-              className={`font-sans font-black text-[90px] xs:text-[120px] sm:text-[180px] md:text-[220px] leading-[0.75] tracking-tighter z-20 transition-colors duration-700 ease-in-out ${
-                isLight ? "text-neutral-900" : "text-white/80"
-              }`}
-            >
-              23
-            </span>
-            <span
-              className={`font-mono text-xs sm:text-base tracking-[0.25em] uppercase mr-1 mt-1 transition-colors duration-700 ease-in-out ${
-                isLight ? "text-neutral-800 font-semibold" : "text-white/50"
-              }`}
-            >
-              Years
-            </span>
+            <div className="flex flex-col items-end opacity-[0.08]">
+              <span
+                className={`font-sans font-black text-[90px] xs:text-[120px] sm:text-[180px] md:text-[220px] leading-[0.75] tracking-tighter z-20 transition-colors duration-700 ease-in-out ${
+                  isLight ? "text-neutral-900" : "text-white/80"
+                }`}
+              >
+                23
+              </span>
+              <span
+                className={`font-mono text-xs sm:text-base tracking-[0.25em] uppercase mr-1 mt-1 transition-colors duration-700 ease-in-out ${
+                  isLight ? "text-neutral-800 font-semibold" : "text-white/50"
+                }`}
+              >
+                Years
+              </span>
+            </div>
           </motion.div>
         </div>
       ) : (
         <>
           {/* ── Background Earth Globe Visual (Cinematic Orbit with Warm Atmospheric Sunrise) ── */}
-          <motion.div className="absolute inset-0 z-0 will-change-transform" style={{ y: yParallaxGlobe, opacity: opacityParallaxGlobe }}>
+          <motion.div
+            className="absolute inset-0 z-0 will-change-transform"
+            style={hasMounted ? { y: yParallaxGlobe, opacity: opacityParallaxGlobe } : undefined}
+          >
             <HeroGlobeVisual isLight={isLight} />
           </motion.div>
 
@@ -228,7 +282,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={isAppReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                style={{ y: yParallaxText, opacity: opacityParallaxText }}
+                style={hasMounted ? { y: yParallaxText, opacity: opacityParallaxText } : undefined}
                 className="relative mx-auto flex flex-col items-center max-w-5xl will-change-transform"
               >
                 {/* ── Minimal Typographic Slash-Style Eyebrow ── */}
@@ -374,26 +428,44 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isAppReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              style={{ y: yParallaxBottom, opacity: opacityParallaxBottom }}
+              style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
               className="absolute bottom-8 sm:bottom-10 md:bottom-12 left-6 sm:left-10 md:left-[10.8%] hidden xl:block z-20"
             >
               <HeroRotatingStatement isLight={isLight} />
             </motion.div>
 
-            {/* ── Bottom-Right Minimal Down Arrow (Elysium scroll indicator) ── */}
+            {/* ── Bottom-Center Minimal Scroll Indicator ── */}
             <motion.button
+              type="button"
               initial={{ opacity: 0, y: 15 }}
               animate={isAppReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               transition={{ duration: 0.9, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              style={{ y: yParallaxBottom, opacity: opacityParallaxBottom }}
+              style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
               onClick={handleScrollDown}
-              className={`group absolute bottom-10 sm:bottom-12 md:bottom-14 right-6 sm:right-10 md:right-[10.8%] flex items-center justify-center p-2 text-xl transition-all duration-700 ease-in-out pointer-events-auto ${
-                isLight ? "text-black/40 hover:text-black" : "text-white/50 hover:text-white"
-              }`}
               aria-label="Scroll to next section"
+              className={`group absolute bottom-8 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer z-20 ${
+                isLight
+                  ? "text-neutral-600 hover:text-neutral-900"
+                  : "text-white/55 hover:text-white"
+              }`}
             >
-              <span className="inline-block transition-transform duration-300 group-hover:translate-y-1.5">
-                ↓
+              <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase font-medium">
+                SCROLL
+              </span>
+              <span
+                className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${
+                  isLight
+                    ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
+                    : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
+                }`}
+              >
+                <motion.span
+                  animate={{ y: [-1, 2, -1] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                  className="flex items-center justify-center"
+                >
+                  <ArrowDown className="w-3.5 h-3.5 stroke-[1.75]" />
+                </motion.span>
               </span>
             </motion.button>
           </div>

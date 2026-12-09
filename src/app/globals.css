@@ -1235,3 +1235,105 @@ body {
     transparent 100%
   );
 }
+
+/* ── Minimal Liquid Glass Partner Ticker (Dark & Light Modes) ── */
+.partner-ticker-bar {
+  background-color: #08090b;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.partner-ticker-fade-left {
+  background: linear-gradient(to right, #08090b 0%, transparent 100%);
+}
+
+.partner-ticker-fade-right {
+  background: linear-gradient(to left, #08090b 0%, transparent 100%);
+}
+
+.partner-ticker-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.partner-ticker-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.partner-ticker-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    transparent 100%
+  );
+}
+
+.light .partner-ticker-bar {
+  background-color: #f3f4f6 !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .partner-ticker-fade-left {
+  background: linear-gradient(to right, #f3f4f6 0%, transparent 100%) !important;
+}
+
+.light .partner-ticker-fade-right {
+  background: linear-gradient(to left, #f3f4f6 0%, transparent 100%) !important;
+}
+
+.light .partner-ticker-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  ) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03),
+    0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+
+.light .partner-ticker-card:hover {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 22px rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .partner-ticker-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    transparent 100%
+  ) !important;
+}
+
+@keyframes partner-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-ticker-track {
+  animation: partner-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-ticker-track {
+    animation: none;
+  }
+}

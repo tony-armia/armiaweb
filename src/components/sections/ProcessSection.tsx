@@ -415,12 +415,12 @@ export function ProcessSection() {
 
               {/* Bottom Liquid Glass Body (High-Contrast Readability) */}
               <div className="liquid-glass-body relative z-10 p-5 sm:p-6 lg:p-7 space-y-5">
-                {/* Header Row: Statement on Left, Key SLA Metric on Right */}
+                {/* Header Row: Statement on Left, Reliability Metric on Right */}
                 <div className="liquid-glass-divider flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b">
                   <h4 className="liquid-glass-title font-sans font-normal text-lg sm:text-xl leading-snug">
-                    Built for Security.
+                    Built to Last.
                     <br />
-                    Engineered for Performance.
+                    Designed for Growth.
                   </h4>
 
                   <div className="liquid-glass-divider flex items-baseline sm:flex-col sm:items-end justify-between sm:justify-center gap-2 sm:gap-1 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-l sm:pl-5">
@@ -428,28 +428,27 @@ export function ProcessSection() {
                       99.99%
                     </div>
                     <div className="liquid-glass-label font-mono text-[11px] tracking-[0.12em] uppercase font-medium sm:text-right">
-                      SLA UPTIME
+                      RELIABILITY
                     </div>
                   </div>
                 </div>
 
                 {/* Concise Summary */}
                 <p className="liquid-glass-copy font-sans text-sm sm:text-base leading-[1.65]">
-                  Dedicated sprint leads, 2-week Jira iterations, and automated quality gates built into every release.
+                  Dedicated project leads, clear two-week progress milestones, and thorough quality checks before every launch.
                 </p>
 
-                {/* Primary CTA */}
+                {/* High-Visibility Primary CTA */}
                 <div className="pt-1">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-3 group"
+                    className="group inline-flex items-center justify-between gap-4 bg-[#FF5A00] hover:bg-[#ff4500] text-white h-[48px] px-5 sm:px-6 rounded-full font-mono text-xs sm:text-[13px] tracking-[0.12em] uppercase font-semibold transition-all duration-300 shadow-[0_6px_24px_rgba(255,90,0,0.4)] hover:shadow-[0_8px_30px_rgba(255,90,0,0.55)] w-full sm:w-auto"
+                    style={{ color: "#ffffff" }}
                   >
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FF5A00] text-white flex items-center justify-center shadow-md shadow-[#FF5A00]/25 transition-transform duration-300 group-hover:scale-105 shrink-0">
-                      <ArrowRight className="w-4 h-4" />
+                    <span style={{ color: "#ffffff" }}>BOOK A FREE CONSULTATION</span>
+                    <div className="w-7 h-7 rounded-full bg-white text-[#FF5A00] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 shrink-0 shadow-sm">
+                      <ArrowRight className="w-3.5 h-3.5" style={{ color: "#FF5A00" }} />
                     </div>
-                    <span className="liquid-glass-cta font-mono text-xs sm:text-[13px] tracking-[0.1em] uppercase font-medium group-hover:!text-[#FF5A00] transition-colors">
-                      SCHEDULE A TECHNICAL AUDIT
-                    </span>
                   </a>
                 </div>
               </div>
