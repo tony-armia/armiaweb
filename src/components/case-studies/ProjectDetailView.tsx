@@ -79,7 +79,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             >
               <span className="h-2 w-2 rounded-full bg-brand-accent inline-block shadow-[0_0_8px_rgba(255,90,0,0.6)] shrink-0" />
               <span className="font-mono text-xs sm:text-base font-semibold tracking-[0.14em] text-brand-accent uppercase">
-                CASE STUDY {project.num} • {project.category}
+                PORTFOLIO {project.num} • {project.category}
               </span>
             </motion.div>
 

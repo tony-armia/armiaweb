@@ -38,18 +38,6 @@ const SERVICE_ICONS: Record<ServiceSlug, React.ElementType> = {
   "web-hosting-support": Server,
 };
 
-const PNG_CORNER_IMAGES: Record<ServiceSlug, { src: string; flushBottom?: boolean }> = {
-  "mobile-app-development": { src: "/images/services/mobile-app-development.png", flushBottom: true },
-  "web-application-development": { src: "/images/services/web-application-development.png" },
-  "dedicated-development": { src: "/images/services/dedicated-development.png", flushBottom: true },
-  "development-services": { src: "/images/services/development-services.png" },
-  "ecommerce-design": { src: "/images/services/ecommerce-design.png" },
-  "ai-cloud-engineering": { src: "/images/services/ai-cloud-engineering.png" },
-  "startup-consulting": { src: "/images/services/startup-consulting.png" },
-  "iot-platform": { src: "/images/services/iot-platform.png" },
-  "web-hosting-support": { src: "/images/services/web-hosting-support.png" },
-};
-
 const CORE_PILLARS = [
   {
     icon: Lock,
@@ -120,7 +108,7 @@ export function ServicesPageView() {
                 className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-white/80 hover:text-brand-accent transition-colors group font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span>BACK TO OVERVIEW</span>
+                <span>BACK TO HOME</span>
               </Link>
             </motion.div>
 
@@ -259,13 +247,13 @@ export function ServicesPageView() {
                       {/* Bottom-Right Floating Background-Free 3D PNG */}
                       <div
                         className={`pointer-events-none absolute z-0 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 ${
-                          PNG_CORNER_IMAGES[service.slug].flushBottom
+                          service.flushBottom
                             ? "bottom-0 right-0 w-[156px] h-[126px] sm:w-[178px] sm:h-[142px]"
                             : "bottom-2 right-2 w-[142px] h-[118px] sm:w-[162px] sm:h-[132px]"
                         }`}
                       >
                         <Image
-                          src={PNG_CORNER_IMAGES[service.slug].src}
+                          src={service.image}
                           alt=""
                           fill
                           sizes="(max-width: 640px) 160px, 180px"

@@ -92,7 +92,7 @@ export function TechnologyPageView() {
                 className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-white/80 hover:text-brand-accent transition-colors group font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span>BACK TO OVERVIEW</span>
+                <span>BACK TO HOME</span>
               </Link>
             </motion.div>
 
@@ -174,97 +174,97 @@ export function TechnologyPageView() {
       >
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-0">
           <div className="w-full md:w-[78.0%] md:ml-[10.8%]">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
-                <SectionEyebrow number="02" label="SUPPORTED STACKS" className="!mb-0" />
-                <span className="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-[#5a5a5a] dark:text-[#a2a2a1]">
-                  07 CORE DOMAINS
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+              <SectionEyebrow number="02" label="SUPPORTED STACKS" className="!mb-0" />
+              <span className="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-[#5a5a5a] dark:text-[#a2a2a1]">
+                07 CORE DOMAINS
+              </span>
+            </div>
 
-              {/* Technology Domain Cards (All Visible Together — Reference Glowing Wave Style) */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-                {TECH_CATEGORIES.map((cat, idx) => {
-                  const Icon = CATEGORY_ICONS[cat.id];
-                  const isLastOdd = idx === TECH_CATEGORIES.length - 1 && TECH_CATEGORIES.length % 2 === 1;
-                  return (
-                    <motion.div
-                      key={cat.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={VIEWPORT_ONCE}
-                      transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_CUSTOM }}
-                      data-theme="dark"
-                      style={{
-                        backgroundColor: "#090a0f",
-                        borderColor: `${cat.accentHex}38`,
-                      }}
-                      className={`relative overflow-hidden rounded-2xl sm:rounded-3xl border p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group shadow-2xl ${isLastOdd ? "lg:col-span-2" : ""
-                        }`}
-                    >
-                      {/* 40% Opacity Abstract Wave Background Image */}
-                      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-                        <Image
-                          src={cat.bgImage}
-                          alt=""
-                          fill
-                          sizes={isLastOdd ? "(max-width: 1024px) 100vw, 78vw" : "(max-width: 1024px) 100vw, 39vw"}
-                          className="object-cover object-right-bottom opacity-40 transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                        {/* Soft Readability Scrim */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#090a0f]/92 via-[#090a0f]/60 to-transparent" />
-                        <div className="absolute inset-0 bg-gradient-to-b from-[#090a0f]/55 via-transparent to-[#090a0f]/80" />
-                      </div>
+            {/* Technology Domain Cards (All Visible Together — Reference Glowing Wave Style) */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+              {TECH_CATEGORIES.map((cat, idx) => {
+                const Icon = CATEGORY_ICONS[cat.id];
+                const isLastOdd = idx === TECH_CATEGORIES.length - 1 && TECH_CATEGORIES.length % 2 === 1;
+                return (
+                  <motion.div
+                    key={cat.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_ONCE}
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE_CUSTOM }}
+                    data-theme="dark"
+                    style={{
+                      backgroundColor: "#090a0f",
+                      borderColor: `${cat.accentHex}38`,
+                    }}
+                    className={`relative overflow-hidden rounded-2xl sm:rounded-3xl border p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group shadow-2xl ${isLastOdd ? "lg:col-span-2" : ""
+                      }`}
+                  >
+                    {/* 40% Opacity Abstract Wave Background Image */}
+                    <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+                      <Image
+                        src={cat.bgImage}
+                        alt=""
+                        fill
+                        sizes={isLastOdd ? "(max-width: 1024px) 100vw, 78vw" : "(max-width: 1024px) 100vw, 39vw"}
+                        className="object-cover object-right-bottom opacity-40 transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      {/* Soft Readability Scrim */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#090a0f]/92 via-[#090a0f]/60 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-b from-[#090a0f]/55 via-transparent to-[#090a0f]/80" />
+                    </div>
 
-                      <div className="relative z-10">
-                        {/* Header Row: Color-Matched Icon Badge + /01 Index */}
-                        <div className="flex items-center justify-between mb-6">
-                          <div
-                            className="w-11 h-11 rounded-xl border flex items-center justify-center"
-                            style={{
-                              backgroundColor: `${cat.accentHex}18`,
-                              borderColor: `${cat.accentHex}45`,
-                              color: cat.accentHex,
-                            }}
-                          >
-                            <Icon className="w-5 h-5" strokeWidth={1.75} />
-                          </div>
-                          <span
-                            className="font-mono text-sm font-semibold tracking-wider"
-                            style={{ color: cat.accentHex }}
-                          >
-                            /{cat.num}
-                          </span>
-                        </div>
-
-                        <h3 className="font-sans text-xl sm:text-2xl font-medium text-white tracking-tight mb-1.5">
-                          {cat.title}
-                        </h3>
-                        <p
-                          className="font-sans text-sm sm:text-[15px] leading-relaxed mb-6 max-w-xl"
-                          style={{ color: "rgba(255, 255, 255, 0.72)" }}
+                    <div className="relative z-10">
+                      {/* Header Row: Color-Matched Icon Badge + /01 Index */}
+                      <div className="flex items-center justify-between mb-6">
+                        <div
+                          className="w-11 h-11 rounded-xl border flex items-center justify-center"
+                          style={{
+                            backgroundColor: `${cat.accentHex}18`,
+                            borderColor: `${cat.accentHex}45`,
+                            color: cat.accentHex,
+                          }}
                         >
-                          {cat.tagline}
-                        </p>
-
-                        {/* Supported Technologies Pills with Icons */}
-                        <div className="flex flex-wrap gap-2.5">
-                          {cat.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="inline-flex items-center gap-2 font-sans text-xs sm:text-[13px] font-medium px-3 py-1.5 rounded-full border border-white/[0.12] bg-[#12141e]/85 text-white/95 backdrop-blur-md transition-colors duration-200 hover:border-white/30"
-                            >
-                              <TechStackIcon name={tech} />
-                              <span>{tech}</span>
-                            </span>
-                          ))}
+                          <Icon className="w-5 h-5" strokeWidth={1.75} />
                         </div>
+                        <span
+                          className="font-mono text-sm font-semibold tracking-wider"
+                          style={{ color: cat.accentHex }}
+                        >
+                          /{cat.num}
+                        </span>
                       </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
+
+                      <h3 className="font-sans text-xl sm:text-2xl font-medium text-white tracking-tight mb-1.5">
+                        {cat.title}
+                      </h3>
+                      <p
+                        className="font-sans text-sm sm:text-[15px] leading-relaxed mb-6 max-w-xl"
+                        style={{ color: "rgba(255, 255, 255, 0.72)" }}
+                      >
+                        {cat.tagline}
+                      </p>
+
+                      {/* Supported Technologies Pills with Icons */}
+                      <div className="flex flex-wrap gap-2.5">
+                        {cat.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center gap-2 font-sans text-xs sm:text-[13px] font-medium px-3 py-1.5 rounded-full border border-white/[0.12] bg-[#12141e]/85 text-white/95 backdrop-blur-md transition-colors duration-200 hover:border-white/30"
+                          >
+                            <TechStackIcon name={tech} />
+                            <span>{tech}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
+        </div>
       </section>
 
       {/* ═════════════════════════════════════════════════════════════════════

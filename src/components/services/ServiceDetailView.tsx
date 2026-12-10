@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
 import { EASE_CUSTOM } from "@/lib/motion";
 import { GridLines } from "@/components/ui/GridLines";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { ServiceIllustration } from "@/components/services/ServiceIllustration";
 import { SERVICES_CATALOG, ServiceItem } from "@/data/services";
 
 interface ServiceDetailViewProps {
@@ -83,13 +83,63 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
               <div className="lg:col-span-5">
                 <div
                   data-theme="dark"
-                  className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 bg-[#08090d] shadow-xl group"
+                  className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#0e1017] via-[#090b10] to-[#06070a] shadow-2xl group"
                 >
-                  <ServiceIllustration slug={service.slug} />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-white pointer-events-none">
+                  {/* Subtle Architectural Micro-Grid */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-60"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                      backgroundSize: "36px 36px",
+                    }}
+                  />
+
+                  {/* Warm Orange & Steel Radial Spotlight */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-100 opacity-85"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 68% 64% at 50% 56%, rgba(255, 90, 0, 0.2) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 75%)",
+                    }}
+                  />
+
+                  {/* Top Metadata Bar */}
+                  <div className="absolute top-3.5 left-4 right-4 z-20 flex items-center justify-between font-mono text-xs text-white/80 pointer-events-none">
                     <span>PRACTICE /{service.num}</span>
                     <span className="text-brand-accent font-semibold">ARMIA ENGINEERING</span>
                   </div>
+
+                  {/* Service Card 3D Visual */}
+                  <div
+                    className={`absolute inset-0 z-10 flex justify-center ${
+                      service.flushBottom
+                        ? "items-end pt-10 px-6 pb-0"
+                        : "items-center pt-9 pb-4 px-6"
+                    }`}
+                  >
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      width={320}
+                      height={240}
+                      priority
+                      className={`w-auto object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-out ${
+                        service.flushBottom
+                          ? "h-[80%] max-w-[80%] object-bottom group-hover:scale-[1.03]"
+                          : "h-[74%] max-w-[78%] object-center group-hover:scale-[1.04] group-hover:-translate-y-1"
+                      }`}
+                    />
+                  </div>
+
+                  {service.flushBottom && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-8 z-10 bg-gradient-to-t from-[#06070a]/80 to-transparent"
+                    />
+                  )}
                 </div>
               </div>
             </div>

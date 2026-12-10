@@ -8,7 +8,6 @@ import {
   Compass,
   Code2,
   Brain,
-  ShieldCheck,
   ArrowUpRight,
   Users,
   Server,
@@ -19,8 +18,8 @@ import {
   Database,
   Lock,
   Workflow,
+  Check,
   CheckCircle2,
-  Building2,
   CreditCard,
   HeartPulse,
   ShoppingBag,
@@ -35,11 +34,9 @@ interface Pillar {
   id: string;
   num: string;
   title: string;
-  tagline: string;
   description: string;
   icon: React.ElementType;
   deliverables: string[];
-  badge: string;
   ctaText: string;
   ctaHref: string;
 }
@@ -48,72 +45,64 @@ const PILLARS: Pillar[] = [
   {
     id: "web-mobile",
     num: "01",
-    title: "Custom Web & Mobile Engineering",
-    tagline: "Full-lifecycle web applications, mobile apps, and scalable SaaS platforms.",
+    title: "Web & Mobile Development",
     description:
-      "We design and engineer dependable digital products built around how your business operates—from customer-facing web portals and native mobile apps to multi-user SaaS platforms and fast backend APIs.",
+      "Build reliable, scalable digital products tailored to your business and your customers.",
     icon: Code2,
     deliverables: [
-      "Custom Web Applications & Portals (Next.js, React, Node.js, PHP)",
-      "Native iOS, Android & Cross-Platform Mobile Apps (React Native, Flutter)",
-      "Multi-Tenant SaaS Platforms & Subscription Billing",
-      "Connected Backend Services & Third-Party API Integrations",
+      "Custom web applications",
+      "Mobile app development",
+      "SaaS platforms",
+      "API & system integrations",
     ],
-    badge: "20+ Years Delivery",
     ctaText: "Explore Web & Mobile",
     ctaHref: "/services/web-application-development",
   },
   {
     id: "ecommerce-product",
     num: "02",
-    title: "E-Commerce, Marketplaces & Product Builds",
-    tagline: "High-converting online stores, multi-vendor platforms, and custom product engineering.",
+    title: "E-Commerce & Marketplaces",
     description:
-      "Whether launching a custom marketplace, modernizing an online storefront, or customizing open-source software, we build commerce and product platforms designed for conversion, scale, and smooth checkout.",
+      "Create seamless shopping experiences and commerce platforms designed for growth.",
     icon: ShoppingBag,
     deliverables: [
-      "Custom & Multi-Vendor Marketplaces (iScripts MultiCart, Shopify, Magento)",
-      "Fast Storefront UX, Inventory Sync & Global Checkout Flows",
-      "Custom Software Product Builds & Open-Source Customization",
-      "ERP, Payment Gateway, Shipping & Tax Integrations",
+      "Custom online stores",
+      "Multi-vendor marketplaces",
+      "Product development",
+      "Payment & third-party integrations",
     ],
-    badge: "500+ Launches",
     ctaText: "Explore E-Commerce",
     ctaHref: "/services/ecommerce-design",
   },
   {
     id: "ai-cloud",
     num: "03",
-    title: "AI, Data & Cloud Engineering",
-    tagline: "Practical AI integration, smart automation, and resilient cloud architecture.",
+    title: "AI, Data & Cloud Solutions",
     description:
-      "We integrate applied AI, machine learning, and automated data pipelines into your software while hosting and scaling your infrastructure reliably across AWS, Google Cloud, and Microsoft Azure.",
+      "Make smarter decisions, automate operations, and build reliable cloud infrastructure.",
     icon: Brain,
     deliverables: [
-      "Applied AI Assistants, NLP & Private Company Data Search",
-      "Recommendation Engines, Computer Vision & Predictive Analytics",
-      "Multi-Region Cloud Setup & Migration (AWS / GCP / Azure)",
-      "Automated CI/CD Release Pipelines & Cost Optimization",
+      "AI & machine learning",
+      "Data analytics & automation",
+      "Cloud migration & management",
+      "DevOps & infrastructure",
     ],
-    badge: "AI & Cloud Native",
     ctaText: "Explore AI & Cloud",
     ctaHref: "/services/ai-cloud-engineering",
   },
   {
     id: "dedicated-support",
     num: "04",
-    title: "Dedicated Teams, Consulting & 24/7 Support",
-    tagline: "Startup advisory, exclusive engineering pods, and round-the-clock infrastructure ops.",
+    title: "Dedicated Teams & IT Support",
     description:
-      "From validating a startup MVP and modernizing legacy software to scaling with a full-time dedicated team or 24/7 server administration (SupportPRO), we give you consistent senior engineering capacity.",
-    icon: ShieldCheck,
+      "Extend your capabilities with experienced engineers, technical consultants, and ongoing support.",
+    icon: Users,
     deliverables: [
-      "Dedicated Full-Time Developers (168 hrs/mo) with PM Included",
-      "Startup MVP Scoping, Architecture Audits & Product Roadmaps",
-      "Legacy System Upgrades Without Daily Disruption",
-      "24/7 Server Monitoring, Security Hardening & Technical Support",
+      "Dedicated development teams",
+      "Technology consulting",
+      "Legacy system modernization",
+      "24/7 technical support",
     ],
-    badge: "99.99% SLA Support",
     ctaText: "Explore Dedicated Teams",
     ctaHref: "/services/dedicated-development",
   },
@@ -199,6 +188,7 @@ const TECH_EXPERTISE: TechCard[] = [
 interface Industry {
   id: string;
   name: string;
+  eyebrow: string;
   icon: React.ElementType;
   headline: string;
   description: string;
@@ -209,47 +199,77 @@ const INDUSTRIES: Industry[] = [
   {
     id: "ecommerce",
     name: "Retail & E-Commerce",
+    eyebrow: "RETAIL & E-COMMERCE",
     icon: ShoppingBag,
     headline: "Scalable storefronts, marketplaces, and omni-channel shopping experiences.",
     description:
       "Custom online stores and multi-vendor platforms engineered to handle peak traffic spikes, real-time inventory sync, loyalty programs, and AI-assisted product discovery.",
-    highlights: ["Multi-Vendor Ready", "AI Product Discovery", "Real-Time Inventory", "Fast Global Checkout"],
+    highlights: [
+      "Multi-Vendor Ready",
+      "AI Product Discovery",
+      "Real-Time Inventory",
+      "Fast Global Checkout",
+    ],
   },
   {
     id: "healthcare",
     name: "Healthcare & MedTech",
+    eyebrow: "HEALTHCARE & MEDTECH",
     icon: HeartPulse,
     headline: "HIPAA-compliant digital care platforms and secure patient workflows.",
     description:
       "Reliable healthcare applications for clinics, telehealth providers, and wellness platforms—built with end-to-end encryption, patient record integration, and strict regulatory compliance.",
-    highlights: ["HIPAA Compliant", "Telehealth & Care Apps", "Patient Record Sync (EHR)", "Encrypted Health Data"],
+    highlights: [
+      "HIPAA Compliant",
+      "Telehealth & Care Apps",
+      "Patient Record Sync (EHR)",
+      "Encrypted Health Data",
+    ],
   },
   {
     id: "saas",
     name: "SaaS & Startups",
-    icon: Building2,
+    eyebrow: "SAAS & STARTUPS",
+    icon: Layers,
     headline: "Multi-user B2B platforms and MVPs engineered to launch fast and scale cleanly.",
     description:
       "Turn product ideas into dependable cloud software with team roles and permissions, automated subscription billing, Single Sign-On (SSO), and clean onboarding flows.",
-    highlights: ["Multi-User Permissions", "Subscription Billing", "Enterprise SSO", "Rapid MVP Launch"],
+    highlights: [
+      "Multi-User Permissions",
+      "Subscription Billing",
+      "Enterprise SSO",
+      "Rapid MVP Launch",
+    ],
   },
   {
     id: "fintech",
     name: "FinTech & Banking",
+    eyebrow: "FINTECH & BANKING",
     icon: CreditCard,
     headline: "Secure financial platforms, payment flows, and real-time fraud protection.",
     description:
       "Modern payment systems, digital wallets, and financial dashboards built with real-time ledger tracking, automated identity checks (KYC), and bank-grade security standards.",
-    highlights: ["AI Fraud Detection", "Real-Time Ledgers", "Automated KYC / AML", "PCI-DSS Security"],
+    highlights: [
+      "AI Fraud Detection",
+      "Real-Time Ledgers",
+      "Automated KYC / AML",
+      "PCI-DSS Security",
+    ],
   },
   {
     id: "logistics",
     name: "Logistics & Mobility",
+    eyebrow: "LOGISTICS & MOBILITY",
     icon: Truck,
     headline: "Live fleet visibility, smart route planning, and automated dispatch systems.",
     description:
       "End-to-end tracking, warehouse coordination, and intelligent routing tools that cut delivery delays, lower fuel costs, and keep operators updated in real time.",
-    highlights: ["Smart Route Planning", "Live GPS Telemetry", "Fleet Maintenance Alerts", "Automated Dispatch"],
+    highlights: [
+      "Smart Route Planning",
+      "Live GPS Telemetry",
+      "Fleet Maintenance Alerts",
+      "Automated Dispatch",
+    ],
   },
 ];
 
@@ -354,63 +374,46 @@ export function ServicesSection() {
           </button>
         </div>
 
-        {/* ── TAB 1: 4 Core Transformation Pillars (Appinventiv Flagship View) ── */}
+        {/* ── TAB 1: 4 Core Transformation Pillars ── */}
         {activeTab === "pillars" && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <motion.div
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.7, delay: idx * 0.1, ease: "easeOut" }}
+                  transition={{ duration: 0.65, delay: idx * 0.08, ease: "easeOut" }}
                   key={pillar.id}
-                  className="group relative rounded-2xl md:rounded-3xl border border-white/[0.08] bg-[#0c0d12]/80 hover:bg-[#11131a] hover:border-brand-accent/40 transition-all duration-500 p-6 sm:p-8 md:p-10 flex flex-col justify-between overflow-hidden shadow-2xl backdrop-blur-sm"
+                  className="group relative rounded-2xl border border-white/[0.08] bg-[#0c0d12]/90 hover:bg-[#11131a] hover:border-brand-accent/35 transition-[background-color,border-color,box-shadow] duration-300 p-6 sm:p-8 flex flex-col justify-between shadow-xl"
                 >
-                  {/* Subtle Background Watermark Number in bottom right (no overlap) */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-6 -bottom-2 sm:right-8 sm:-bottom-3 font-mono text-[4.8rem] sm:text-[5.8rem] font-light watermark-number group-hover:text-brand-accent/[0.08] transition-colors duration-500 select-none leading-none z-0"
-                  >
-                    {pillar.num}
-                  </span>
-
-                  <div className="relative z-10">
-                    {/* Header Row: Icon + Badge + Number Index */}
+                  <div>
+                    {/* Header Row: Icon Box + Index Number */}
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-orange-500/10 dark:bg-white/[0.04] border border-orange-500/25 dark:border-white/10 group-hover:border-brand-accent/60 group-hover:bg-brand-accent/15 flex items-center justify-center transition-colors duration-300 shadow-sm">
-                        <Icon className="w-6 h-6 text-brand-accent dark:text-white group-hover:text-brand-accent transition-colors" />
+                      <div className="w-11 h-11 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.08] group-hover:border-brand-accent/40 flex items-center justify-center transition-colors duration-300">
+                        <Icon className="w-5 h-5 text-brand-accent" />
                       </div>
 
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-base px-3.5 py-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.08] text-neutral-600 dark:text-white/60 tracking-wide">
-                          {pillar.badge}
-                        </span>
-                        <span className="font-mono text-base font-semibold text-brand-accent tracking-wider">
-                          /{pillar.num}
-                        </span>
-                      </div>
+                      <span className="font-mono text-sm text-neutral-500 dark:text-white/40 tracking-wider">
+                        {pillar.num}
+                      </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-sans text-2xl sm:text-3xl font-light text-white mb-2 tracking-tight group-hover:text-white transition-colors relative inline-block">
-                      <span>{pillar.title}</span>
+                    <h3 className="font-sans text-xl sm:text-[22px] font-semibold text-neutral-900 dark:text-white mb-2.5 tracking-tight">
+                      {pillar.title}
                     </h3>
 
-                    <p className="text-brand-accent text-base sm:text-[16.5px] font-mono tracking-normal mb-4">
-                      {pillar.tagline}
-                    </p>
-
-                    <p className="text-[#8e94a0] text-base sm:text-[17px] leading-[1.8] mb-6">
+                    <p className="text-neutral-600 dark:text-[#9ca3af] text-sm sm:text-[15.5px] leading-[1.65] mb-6">
                       {pillar.description}
                     </p>
 
                     {/* Deliverables Checklist */}
-                    <div className="space-y-3 mb-8">
+                    <div className="space-y-3 mb-7">
                       {pillar.deliverables.map((item, i) => (
-                        <div key={i} className="flex items-start gap-3 text-base sm:text-[16.5px] text-white/85">
-                          <CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0 mt-0.5" />
+                        <div key={i} className="flex items-center gap-3 text-sm sm:text-[15.5px] text-neutral-800 dark:text-white/85">
+                          <Check className="w-4 h-4 text-brand-accent shrink-0 stroke-[2.2]" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -418,7 +421,7 @@ export function ServicesSection() {
                   </div>
 
                   {/* Bottom Action Button */}
-                  <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
+                  <div className="pt-5 border-t border-white/[0.06] flex items-center justify-between">
                     <Link
                       href={pillar.ctaHref}
                       className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
@@ -475,26 +478,35 @@ export function ServicesSection() {
           </div>
         )}
 
-        {/* ── TAB 3: Industry Solutions (Appinventiv Sector Experience) ── */}
+        {/* ── TAB 3: Industry Solutions ── */}
         {activeTab === "industries" && (
-          <div className="space-y-8">
-            {/* Sector Selector Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          <div className="rounded-2xl sm:rounded-3xl border border-black/[0.08] dark:border-white/[0.08] bg-neutral-50 dark:bg-[#0a0b0f] p-3 sm:p-4 space-y-3 sm:space-y-4">
+            {/* Top 5 Sector Selector Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
               {INDUSTRIES.map((ind) => {
                 const Icon = ind.icon;
                 const isSelected = selectedIndustry === ind.id;
                 return (
                   <button
                     key={ind.id}
+                    type="button"
                     onClick={() => setSelectedIndustry(ind.id)}
-                    className={`p-3.5 sm:p-4 rounded-xl border text-left transition-all duration-300 cursor-pointer flex items-center gap-3 ${
+                    className={`p-3.5 sm:p-4 rounded-xl border text-left transition-[background-color,border-color,color,box-shadow] duration-200 cursor-pointer flex flex-col items-start justify-between gap-3 min-h-[82px] ${
                       isSelected
-                        ? "bg-brand-accent border-brand-accent text-white shadow-lg shadow-brand-accent/20"
-                        : "bg-white dark:bg-[#0c0d12]/70 border-black/10 dark:border-white/[0.07] hover:border-brand-accent/40 dark:hover:border-white/20 hover:bg-neutral-50 dark:hover:bg-[#0f1117]"
+                        ? "bg-brand-accent border-brand-accent text-white shadow-lg shadow-brand-accent/25"
+                        : "bg-white dark:bg-[#111217] border-black/[0.08] dark:border-white/[0.08] hover:border-brand-accent/40 dark:hover:border-white/20 hover:bg-neutral-100/70 dark:hover:bg-[#15171e]"
                     }`}
                   >
-                    <Icon className={`w-5 h-5 shrink-0 ${isSelected ? "text-white" : "text-brand-accent dark:text-white/50"}`} />
-                    <span className={`text-sm sm:text-base font-medium ${isSelected ? "text-white font-semibold" : "text-neutral-800 dark:text-white/70"}`}>
+                    <Icon
+                      className={`w-4.5 h-4.5 shrink-0 ${
+                        isSelected ? "text-white" : "text-neutral-500 dark:text-white/55"
+                      }`}
+                    />
+                    <span
+                      className={`text-sm font-medium leading-snug ${
+                        isSelected ? "text-white" : "text-neutral-800 dark:text-white/65"
+                      }`}
+                    >
                       {ind.name}
                     </span>
                   </button>
@@ -502,59 +514,49 @@ export function ServicesSection() {
               })}
             </div>
 
-            {/* Selected Sector Showcase Card */}
-            <div className="rounded-2xl sm:rounded-3xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c0d12]/90 p-5 sm:p-8 md:p-12 relative overflow-hidden backdrop-blur-md shadow-sm dark:shadow-none">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-8">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="font-mono text-xs sm:text-base tracking-[0.12em] text-brand-accent uppercase">
-                      Sector Focus //
-                    </span>
-                    <span className="font-mono text-xs sm:text-base text-neutral-500 dark:text-white/50 uppercase">
-                      {currentIndustryData.name}
-                    </span>
-                  </div>
+            {/* Selected Sector Showcase Panel */}
+            <div className="rounded-xl sm:rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#101116] p-5 sm:p-8 lg:p-10 shadow-sm dark:shadow-none">
+              <div className="max-w-4xl">
+                <span className="font-mono text-xs tracking-[0.12em] text-brand-accent uppercase block mb-3">
+                  {currentIndustryData.eyebrow}
+                </span>
 
-                  <h3 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-light text-neutral-900 dark:text-white mb-4 leading-tight">
-                    {currentIndustryData.headline}
-                  </h3>
+                <h3 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-semibold text-neutral-900 dark:text-white mb-3 leading-snug tracking-tight">
+                  {currentIndustryData.headline}
+                </h3>
 
-                  <p className="text-neutral-600 dark:text-[#8e94a0] text-sm sm:text-base md:text-[17px] leading-[1.7] sm:leading-[1.8] mb-6 sm:mb-8 max-w-3xl">
-                    {currentIndustryData.description}
-                  </p>
+                <p className="text-neutral-600 dark:text-[#9ca3af] text-sm sm:text-[15.5px] leading-[1.7] mb-7 max-w-3xl">
+                  {currentIndustryData.description}
+                </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    {currentIndustryData.highlights.map((h, i) => (
-                      <div
-                        key={i}
-                        className="p-3 sm:p-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/[0.07] dark:border-white/[0.06] flex items-center gap-2"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-brand-accent shrink-0" />
-                        <span className="font-mono text-base text-neutral-800 dark:text-white/85">{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-4 lg:border-l lg:border-black/[0.08] dark:lg:border-white/[0.08] lg:pl-10 flex flex-col justify-center">
-                  <div className="space-y-4">
-                    <span className="font-mono text-base uppercase tracking-[0.12em] text-neutral-600 dark:text-white/60 block">
-                      Enterprise Impact
-                    </span>
-                    <div className="text-3xl sm:text-4xl font-light text-brand-accent">
-                      100%
+                {/* 2x2 Key Capabilities */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3.5 max-w-2xl">
+                  {currentIndustryData.highlights.map((h, i) => (
+                    <div key={i} className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-brand-accent shrink-0" />
+                      <span className="text-sm sm:text-[15px] text-neutral-800 dark:text-white/85">
+                        {h}
+                      </span>
                     </div>
-                    <p className="text-base text-neutral-600 dark:text-white/70 leading-relaxed font-mono">
-                      Domain compliance, rigorous data confidentiality, and battle-tested production stability.
-                    </p>
-                    <a
-                      href="#contact"
-                      className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit pt-2"
-                    >
-                      <span>Discuss Your Industry Roadmap</span>
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="my-7 border-t border-black/[0.08] dark:border-white/[0.08]" />
+
+              {/* Enterprise Impact */}
+              <div>
+                <span className="font-mono text-xs tracking-[0.12em] text-neutral-500 dark:text-white/50 uppercase block mb-3">
+                  Enterprise Impact
+                </span>
+
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div className="text-3xl sm:text-4xl font-light text-brand-accent shrink-0">
+                    100%
                   </div>
+                  <p className="text-sm sm:text-[15.5px] text-neutral-600 dark:text-[#9ca3af] leading-relaxed max-w-2xl">
+                    Domain compliance, rigorous data confidentiality, and battle-tested production stability.
+                  </p>
                 </div>
               </div>
             </div>

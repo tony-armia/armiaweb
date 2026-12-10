@@ -49,7 +49,7 @@ export function ProductsPageView() {
                   HOME
                 </Link>
                 <span className="text-white/30">/</span>
-                <span className="text-brand-accent font-semibold">PRODUCTS &amp; SOLUTIONS</span>
+                <span className="text-brand-accent font-semibold">PRODUCTS</span>
               </div>
 
               <Link
@@ -57,7 +57,7 @@ export function ProductsPageView() {
                 className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-white/80 hover:text-brand-accent transition-colors group font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span>BACK TO OVERVIEW</span>
+                <span>BACK TO HOME</span>
               </Link>
             </motion.div>
 

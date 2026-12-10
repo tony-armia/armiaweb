@@ -56,7 +56,7 @@ export function AllWorkView() {
               <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm md:text-base tracking-[0.14em] text-white/70 uppercase font-medium">
                 <Link href="/" className="hover:text-brand-accent transition-colors">HOME</Link>
                 <span className="text-white/30">/</span>
-                <span className="text-brand-accent font-semibold">ALL WORK &amp; CASE STUDIES</span>
+                <span className="text-brand-accent font-semibold">PORTFOLIO</span>
               </div>
 
               <Link
@@ -64,7 +64,7 @@ export function AllWorkView() {
                 className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm md:text-base tracking-[0.14em] uppercase text-white/80 hover:text-brand-accent transition-colors group font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                <span>BACK TO OVERVIEW</span>
+                <span>BACK TO HOME</span>
               </Link>
             </motion.div>
 

@@ -24,6 +24,7 @@ export interface ServiceItem {
   summary: string;
   description: string;
   image: string;
+  flushBottom?: boolean;
   highlights: string[];
   offerings: ServiceSubOffering[];
   techStack: string[];
@@ -42,7 +43,8 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Custom iOS, Android, and cross-platform tablet/mobile applications integrated seamlessly with new or existing web backends and cloud APIs.",
     description:
       "As mobile keeps customers connected around the clock, enterprises must extend beyond the desktop. Armia designs and engineers user-friendly, high-throughput consumer and enterprise mobile applications—including on-demand, e-commerce, routing, scheduling, audio/video, educational, and social apps—built to synchronize cleanly with your web and API ecosystem.",
-    image: "/images/products/mobility-apps.jpg",
+    image: "/images/services/mobile-app-development.png",
+    flushBottom: true,
     highlights: [
       "Native iOS (Swift / Objective-C) for iPhone & iPad",
       "Native Android (Kotlin / Java) & enterprise tablet apps",
@@ -85,7 +87,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Scalable enterprise web applications, multi-tenant SaaS portals, and custom API architectures built on modern full-stack technologies.",
     description:
       "From greenfield SaaS platforms to mission-critical enterprise re-architectures, we engineer fast, maintainable web applications tailored to complex business logic. Our teams combine deep PHP/MySQL and open-source mastery with modern Next.js, React, TypeScript, and Node.js architectures.",
-    image: "/images/products/developer.jpg",
+    image: "/images/services/web-application-development.png",
     highlights: [
       "Full-stack Next.js, React, TypeScript & Node.js platforms",
       "Enterprise PHP / Laravel / LAMP web systems & modernization",
@@ -128,7 +130,8 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Full-time, project-exclusive developers working 168 hours/month—supported by UX/UI designers, QA analysts, DevOps, and a non-billed Project Manager.",
     description:
       "Our Dedicated Development service gives you an exclusive engineering team focused 100% on your roadmap rather than splitting attention across multiple clients. Supported on-demand by System Architects, UX/UI specialists, QA analysts, and DevOps engineers—and championed by an in-house Project Manager at zero extra billing.",
-    image: "/images/testimonial_video_poster.jpg",
+    image: "/images/services/dedicated-development.png",
+    flushBottom: true,
     highlights: [
       "168 dedicated engineering hours per developer each month",
       "Exclusive project focus for higher code quality & velocity",
@@ -171,7 +174,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Turn raw product concepts into viable, scalable software—or customize proven open-source platforms to launch faster at lower cost.",
     description:
       "Whether building a proprietary software product from scratch or adapting an existing open-source foundation to your exact workflows, Armia guides teams from requirements discovery through architecture, implementation, QA hardening, and production launch.",
-    image: "/images/delivery_engineer_monitor.jpg",
+    image: "/images/services/development-services.png",
     highlights: [
       "Concept-to-launch software product engineering",
       "Strategic open-source platform evaluation & customization",
@@ -214,7 +217,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Custom e-commerce storefronts and multi-seller marketplaces supporting physical goods, digital downloads, subscriptions, and dropship workflows.",
     description:
       "We engineer e-commerce experiences built to convert—supporting unlimited products and categories, secure global checkouts, multi-vendor commission splits, and subscription billing. Leverage our own iScripts MultiCart core or leading platforms like Shopify, Magento, and WooCommerce.",
-    image: "/images/products/marketplace.jpg",
+    image: "/images/services/ecommerce-design.png",
     highlights: [
       "Multi-vendor, multi-seller & distributed e-commerce builds",
       "Dropshipping, digital downloads & recurring subscriptions",
@@ -257,7 +260,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Enterprise AI integration, domain-adapted RAG systems, autonomous multi-agent workflows, and Zero-Trust Kubernetes cloud infrastructure.",
     description:
       "We embed production-grade artificial intelligence and resilient cloud engineering into operational systems—combining enterprise RAG pipelines and agentic orchestration with automated Terraform Infrastructure-as-Code and multi-region AWS, Azure, and GCP deployments.",
-    image: "/images/Service1.png",
+    image: "/images/services/ai-cloud-engineering.png",
     highlights: [
       "Enterprise RAG pipelines & private knowledge retrieval",
       "Autonomous multi-agent workflows & tool orchestration",
@@ -300,7 +303,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "Dedicated advisory for founders at every stage—combining your domain insight with 20+ years of software venture engineering.",
     description:
       "Building a successful product takes more than writing code. Regardless of your startup's maturity, Armia partners closely with founders through our four-step discipline: We Listen, We Advise, We Create, and We Deliver—aligning customer discovery, unit economics, and technical architecture to keep burn low and product quality high.",
-    image: "/images/engineeringsection.png",
+    image: "/images/services/startup-consulting.png",
     highlights: [
       "We Listen — product, market & customer discovery alignment",
       "We Advise — TCO reduction & superior customer experience",
@@ -343,7 +346,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "End-to-end IoT software platforms for Smart Homes, Smart Offices, and industrial sensor networks paired with AI and computer vision.",
     description:
       "We help fast-moving hardware and industrial innovators build the cloud intelligence, device communication protocols, and mobile control apps behind Smart Home, Smart Office, and commercial IoT ecosystems—bridging real-time sensor inputs with AI and vision analytics.",
-    image: "/images/service_ai_intelligence.png",
+    image: "/images/services/iot-platform.png",
     highlights: [
       "Smart Home, Smart Office & commercial IoT architectures",
       "Real-time device-to-cloud telemetry & fleet control",
@@ -386,7 +389,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "World-class 24/7 server administration, live chat, ticket support, security hardening, and migrations delivered transparently under SupportPRO.",
     description:
       "Delivered through Armia's specialized SupportPRO division, we take care of your hosting customers as seamlessly as your own in-house team. Free your internal leaders to focus on growth and customer acquisition while our trained engineers deliver 24/7 ticket/chat support, server monitoring, security hardening, and data center operations.",
-    image: "/images/service_cloud_devops.png",
+    image: "/images/services/web-hosting-support.png",
     highlights: [
       "100% transparent white-label live chat & ticket support",
       "24/7 server monitoring, reboot & incident remediation",

@@ -11,15 +11,13 @@ import { useSmoothScroll } from "@/components/parallax/SmoothScrollProvider";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_ITEMS = [
-  "SERVICES",
-  "PRODUCTS",
-  "TECHNOLOGY",
-  "PORTFOLIO",
-  "ABOUT",
-  "AI & ML",
-  "CLOUD",
-  "CAREERS",
-  "CONTACT",
+  { label: "HOME", href: "/" },
+  { label: "COMPANY", href: "/company" },
+  { label: "SERVICES", href: "/services" },
+  { label: "PRODUCTS", href: "/products" },
+  { label: "TECHNOLOGY", href: "/technology" },
+  { label: "PORTFOLIO", href: "/portfolio" },
+  { label: "CAREERS", href: "/careers" },
 ] as const;
 
 export function Header() {
@@ -361,46 +359,56 @@ export function Header() {
               className="flex-1 min-h-0 overflow-y-auto overscroll-contain w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-0 py-8 sm:py-10"
             >
               <div className="w-full md:w-[78%] md:ml-[10.8%] flex flex-col divide-y divide-white/[0.06]">
-                {NAV_ITEMS.map((label, idx) => (
-                  <motion.div
-                    key={label}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 + idx * 0.035, duration: 0.35 }}
-                  >
-                    <Link
-                      href={
-                        label === "PRODUCTS"
-                          ? "/products"
-                          : label === "SERVICES"
-                          ? "/services"
-                          : label === "TECHNOLOGY"
-                          ? "/technology"
-                          : label === "PORTFOLIO"
-                          ? "/portfolio"
-                          : label === "ABOUT"
-                          ? "/company"
-                          : label === "CAREERS"
-                          ? "/careers"
-                          : isHome
-                          ? `#${label.toLowerCase().replace(/\s+/g, "-")}`
-                          : `/#${label.toLowerCase().replace(/\s+/g, "-")}`
-                      }
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="group flex items-center justify-between w-full font-sans text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-white hover:text-brand-accent transition-colors focus:outline-none focus-visible:text-brand-accent py-3.5 sm:py-4"
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  return (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.06 + idx * 0.035, duration: 0.35 }}
                     >
-                      <span className="flex items-baseline gap-4 sm:gap-5">
-                        <span className="font-mono text-xs text-white/35 group-hover:text-brand-accent transition-colors">
-                          0{idx + 1}
+                      <Link
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`group flex items-center justify-between w-full font-sans text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight hover:text-brand-accent transition-colors focus:outline-none focus-visible:text-brand-accent py-3.5 sm:py-4 ${
+                          isActive ? "text-brand-accent" : "text-white"
+                        }`}
+                      >
+                        <span className="flex items-baseline gap-4 sm:gap-5">
+                          <span
+                            className={`font-mono text-xs transition-colors ${
+                              isActive
+                                ? "text-brand-accent"
+                                : "text-white/35 group-hover:text-brand-accent"
+                            }`}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span>{item.label}</span>
                         </span>
-                        <span>{label}</span>
-                      </span>
-                      <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 group-hover:border-brand-accent/60 group-hover:bg-brand-accent/15 transition-all duration-300 shrink-0">
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-white/45 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all" />
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
+                        <span
+                          className={`flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all duration-300 shrink-0 ${
+                            isActive
+                              ? "border-brand-accent/60 bg-brand-accent/15"
+                              : "border-white/10 group-hover:border-brand-accent/60 group-hover:bg-brand-accent/15"
+                          }`}
+                        >
+                          <ChevronRight
+                            className={`w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-0.5 transition-all ${
+                              isActive
+                                ? "text-brand-accent"
+                                : "text-white/45 group-hover:text-brand-accent"
+                            }`}
+                          />
+                        </span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
               </div>
             </nav>
 
