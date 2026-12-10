@@ -50,7 +50,7 @@ export function BlogSection() {
           {/* Right Action Link */}
           <a
             href="#blog"
-            className="font-mono text-xs sm:text-base md:text-[17px] text-brand-accent tracking-[0.12em] uppercase transition-opacity flex items-center gap-1.5 sm:gap-2 group cursor-pointer hover:opacity-75"
+            className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
           >
             <span>VIEW ALL ARTICLES</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

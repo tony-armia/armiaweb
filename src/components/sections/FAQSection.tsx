@@ -6,7 +6,7 @@ import { FAQS_DATA } from "@/data/faqs";
 import { FAQItem } from "@/components/faq/FAQItem";
 import { GridLines } from "@/components/ui/GridLines";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { fadeUp, fadeUpSmall, staggerContainer, VIEWPORT_ONCE, EASE_CUSTOM } from "@/lib/motion";
+import { fadeUp, VIEWPORT_ONCE, EASE_CUSTOM } from "@/lib/motion";
 
 export function FAQSection() {
   const [openId, setOpenId] = useState<string>("");
@@ -30,7 +30,7 @@ export function FAQSection() {
 
       <div className="w-full max-w-[1920px] mx-auto relative z-10">
         {/* Upper Header Row matching ServicesSection Grid Columns */}
-        <div className="relative w-full flex flex-col md:flex-row items-start mb-6 md:mb-12">
+        <div className="relative w-full flex flex-col md:flex-row items-start md:items-end mb-6 md:mb-12">
           {/* Far Left Section Marker: 10.8% to 30.3% */}
           <div className="w-full md:w-[19.5%] md:ml-[10.8%] px-4 sm:px-6 md:px-0 pt-1 mb-4 md:mb-0">
             <SectionEyebrow number="08" label="FAQ" className="!mb-0" />
@@ -55,17 +55,18 @@ export function FAQSection() {
             </p>
           </div>
 
-          {/* Right Supporting Copy / Link */}
-          <div className="w-full md:w-[22%] px-4 sm:px-6 md:px-0 pt-1 flex justify-start mb-6 md:mb-0">
-            <div className="flex flex-col gap-4">
-              <a
-                href="#contact"
-                className="font-mono text-sm sm:text-base md:text-[17px] text-brand-accent tracking-[0.06em] uppercase transition-colors flex items-center gap-2 group"
-              >
-                <span>HAVE QUESTIONS? TALK TO US</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
-            </div>
+          {/* Right Supporting Copy / Link: 69.3% to 88.8% */}
+          <div className="w-full md:w-[19.5%] px-4 sm:px-6 md:px-0 md:border-l md:pl-6 pb-1 flex flex-col gap-3 justify-end mb-6 md:mb-0" style={{ borderColor: 'var(--border)' }}>
+            <p className="font-sans text-sm sm:text-[15px] leading-[1.6]" style={{ color: 'var(--foreground-muted)' }}>
+              Have questions? Reach out directly to our engineering team.
+            </p>
+            <a
+              href="#contact"
+              className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
+            >
+              <span>TALK TO US</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
           </div>
         </div>
 

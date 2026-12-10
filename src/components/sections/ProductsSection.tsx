@@ -8,7 +8,6 @@ import { EASE_CUSTOM, fadeUp, staggerContainer, VIEWPORT_ONCE } from "@/lib/moti
 import {
   Sparkles,
   Bot,
-  ArrowUpRight,
   ExternalLink,
   ShoppingBag,
   Truck,
@@ -365,10 +364,10 @@ export function ProductsSection() {
                         </span>
                         <a
                           href="#contact"
-                          className="inline-flex items-center gap-2 font-mono text-base uppercase tracking-[0.12em] text-brand-accent hover:text-white transition-colors"
+                          className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
                         >
                           <span>Inquire Platform</span>
-                          <ArrowUpRight className="w-4 h-4" />
+                          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </a>
                       </div>
                     </div>

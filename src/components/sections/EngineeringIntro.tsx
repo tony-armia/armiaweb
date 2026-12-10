@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export function EngineeringIntro() {
@@ -77,10 +77,10 @@ export function EngineeringIntro() {
             <div>
               <Link
                 href="/company"
-                className="inline-flex items-center gap-3 font-mono text-sm sm:text-base font-medium tracking-[0.06em] text-brand-accent hover:text-brand-accent-hover transition-colors group"
+                className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
               >
                 <span>Discover Armia</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
             </div>
           </div>

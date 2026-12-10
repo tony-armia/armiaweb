@@ -421,10 +421,10 @@ export function ServicesSection() {
                   <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
                     <Link
                       href={pillar.ctaHref}
-                      className="font-mono text-base tracking-[0.1em] uppercase text-brand-accent hover:opacity-80 transition-opacity flex items-center gap-2 group/link"
+                      className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
                     >
                       <span>{pillar.ctaText}</span>
-                      <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </Link>
                   </div>
                 </motion.div>
@@ -549,10 +549,10 @@ export function ServicesSection() {
                     </p>
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-2 font-mono text-base uppercase tracking-[0.1em] text-neutral-900 dark:text-white hover:text-brand-accent dark:hover:text-brand-accent transition-colors pt-2"
+                      className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit pt-2"
                     >
                       <span>Discuss Your Industry Roadmap</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </a>
                   </div>
                 </div>
