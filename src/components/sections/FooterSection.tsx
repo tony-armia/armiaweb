@@ -129,7 +129,7 @@ export function FooterSection() {
                       </svg>
                     </a>
                     <a
-                      href="https://x.com/armiasystems"
+                      href="https://x.com/armiasystemsinc"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-brand-accent transition-colors"
@@ -333,15 +333,15 @@ export function FooterSection() {
                   ))}
                 </div>
 
-                {/* USA Headquarters (Chicago) */}
+                {/* USA Headquarters (Deerfield / Chicago Metro) */}
                 <div className="md:col-span-4 space-y-2.5 text-sm">
                   <div className="font-mono text-xs text-brand-accent tracking-[0.16em] uppercase font-semibold flex items-center gap-2 mb-3">
                     <span className="w-2 h-2 rounded-full bg-brand-accent inline-block" />
                     USA HEADQUARTERS
                   </div>
                   <div className="text-white/70 leading-relaxed font-sans">
-                    1300 E Woodfield Rd, Suite 403<br />
-                    Schaumburg, IL 60173, USA
+                    1020 Milwaukee Ave, #245<br />
+                    Deerfield, IL 60015, USA
                   </div>
                   <div className="pt-1 space-y-1 font-mono text-xs sm:text-[13px] text-white/85">
                     <div>
@@ -349,9 +349,12 @@ export function FooterSection() {
                         <span className="text-white/40">TEL:</span> +1 (312) 423-6728
                       </a>
                     </div>
+                    <div className="inline-flex items-center gap-2 text-white/85">
+                      <span className="text-white/40">FAX:</span> +1 (847) 310-3045
+                    </div>
                     <div>
-                      <a href="mailto:info@armiasystems.com" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
-                        <span className="text-white/40">MAIL:</span> info@armiasystems.com
+                      <a href="mailto:info@armia.com" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
+                        <span className="text-white/40">MAIL:</span> info@armia.com
                       </a>
                     </div>
                   </div>
@@ -364,18 +367,18 @@ export function FooterSection() {
                     INDIA DELIVERY CENTER
                   </div>
                   <div className="text-white/70 leading-relaxed font-sans">
-                    3rd Floor, Jyothirmaya Building<br />
-                    Infopark Phase 2, Kochi 682303, India
+                    Wing-1, 3rd Floor, Jyothirmaya Bldg<br />
+                    Infopark Phase II (SEZ), Kakkanad, Kochi 682303, India
                   </div>
                   <div className="pt-1 space-y-1 font-mono text-xs sm:text-[13px] text-white/85">
                     <div>
-                      <a href="tel:+914844000300" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
-                        <span className="text-white/40">TEL:</span> +91 484 4000300
+                      <a href="tel:+914842973123" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
+                        <span className="text-white/40">TEL:</span> +91 484 2973123
                       </a>
                     </div>
                     <div>
-                      <a href="mailto:hello@armiasystems.com" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
-                        <span className="text-white/40">MAIL:</span> hello@armiasystems.com
+                      <a href="mailto:info@armia.com" className="hover:text-brand-accent transition-colors inline-flex items-center gap-2">
+                        <span className="text-white/40">MAIL:</span> info@armia.com
                       </a>
                     </div>
                   </div>
