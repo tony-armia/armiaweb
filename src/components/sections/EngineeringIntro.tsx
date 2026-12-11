@@ -3,7 +3,6 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUp } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export function EngineeringIntro() {
@@ -17,10 +16,6 @@ export function EngineeringIntro() {
   const yHeadline = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const yContent = useTransform(scrollYProgress, [0, 1], [-20, 20]);
   const yWatermark = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <section
@@ -85,17 +80,6 @@ export function EngineeringIntro() {
             </div>
           </div>
         </motion.div>
-      </div>
-
-      {/* ── Floating Scroll-to-Top Indicator matching Elysium ── */}
-      <div className="absolute bottom-8 right-6 sm:bottom-10 sm:right-10 md:bottom-12 md:right-14 z-20">
-        <button
-          onClick={scrollToTop}
-          aria-label="Scroll to top"
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-sm group cursor-pointer" style={{ border: '1px solid var(--border)', color: 'var(--foreground-muted)' }}
-        >
-          <ArrowUp className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-        </button>
       </div>
     </section>
   );
