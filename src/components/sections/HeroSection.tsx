@@ -11,7 +11,7 @@ import { useAppReady } from "@/hooks/useAppReady";
 import { useSmoothScroll } from "@/components/parallax/SmoothScrollProvider";
 import { ArrowUpRight, ArrowRight, ArrowDown } from "lucide-react";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 export function HeroSection() {
   const [activeHero, setActiveHero] = useState<"hero1" | "hero2">("hero1");
@@ -105,15 +105,13 @@ export function HeroSection() {
       {/* ── Dual Base Background Layers (Cross-Dissolve without muddied intermediate colors) ── */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-[#090909] pointer-events-none z-0 transition-opacity duration-700 ease-in-out ${
-          isLight ? "opacity-0" : "opacity-100"
-        }`}
+        className={`absolute inset-0 bg-[#090909] pointer-events-none z-0 transition-opacity duration-700 ease-in-out ${isLight ? "opacity-0" : "opacity-100"
+          }`}
       />
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-[#fbfbfb] pointer-events-none z-0 transition-opacity duration-700 ease-in-out ${
-          isLight ? "opacity-100" : "opacity-0"
-        }`}
+        className={`absolute inset-0 bg-[#fbfbfb] pointer-events-none z-0 transition-opacity duration-700 ease-in-out ${isLight ? "opacity-100" : "opacity-0"
+          }`}
       />
 
       {activeHero === "hero1" ? (
@@ -137,9 +135,8 @@ export function HeroSection() {
               >
                 {/* Minimal Trust Separator */}
                 <div
-                  className={`mb-4 sm:mb-6 font-mono text-xs sm:text-sm md:text-base uppercase tracking-[0.14em] flex flex-wrap justify-start items-center gap-x-3 sm:gap-x-4 gap-y-1.5 transition-colors duration-700 ease-in-out ${
-                    isLight ? "text-neutral-700" : "text-white/50"
-                  }`}
+                  className={`mb-4 sm:mb-6 font-mono text-xs sm:text-sm md:text-base uppercase tracking-[0.14em] flex flex-wrap justify-start items-center gap-x-3 sm:gap-x-4 gap-y-1.5 transition-colors duration-700 ease-in-out ${isLight ? "text-neutral-700" : "text-white/50"
+                    }`}
                 >
                   <span className={isLight ? "text-neutral-700 font-medium" : "text-white/70"}>
                     Est. 2003
@@ -162,42 +159,39 @@ export function HeroSection() {
 
                 {/* Trustworthy Minimal Header with Light/Bold split and rotating words */}
                 <DaqAnimatedTitle isLight={isLight} />
-                
+
                 {/* Supporting Minimal Description (Monospace, highly tracked with AI focus) */}
                 <p
-                  className={`font-mono text-sm sm:text-base md:text-[17px] leading-[1.7] sm:leading-[1.8] tracking-[0.06em] sm:tracking-[0.1em] uppercase max-w-2xl mb-8 sm:mb-12 transition-colors duration-700 ease-in-out ${
-                    isLight ? "text-neutral-700 font-medium" : "text-white/50 font-normal"
-                  }`}
+                  className={`font-mono text-sm sm:text-base md:text-[17px] leading-[1.7] sm:leading-[1.8] tracking-[0.06em] sm:tracking-[0.1em] uppercase max-w-2xl mb-8 sm:mb-12 transition-colors duration-700 ease-in-out ${isLight ? "text-neutral-700 font-medium" : "text-white/50 font-normal"
+                    }`}
                 >
                   Delivering intelligent software, autonomous AI workflows, and robust cloud platforms since 2003 across India and the USA.
                 </p>
-                
-                {/* Hero Primary CTA Button */}
-                <div className="flex items-center justify-start">
+
+                {/* Hero Dual CTA Buttons */}
+                <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4">
                   <a
                     href="#contact"
-                    className={`group inline-flex items-center gap-4 sm:gap-6 border px-7 sm:px-9 py-3.5 sm:py-4 rounded-full transition-all duration-300 cursor-pointer ${
-                      isLight
-                        ? "border-brand-accent bg-brand-accent hover:bg-[#ff4500] text-white shadow-[0_4px_20px_rgba(255,90,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,90,0,0.5)]"
-                        : "border-white/20 hover:border-brand-accent hover:bg-white/[0.06] bg-transparent text-white"
-                    }`}
+                    className="group inline-flex items-center gap-3.5 sm:gap-5 border border-brand-accent bg-brand-accent hover:bg-[#ff4500] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-[0_4px_20px_rgba(255,90,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,90,0,0.5)] transition-all duration-300 cursor-pointer"
                   >
-                    <span
-                      className={`font-mono text-sm sm:text-base uppercase tracking-[0.14em] font-semibold transition-colors duration-300 ${
-                        isLight
-                          ? "text-white"
-                          : "text-white/90 group-hover:text-white"
-                      }`}
-                    >
+                    <span className="font-mono text-sm sm:text-base uppercase tracking-[0.14em] font-semibold text-white">
                       START PROJECT
                     </span>
-                    <ArrowUpRight
-                      className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        isLight
-                          ? "text-white"
-                          : "text-white/60 group-hover:text-white"
-                      }`}
-                    />
+                    <ArrowUpRight className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+
+                  <a
+                    href="#work"
+                    className={`group inline-flex items-center gap-3.5 sm:gap-5 border px-7 sm:px-8 py-3.5 sm:py-4 rounded-full backdrop-blur-sm transition-all duration-300 cursor-pointer ${
+                      isLight
+                        ? "border-black/15 hover:border-black/35 bg-black/[0.03] hover:bg-black/[0.06] text-neutral-900"
+                        : "border-white/20 hover:border-white/40 bg-white/[0.04] hover:bg-white/[0.08] text-white/90 hover:text-white"
+                    }`}
+                  >
+                    <span className="font-mono text-sm sm:text-base uppercase tracking-[0.14em] font-semibold">
+                      EXPLORE OUR WORK
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-brand-accent transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </div>
               </motion.div>
@@ -213,21 +207,19 @@ export function HeroSection() {
             style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
             onClick={handleScrollDown}
             aria-label="Scroll to next section"
-            className={`group absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer ${
-              isLight
-                ? "text-neutral-600 hover:text-neutral-900"
-                : "text-white/55 hover:text-white"
-            }`}
+            className={`group absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer ${isLight
+              ? "text-neutral-600 hover:text-neutral-900"
+              : "text-white/55 hover:text-white"
+              }`}
           >
             <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase font-medium">
               SCROLL
             </span>
             <span
-              className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${
-                isLight
-                  ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
-                  : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
-              }`}
+              className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${isLight
+                ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
+                : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
+                }`}
             >
               <motion.span
                 animate={{ y: [-1, 2, -1] }}
@@ -242,22 +234,19 @@ export function HeroSection() {
           {/* Huge Faint Watermark (Bottom Right) */}
           <motion.div
             style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
-            className={`absolute bottom-6 right-4 sm:bottom-8 sm:right-6 md:right-[10.8%] pointer-events-none select-none z-10 will-change-transform ${
-              isLight ? "mix-blend-multiply" : "mix-blend-screen"
-            }`}
+            className={`absolute bottom-6 right-4 sm:bottom-8 sm:right-6 md:right-[10.8%] pointer-events-none select-none z-10 will-change-transform ${isLight ? "mix-blend-multiply" : "mix-blend-screen"
+              }`}
           >
             <div className="flex flex-col items-end opacity-[0.08]">
               <span
-                className={`font-sans font-black text-[90px] xs:text-[120px] sm:text-[180px] md:text-[220px] leading-[0.75] tracking-tighter z-20 transition-colors duration-700 ease-in-out ${
-                  isLight ? "text-neutral-900" : "text-white/80"
-                }`}
+                className={`font-sans font-black text-[90px] xs:text-[120px] sm:text-[180px] md:text-[220px] leading-[0.75] tracking-tighter z-20 transition-colors duration-700 ease-in-out ${isLight ? "text-neutral-900" : "text-white/80"
+                  }`}
               >
                 23
               </span>
               <span
-                className={`font-mono text-xs sm:text-base tracking-[0.25em] uppercase mr-1 mt-1 transition-colors duration-700 ease-in-out ${
-                  isLight ? "text-neutral-800 font-semibold" : "text-white/50"
-                }`}
+                className={`font-mono text-xs sm:text-base tracking-[0.25em] uppercase mr-1 mt-1 transition-colors duration-700 ease-in-out ${isLight ? "text-neutral-800 font-semibold" : "text-white/50"
+                  }`}
               >
                 Years
               </span>
@@ -333,9 +322,8 @@ export function HeroSection() {
                               >
                                 {/* Dark Theme Gradient Text Layer */}
                                 <span
-                                  className={`inline-block text-transparent bg-clip-text elysium-animated-gradient transition-opacity duration-700 ease-in-out ${
-                                    isLight ? "opacity-0" : "opacity-100"
-                                  }`}
+                                  className={`inline-block text-transparent bg-clip-text elysium-animated-gradient transition-opacity duration-700 ease-in-out ${isLight ? "opacity-0" : "opacity-100"
+                                    }`}
                                   style={{
                                     WebkitTextStroke: "1px rgba(255, 255, 255, 0.10)",
                                   }}
@@ -346,9 +334,8 @@ export function HeroSection() {
                                 {/* Light Theme Gradient Text Layer */}
                                 <span
                                   aria-hidden="true"
-                                  className={`absolute inset-0 text-transparent bg-clip-text elysium-animated-gradient-light transition-opacity duration-700 ease-in-out ${
-                                    isLight ? "opacity-100" : "opacity-0"
-                                  }`}
+                                  className={`absolute inset-0 text-transparent bg-clip-text elysium-animated-gradient-light transition-opacity duration-700 ease-in-out ${isLight ? "opacity-100" : "opacity-0"
+                                    }`}
                                 >
                                   {word}
                                 </span>
@@ -370,9 +357,8 @@ export function HeroSection() {
                 >
                   {/* Concise Supporting Copy */}
                   <p
-                    className={`font-sans text-sm sm:text-[16px] md:text-[18px] font-normal leading-relaxed tracking-normal max-w-2xl mx-auto transition-colors duration-700 ease-in-out ${
-                      isLight ? "text-black" : "text-white/70"
-                    }`}
+                    className={`font-sans text-sm sm:text-[16px] md:text-[18px] font-normal leading-relaxed tracking-normal max-w-2xl mx-auto transition-colors duration-700 ease-in-out ${isLight ? "text-black" : "text-white/70"
+                      }`}
                   >
                     Engineering scalable software, autonomous AI workflows, and enterprise cloud architectures. We build, scale, and support mission-critical digital products.
                   </p>
@@ -382,30 +368,27 @@ export function HeroSection() {
                     {/* Primary Button */}
                     <a
                       href="#contact"
-                      className={`group relative inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 h-[46px] sm:h-[52px] rounded-full font-sans text-sm sm:text-[17px] font-medium tracking-tight transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto ${
-                        isLight
-                          ? "bg-neutral-900 text-white hover:bg-black shadow-[0_2px_12px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
-                          : "bg-white text-neutral-950 hover:bg-neutral-100 shadow-[0_2px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_24px_rgba(255,255,255,0.22)]"
-                      }`}
+                      className={`group relative inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 h-[46px] sm:h-[52px] rounded-full font-sans text-sm sm:text-[17px] font-medium tracking-tight transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto ${isLight
+                        ? "bg-neutral-900 text-white hover:bg-black shadow-[0_2px_12px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+                        : "bg-white text-neutral-950 hover:bg-neutral-100 shadow-[0_2px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_24px_rgba(255,255,255,0.22)]"
+                        }`}
                     >
                       <span>Start a Conversation</span>
                       <ArrowUpRight
-                        className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                          isLight
-                            ? "text-neutral-400 group-hover:text-white"
-                            : "text-neutral-500 group-hover:text-neutral-950"
-                        }`}
+                        className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isLight
+                          ? "text-neutral-400 group-hover:text-white"
+                          : "text-neutral-500 group-hover:text-neutral-950"
+                          }`}
                       />
                     </a>
 
                     {/* Secondary Button */}
                     <a
                       href="#services"
-                      className={`group relative inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 h-[46px] sm:h-[52px] rounded-full font-sans text-sm sm:text-[17px] font-medium tracking-tight bg-transparent transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto ${
-                        isLight
-                          ? "border border-black/15 hover:border-black/30 text-neutral-800 hover:text-black"
-                          : "border border-white/15 hover:border-white/30 text-white/85 hover:text-white"
-                      }`}
+                      className={`group relative inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 h-[46px] sm:h-[52px] rounded-full font-sans text-sm sm:text-[17px] font-medium tracking-tight bg-transparent transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto ${isLight
+                        ? "border border-black/15 hover:border-black/30 text-neutral-800 hover:text-black"
+                        : "border border-white/15 hover:border-white/30 text-white/85 hover:text-white"
+                        }`}
                     >
                       <span>Explore Services</span>
                       <ArrowRight className="w-4 h-4 text-brand-accent transition-transform duration-300 group-hover:translate-x-1" />
@@ -443,21 +426,19 @@ export function HeroSection() {
               style={hasMounted ? { y: yParallaxBottom, opacity: opacityParallaxBottom } : undefined}
               onClick={handleScrollDown}
               aria-label="Scroll to next section"
-              className={`group absolute bottom-8 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer z-20 ${
-                isLight
-                  ? "text-neutral-600 hover:text-neutral-900"
-                  : "text-white/55 hover:text-white"
-              }`}
+              className={`group absolute bottom-8 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-2.5 py-1.5 px-2 bg-transparent border-0 transition-colors duration-300 pointer-events-auto cursor-pointer z-20 ${isLight
+                ? "text-neutral-600 hover:text-neutral-900"
+                : "text-white/55 hover:text-white"
+                }`}
             >
               <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase font-medium">
                 SCROLL
               </span>
               <span
-                className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${
-                  isLight
-                    ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
-                    : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
-                }`}
+                className={`flex items-center justify-center w-7 h-7 rounded-full border transition-colors duration-300 ${isLight
+                  ? "border-neutral-400/50 text-neutral-500 group-hover:border-neutral-800 group-hover:text-neutral-800"
+                  : "border-white/20 text-white/50 group-hover:border-white/50 group-hover:text-white/85"
+                  }`}
               >
                 <motion.span
                   animate={{ y: [-1, 2, -1] }}
