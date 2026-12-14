@@ -88,7 +88,7 @@ const PILLARS: Pillar[] = [
       "DevOps & infrastructure",
     ],
     ctaText: "Explore AI & Cloud",
-    ctaHref: "/services/ai-cloud-engineering",
+    ctaHref: "/technology",
   },
   {
     id: "dedicated-support",

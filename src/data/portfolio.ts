@@ -331,7 +331,17 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Digital Procedure Records",
       "Periscope Intra-Operative Predictive Insights"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/descartes/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/descartes/screen-1.png",
+      "/images/portfolio/screens/descartes/screen-2.png",
+      "/images/portfolio/screens/descartes/screen-3.png"
+    ],
+    "featureSectionTitle": "Website Features"
   },
   {
     "id": "07",
@@ -360,7 +370,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "comments",
       "and reposts"
     ],
-    "caseStudyHref": "/work/freemedia"
+    "caseStudyHref": "/work/freemedia",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/freemedia/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/freemedia/screen-1.png",
+      "/images/portfolio/screens/freemedia/screen-2.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
     "id": "08",
@@ -398,7 +417,17 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Order management",
       "Campaign management"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/ddgrab/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/ddgrab/screen-1.png",
+      "/images/portfolio/screens/ddgrab/screen-2.png",
+      "/images/portfolio/screens/ddgrab/screen-3.png"
+    ],
+    "featureSectionTitle": "Website Features"
   },
   {
     "id": "09",
@@ -428,7 +457,17 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "earn and redeem reward points called \"coffee credits",
       "\" and find drinks based on their proximity and average rating"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "heroImage": "/images/portfolio/screens/baristi-bureau/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/baristi-bureau/screen-1.png",
+      "/images/portfolio/screens/baristi-bureau/screen-2.png",
+      "/images/portfolio/screens/baristi-bureau/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features",
+    "androidUrl": "https://play.google.com/store/apps/details?id=com.baristi",
+    "iosUrl": "https://apps.apple.com/us/app/baristi-app/id6736727941"
   },
   {
     "id": "10",
@@ -465,7 +504,19 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Premium memberships",
       "Smart reminders"
     ],
-    "caseStudyHref": "/work/tinybits"
+    "caseStudyHref": "/work/tinybits",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/tiny-bits-of-love/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/tiny-bits-of-love/screen-1.png",
+      "/images/portfolio/screens/tiny-bits-of-love/screen-2.png",
+      "/images/portfolio/screens/tiny-bits-of-love/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features",
+    "androidUrl": "https://play.google.com/store/apps/details?id=com.tinybits",
+    "iosUrl": "https://apps.apple.com/us/app/tiny-bits-of-love/id6757837595"
   },
   {
     "id": "11",
@@ -497,7 +548,17 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "scheduled push reminders",
       "streaks and achievement badges"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/wholesome-howl/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/wholesome-howl/screen-1.png",
+      "/images/portfolio/screens/wholesome-howl/screen-2.png",
+      "/images/portfolio/screens/wholesome-howl/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
     "id": "12",
@@ -529,7 +590,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "AI-supported collab suggestions",
       "and horizontal scroll group navigation"
     ],
-    "caseStudyHref": "/work/ucollabit"
+    "caseStudyHref": "/work/ucollabit",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/ucollabit/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/ucollabit/screen-1.png",
+      "/images/portfolio/screens/ucollabit/screen-2.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
     "id": "13",
@@ -565,7 +635,17 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Document and media organization",
       "Important date and milestone tracking"
     ],
-    "caseStudyHref": "/work/askonnect"
+    "caseStudyHref": "/work/askonnect",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/askonnect/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/askonnect/screen-1.png",
+      "/images/portfolio/screens/askonnect/screen-2.png",
+      "/images/portfolio/screens/askonnect/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
     "id": "14",
@@ -597,10 +677,66 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "real-time analytics",
       "secure uploads"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 4.3,
+    "reviewCount": 3,
+    "heroImage": "/images/portfolio/screens/shoe-ranger/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/shoe-ranger/screen-1.png",
+      "/images/portfolio/screens/shoe-ranger/screen-2.png"
+    ],
+    "featureSectionTitle": "Website Features",
+    "prototypeUrl": "https://www.figma.com/proto/6VHAQrq15KyFOetBzHCtGq/Shoe-Ranger---Client?page-id=44%3A37&node-id=112-4800&viewport=162%2C189%2C0.08&t=KcJfEo9J6By4W7Np-1&scaling=scale-down-width&content-scaling=fixed"
   },
   {
     "id": "15",
+    "slug": "groundline",
+    "title": "GroundLine",
+    "shortDesc": "Connecting business objectives with the intelligence behind decisions",
+    "category": "SaaS & Platforms",
+    "image": "/images/portfolio/groundline.png",
+    "verticals": [
+      "Business Services"
+    ],
+    "expertise": [
+      "Discovery Service",
+      "Full stack engineering",
+      "User Experience",
+      "Web Development"
+    ],
+    "tags": [
+      "AI"
+    ],
+    "overview": "GroundLine is a requirements-first intelligence operations platform designed to help organizations align intelligence work with business objectives and decision needs.They offer intelligence operations teams a structured environment to articulate requirements, manage collections, evaluate evidence, and identify information gaps. They both programme driven and ad-hoc requirements, enables intelligence producers and managers to see the link between intelligence products and the business requirement. At its heart GroundLine makes intelligence relationships, coverage and gaps visible and auditable.",
+    "description": "GroundLine unifies business goals, intelligence requirements, collection plans, sources, and capabilities with evidence and analysis in a single, integrated workspace. Teams can convert decision requirements into requirements and link these to the intelligence efforts and data that fulfill them.With GroundLine, intelligence is ingested and reviewed, evidence is linked, sources and source provenance are tracked, and analytical products are documented. A requirement-gap visibility feature shows which requirements lack adequate intelligence support, collection, or source and capability coverage. Tools for requirement-traceability permit authorized users to follow the chains of requirement-to-data to assess the state of intelligence support.Workflow support for both deliberate and reactive, i.e. RFI, intelligence demands, plus multi-tenant management and role based access for team organisation, complete the platform. The base implementation will establish the core workflows for initial business analysis and platform evolution.",
+    "features": [
+      "Business objective management",
+      "Intelligence requirement management",
+      "Collection planning",
+      "Source and capability records",
+      "Intelligence intake and review",
+      "Evidence linking",
+      "Provenance tracking",
+      "Documented analysis",
+      "Intelligence gap visibility",
+      "Relationship exploration",
+      "RFI workflows",
+      "Tenant administration",
+      "And role-based access controls"
+    ],
+    "caseStudyHref": null,
+    "heroImage": "/images/portfolio/screens/groundline/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/groundline/screen-1.png",
+      "/images/portfolio/screens/groundline/screen-2.png",
+      "/images/portfolio/screens/groundline/screen-3.png"
+    ],
+    "featureSectionTitle": "Website Features"
+  },
+  {
+    "id": "16",
     "slug": "fossch",
     "title": "FOSSCH",
     "shortDesc": "A private family network for connection, memories, and shared heritage",
@@ -627,10 +763,20 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "a shared media and document library",
       "interactive family tree building"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "heroImage": "/images/portfolio/screens/fossch/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/fossch/screen-1.png",
+      "/images/portfolio/screens/fossch/screen-2.png",
+      "/images/portfolio/screens/fossch/screen-3.png",
+      "/images/portfolio/screens/fossch/screen-4.png",
+      "/images/portfolio/screens/fossch/screen-5.png"
+    ],
+    "featureSectionTitle": "Website Features"
   },
   {
-    "id": "16",
+    "id": "17",
     "slug": "flexshft",
     "title": "FLEXSHFT",
     "shortDesc": "Flexible Workforce Management Platform",
@@ -667,10 +813,20 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Workforce coordination",
       "Secure payments"
     ],
-    "caseStudyHref": "/work/flexshft"
+    "caseStudyHref": "/work/flexshft",
+    "rating": 5,
+    "reviewCount": 3,
+    "heroImage": "/images/portfolio/screens/flexshft/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/flexshft/screen-1.png",
+      "/images/portfolio/screens/flexshft/screen-2.png",
+      "/images/portfolio/screens/flexshft/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
-    "id": "17",
+    "id": "18",
     "slug": "marq",
     "title": "MarQ",
     "shortDesc": "Event Cash Management Solution",
@@ -696,10 +852,18 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "event creation tools",
       "and real-time financial tracking for seamless event operations"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "heroImage": "/images/portfolio/screens/marq/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/marq/screen-1.png",
+      "/images/portfolio/screens/marq/screen-2.png",
+      "/images/portfolio/screens/marq/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
-    "id": "18",
+    "id": "19",
     "slug": "militarypcs",
     "title": "MilitaryPCS",
     "shortDesc": "A connected relocation platform for the military community",
@@ -726,10 +890,20 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "verified professional and business directories",
       "community insights"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 4,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/militarypcs/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/militarypcs/screen-1.png",
+      "/images/portfolio/screens/militarypcs/screen-2.png",
+      "/images/portfolio/screens/militarypcs/screen-3.png"
+    ],
+    "featureSectionTitle": "Website Features"
   },
   {
-    "id": "19",
+    "id": "20",
     "slug": "we-care-about-culture",
     "title": "We care about culture",
     "shortDesc": "Global Online Culture Platform",
@@ -755,10 +929,19 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "͏profile int͏e͏raction",
       "an͏d monetizati͏on opti͏ons ͏for͏ verified͏ users.͏"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 4.2,
+    "reviewCount": 6,
+    "heroImage": "/images/portfolio/screens/we-care-about-culture/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/we-care-about-culture/screen-1.png"
+    ],
+    "featureSectionTitle": "Website Features",
+    "prototypeUrl": "https://xd.adobe.com/view/f46bd35e-2862-4aa6-81af-4f6ce284cd3e-a138/"
   },
   {
-    "id": "20",
+    "id": "21",
     "slug": "blooming-eq",
     "title": "Blooming EQ",
     "shortDesc": "A school well-being platform for students and teachers",
@@ -788,10 +971,18 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "student attention alerts",
       "five-minute classroom activities"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "heroImage": "/images/portfolio/screens/blooming-eq/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/blooming-eq/screen-1.png",
+      "/images/portfolio/screens/blooming-eq/screen-2.png",
+      "/images/portfolio/screens/blooming-eq/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
-    "id": "21",
+    "id": "22",
     "slug": "green-dma",
     "title": "Green DMA",
     "shortDesc": "Market Analytics",
@@ -816,10 +1007,20 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "trade",
       "and innovations in renewable chemicals to drive informed decision-making"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/green-dma/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/green-dma/screen-1.png",
+      "/images/portfolio/screens/green-dma/screen-2.png"
+    ],
+    "featureSectionTitle": "Website Features",
+    "prototypeUrl": "https://www.figma.com/design/xhsBlFmIZmXQGdFbdWeUsl/GreenDMA-CLIENT?node-id=741-286&t=AIjsgfmg4eQhyiE7-0"
   },
   {
-    "id": "22",
+    "id": "23",
     "slug": "the-mall",
     "title": "The Mall",
     "shortDesc": "A fashion marketplace built around your style",
@@ -852,10 +1053,21 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "digital wardrobes",
       "interactive outfit building"
     ],
-    "caseStudyHref": null
+    "caseStudyHref": null,
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/the-mall/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/the-mall/screen-1.png",
+      "/images/portfolio/screens/the-mall/screen-2.png",
+      "/images/portfolio/screens/the-mall/screen-3.png",
+      "/images/portfolio/screens/the-mall/screen-4.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   },
   {
-    "id": "23",
+    "id": "24",
     "slug": "believers-church-medical-college-hospital",
     "title": "Believers Church Medical College Hospital",
     "shortDesc": "Integrated Digital Healthcare Platform",
@@ -886,10 +1098,19 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Online donations",
       "Telemedicine support"
     ],
-    "caseStudyHref": "/work/bcmch"
+    "caseStudyHref": "/work/bcmch",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/believers-church-medical-college-hospital/hero.png",
+    "galleryMode": "desktop",
+    "galleryImages": [
+      "/images/portfolio/screens/believers-church-medical-college-hospital/screen-1.png",
+      "/images/portfolio/screens/believers-church-medical-college-hospital/screen-2.png"
+    ],
+    "featureSectionTitle": "Website Features"
   },
   {
-    "id": "24",
+    "id": "25",
     "slug": "mazeflower",
     "title": "MazeFlower",
     "shortDesc": "Music Streaming, Social Commerce Ecosystem",
@@ -931,6 +1152,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Analytics and insights",
       "Integrated commerce"
     ],
-    "caseStudyHref": "/work/mazeflower"
+    "caseStudyHref": "/work/mazeflower",
+    "rating": 5,
+    "reviewCount": 1,
+    "heroImage": "/images/portfolio/screens/mazeflower/hero.png",
+    "galleryMode": "mobile",
+    "galleryImages": [
+      "/images/portfolio/screens/mazeflower/screen-1.png",
+      "/images/portfolio/screens/mazeflower/screen-2.png",
+      "/images/portfolio/screens/mazeflower/screen-3.png"
+    ],
+    "featureSectionTitle": "Mobile App Features"
   }
 ];

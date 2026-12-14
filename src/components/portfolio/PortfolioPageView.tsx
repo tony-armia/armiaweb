@@ -487,7 +487,7 @@ export function PortfolioPageView() {
                   No portfolio entries matched your current filter criteria.
                 </h3>
                 <p className="font-sans text-sm sm:text-base text-[#5a5a5a] dark:text-[#a2a2a1] max-w-lg mx-auto leading-relaxed">
-                  Reset the search keyword, stack filter, or category tab to browse all 24 featured Armia builds.
+                  Reset the search keyword, stack filter, or category tab to browse all {PORTFOLIO_ITEMS.length} featured Armia builds.
                 </p>
                 <button
                   type="button"

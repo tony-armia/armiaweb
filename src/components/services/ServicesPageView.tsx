@@ -12,7 +12,6 @@ import {
   Users,
   Code2,
   ShoppingBag,
-  Cpu,
   Compass,
   Radio,
   Server,
@@ -27,15 +26,14 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { SERVICES_CATALOG, ServiceSlug } from "@/data/services";
 
 const SERVICE_ICONS: Record<ServiceSlug, React.ElementType> = {
+  "dedicated-development": Users,
   "mobile-app-development": Smartphone,
   "web-application-development": Globe,
-  "dedicated-development": Users,
   "development-services": Code2,
-  "ecommerce-design": ShoppingBag,
-  "ai-cloud-engineering": Cpu,
   "startup-consulting": Compass,
-  "iot-platform": Radio,
   "web-hosting-support": Server,
+  "ecommerce-design": ShoppingBag,
+  "iot-platform": Radio,
 };
 
 const CORE_PILLARS = [
@@ -176,10 +174,10 @@ export function ServicesPageView() {
       >
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-0">
           <div className="w-full md:w-[78.0%] md:ml-[10.8%]">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {SERVICES_CATALOG.map((service, idx) => {
                 const Icon = SERVICE_ICONS[service.slug];
-                const isDarkCard = idx % 2 === 0; // 01, 03, 05, 07, 09 dark; 02, 04, 06, 08 crisp surface
+                const isDarkCard = (Math.floor(idx / 2) + idx) % 2 === 0; // Checkerboard dark & light bento cards across 2x4 grid
 
                 return (
                   <motion.div

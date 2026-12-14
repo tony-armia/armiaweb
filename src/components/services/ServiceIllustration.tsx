@@ -4,7 +4,7 @@ import React from "react";
 import { ServiceSlug } from "@/data/services";
 
 interface ServiceIllustrationProps {
-  slug: ServiceSlug;
+  slug: ServiceSlug | string;
   className?: string;
 }
 

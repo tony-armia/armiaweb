@@ -1,17 +1,18 @@
 export type ServiceSlug =
+  | "dedicated-development"
   | "mobile-app-development"
   | "web-application-development"
-  | "dedicated-development"
   | "development-services"
-  | "ecommerce-design"
-  | "ai-cloud-engineering"
   | "startup-consulting"
-  | "iot-platform"
-  | "web-hosting-support";
+  | "web-hosting-support"
+  | "ecommerce-design"
+  | "iot-platform";
 
 export interface ServiceSubOffering {
   title: string;
   description: string;
+  href?: string;
+  ctaLabel?: string;
 }
 
 export interface ServiceItem {
@@ -25,400 +26,495 @@ export interface ServiceItem {
   description: string;
   image: string;
   flushBottom?: boolean;
+  highlightsTitle?: string;
   highlights: string[];
   offerings: ServiceSubOffering[];
+  stackTitle?: string;
   techStack: string[];
   engagementNote: string;
 }
 
 export const SERVICES_CATALOG: ServiceItem[] = [
   {
-    slug: "mobile-app-development",
+    slug: "dedicated-development",
     num: "01",
-    title: "Mobile Application Development",
-    shortTitle: "Mobile Apps",
-    badge: "IOS • ANDROID • CROSS-PLATFORM",
-    tagline: "Native and hybrid mobile applications engineered for connected enterprises.",
+    title: "Dedicated Development Services",
+    shortTitle: "Dedicated Dev",
+    badge: "168 HRS/MO PER DEVELOPER • 40–50% SAVINGS",
+    tagline:
+      "Rockstar developers, UX/UI experts, personal project managers, and QA analysts dedicated exclusively to your project.",
     summary:
-      "Custom iOS, Android, and cross-platform tablet/mobile applications integrated seamlessly with new or existing web backends and cloud APIs.",
+      "Full-time dedicated web and mobile developers working 168 hours/month ($3,700–$4,200/month typical)—delivering 40–50% savings over fixed-price and T&M models.",
     description:
-      "As mobile keeps customers connected around the clock, enterprises must extend beyond the desktop. Armia designs and engineers user-friendly, high-throughput consumer and enterprise mobile applications—including on-demand, e-commerce, routing, scheduling, audio/video, educational, and social apps—built to synchronize cleanly with your web and API ecosystem.",
-    image: "/images/services/mobile-app-development.png",
+      "Dedicated development services are one of our most popular offerings for mobile and web development, differing from traditional fixed-price or time-and-material engagements. We assign an exclusive team backed on an as-needed basis by UX/UI developers, QA analysts, System Architects, and DevOps engineers—guided by an unbilled in-house project manager.",
+    image: "/images/services/dedicated-development.png",
     flushBottom: true,
+    highlightsTitle: "KEY DEDICATED TEAM BENEFITS",
     highlights: [
-      "Native iOS (Swift / Objective-C) for iPhone & iPad",
-      "Native Android (Kotlin / Java) & enterprise tablet apps",
-      "Cross-platform React Native & Flutter architectures",
-      "Parallel REST/GraphQL API & cloud backend engineering",
+      "168 dedicated hours/month per full-time developer",
+      "$3,700–$4,200/month typical rate based on technology",
+      "40–50% cost savings vs. fixed-cost and T&M projects",
+      "Minimum 3-month commitment; add or remove developers anytime",
+      "Time spent by your personal Project Manager is not billed",
+      "Vacation/holiday hours credited and usable for any service",
     ],
     offerings: [
       {
-        title: "iOS Application Development",
+        title: "Developers",
         description:
-          "Native iPhone and iPad apps engineered in Swift and Objective-C alongside dedicated backend APIs for consumer and enterprise workflows.",
+          "We assign a small team of 1 to many developers working exclusively on your project—delivering higher quality than split-focus teams. Supported as needed by UX/UI developers, QA analysts, System Architects, and DevOps engineers, with each full-time developer working 168 hours a month.",
       },
       {
-        title: "Android Application Development",
+        title: "Project Manager",
         description:
-          "High-performance Android applications tuned across device form factors with offline sync, push telemetry, and secure local storage.",
+          "Your dedicated development team works alongside in-house project managers who act as customer champions inside the company. Weekly reports and client meetings are handled by your personal project manager, and their time is not billed to your project.",
       },
       {
-        title: "Hybrid & React Native Engineering",
+        title: "Reporting and Meetings",
         description:
-          "Shared-codebase mobile velocity when time-to-market matters, without compromising native gesture responsiveness.",
+          "We encourage weekly meetings with project managers and the development team to view live progress and provide feedback. Project managers also provide detailed weekly reports covering completed work and what is planned for the following week.",
       },
       {
-        title: "API & Companion App Integration",
+        title: "Pricing",
         description:
-          "Seamless integration with existing enterprise ERPs, payment gateways, and SaaS platforms via low-latency mobile APIs.",
+          "Delivers 40–50% savings over traditional fixed-cost and T&M contracts, with a typical rate between $3,700–$4,200 per month per full-time web/mobile developer. A 3-month minimum commitment applies, with full freedom to add/remove developers anytime and vacation/holiday credits.",
       },
     ],
-    techStack: ["Swift", "Kotlin", "React Native", "Flutter", "Firebase", "REST / GraphQL"],
-    engagementNote: "Fixed-scope delivery or dedicated mobile engineering pod",
+    stackTitle: "TEAM ROLES & COMMITMENT",
+    techStack: [
+      "168 hrs/month",
+      "Web & Mobile Developers",
+      "UX/UI & QA Analysts",
+      "System Architects",
+      "DevOps Engineers",
+      "Unbilled PM",
+    ],
+    engagementNote: "$3,700–$4,200/month • 3-month minimum commitment",
+  },
+  {
+    slug: "mobile-app-development",
+    num: "02",
+    title: "Mobile Application Development",
+    shortTitle: "Mobile Apps",
+    badge: "IOS • ANDROID • WINDOWS • HYBRID • PWA",
+    tagline:
+      "User-friendly mobile & tablet apps facilitating fast data processing alongside new or existing web applications.",
+    summary:
+      "Custom native iPhone/iPad, Android, Windows Mobile, and hybrid apps (PhoneGap, Ionic, React Native), plus HTML5 mobile websites and PWAs.",
+    description:
+      "Armia Systems offers mobile and tablet application solutions that keep enterprises connected with customers beyond the desktop. Leveraging deep industry and technical expertise, we engineer user-friendly consumer and business mobile apps designed to communicate seamlessly with existing or new web applications. (We usually do not undertake mobile games.)",
+    image: "/images/services/mobile-app-development.png",
+    flushBottom: true,
+    highlightsTitle: "PLATFORMS & APPLICATION CATEGORIES",
+    highlights: [
+      "Consumer & business mobile/tablet apps (usually excluding mobile games)",
+      "iOS (iPhone & iPad): Objective-C, C#, and Swift with parallel APIs",
+      "Native Google Android SDK: GPS trackers, wearables, media, food delivery & enterprise",
+      "Windows Mobile platform customized scalable applications",
+      "Hybrid (PhoneGap, Ionic, React Native) with ~40% effort savings",
+      "HTML5 mobile-optimized companion websites & Progressive Web Apps (PWA)",
+    ],
+    offerings: [
+      {
+        title: "iOS Mobile Application Development",
+        description:
+          "iOS apps supporting both Apple iPhones and iPads, written natively in Objective-C, C#, or Swift based on your architecture. Web applications and APIs are developed in parallel when required—spanning on-demand, e-commerce, routing, scheduler, audio/video, educational, and social apps.",
+      },
+      {
+        title: "Android Mobile Application Development",
+        description:
+          "Proactive native Google Android application development utilizing the full Android SDK toolset to build dynamic applications—including GPS trackers, wearable device apps, organizers, media players, picture editors, schedulers, enterprise apps, food delivery, on-demand, e-commerce, and social apps.",
+      },
+      {
+        title: "Windows Mobile Application Development",
+        description:
+          "Built on the compact Windows mobile operating system for enterprise scalability and customization flexibility—backed by Armia Systems engineers experienced in Windows-based mobile application development.",
+      },
+      {
+        title: "Hybrid Mobile App Development",
+        description:
+          "Build once using PhoneGap, Ionic, or React Native and deploy to both Apple and Android platforms—typically yielding ~40% savings in development effort compared to separate native apps while React delivers near-native UX quality.",
+      },
+      {
+        title: "Mobile Optimized Websites",
+        description:
+          "Companion HTML5 browser-based smartphone websites and Progressive Web Apps (PWA) designed alongside your web application or website as a lightweight alternative when native app stores aren't justified.",
+      },
+    ],
+    stackTitle: "MOBILE PLATFORMS & FRAMEWORKS",
+    techStack: [
+      "Objective-C",
+      "Swift",
+      "C#",
+      "Google Android SDK",
+      "Windows Mobile",
+      "PhoneGap",
+      "Ionic",
+      "React Native",
+      "HTML5 / PWA",
+    ],
+    engagementNote: "Native, hybrid (~40% savings), or HTML5/PWA consultation",
   },
   {
     slug: "web-application-development",
-    num: "02",
+    num: "03",
     title: "Web Application Development",
     shortTitle: "Web Apps",
-    badge: "FULL-STACK WEB • SAAS • APIS",
-    tagline: "High-concurrency web platforms, SaaS portals, and custom PHP/Node/React systems.",
+    badge: "SCALABLE WEB • ISCRIPTS • GLOBAL 24/365",
+    tagline:
+      "Custom Chicago & global web applications built from scratch or adapted from iScripts.com & AppReseller.com.",
     summary:
-      "Scalable enterprise web applications, multi-tenant SaaS portals, and custom API architectures built on modern full-stack technologies.",
+      "Affordable custom web applications featuring scalable architectures, mobile & social APIs, third-party integrations, e-commerce workflows, and admin control panels.",
     description:
-      "From greenfield SaaS platforms to mission-critical enterprise re-architectures, we engineer fast, maintainable web applications tailored to complex business logic. Our teams combine deep PHP/MySQL and open-source mastery with modern Next.js, React, TypeScript, and Node.js architectures.",
+      "Whether launching a new web application or extending functionality on an existing site, our Chicago engineering team delivers scalable web platforms with mobile and social app APIs, e-commerce capabilities, third-party API integrations, optional mobile apps, and admin reporting panels—so your business operates 24 hours a day, 365 days a year. We build from scratch or customize our business products at www.iScripts.com and www.AppReseller.com.",
     image: "/images/services/web-application-development.png",
+    highlightsTitle: "SAMPLE WEB APPLICATIONS WE BUILD",
     highlights: [
-      "Full-stack Next.js, React, TypeScript & Node.js platforms",
-      "Enterprise PHP / Laravel / LAMP web systems & modernization",
-      "Multi-tenant SaaS portals, RBAC & subscription billing",
-      "High-throughput API gateways & third-party integrations",
+      "Content Management Systems",
+      "Software as a Service Platforms (SaaS)",
+      "Membership Services",
+      "Professional Corporate Websites",
+      "Booking Engines",
+      "E-commerce Websites",
+      "Social Networking Applications",
+      "Food Ordering Applications",
+      "IoT Solutions",
+      "AI and NLP Solutions",
+      "Blockchain Security Applications",
+      "Custom CRM Applications with Integrated Voice Capability",
+      "Web-Based Database Management Tools",
+      "Inventory Management Applications",
+      "Online Registrations for Subscription-Based Services",
+      "Intranets/Extranets",
     ],
     offerings: [
       {
-        title: "Custom Web Portals & SaaS",
+        title: "Custom Web Applications & Architecture",
         description:
-          "End-to-end engineering of customer portals, internal operations dashboards, and multi-tenant B2B SaaS products.",
+          "From straightforward form handling and CMS routines for small businesses to full enterprise applications—our custom web builds unify scalable platforms, interactive UI, database engineering, and 24/365 global market readiness.",
       },
       {
-        title: "PHP & Open-Source Mastery",
+        title: "iScripts.com & AppReseller.com Customization",
         description:
-          "Over two decades of production PHP/MySQL engineering across custom frameworks, Laravel, and scalable LAMP deployments.",
+          "Customize our proven online business products—multi-vendor shopping carts, drop ship carts, distributed e-commerce platforms, barter software, peer-to-peer marketplaces, web-to-print platforms, SaaS, and billing apps—or commission a clean custom build.",
       },
       {
-        title: "Modern Frontend Architecture",
+        title: "APIs, E-Commerce & Third-Party Integrations",
         description:
-          "Responsive, accessible interfaces built with React and Next.js for sub-second navigation and SEO performance.",
+          "Purpose-built APIs for companion mobile and social applications alongside integrated e-commerce checkouts and third-party API workflows connecting your critical business systems.",
       },
       {
-        title: "API & Microservices Orchestration",
+        title: "Admin Control Panels & Advanced Systems",
         description:
-          "Clean REST and GraphQL contracts connecting web frontends, mobile clients, ERPs, and payment processors.",
+          "Unified admin control panels for managing configurations and reporting, spanning specialized domains including CRM with integrated voice, AI & NLP, IoT, and blockchain security applications.",
       },
     ],
-    techStack: ["Next.js", "React", "TypeScript", "Node.js", "PHP / MySQL", "PostgreSQL"],
-    engagementNote: "Architecture audit, full-cycle build, or ongoing team extension",
-  },
-  {
-    slug: "dedicated-development",
-    num: "03",
-    title: "Dedicated Development Teams",
-    shortTitle: "Dedicated Teams",
-    badge: "168 HRS/MO PODS • ZERO PM OVERHEAD",
-    tagline: "Exclusive engineering pods backed by UX/UI, QA, architects, and a dedicated PM.",
-    summary:
-      "Full-time, project-exclusive developers working 168 hours/month—supported by UX/UI designers, QA analysts, DevOps, and a non-billed Project Manager.",
-    description:
-      "Our Dedicated Development service gives you an exclusive engineering team focused 100% on your roadmap rather than splitting attention across multiple clients. Supported on-demand by System Architects, UX/UI specialists, QA analysts, and DevOps engineers—and championed by an in-house Project Manager at zero extra billing.",
-    image: "/images/services/dedicated-development.png",
-    flushBottom: true,
-    highlights: [
-      "168 dedicated engineering hours per developer each month",
-      "Exclusive project focus for higher code quality & velocity",
-      "In-house Project Manager included at zero extra billing",
-      "Weekly progress demos, sprint reports & transparent tracking",
+    stackTitle: "CAPABILITIES & PRODUCT SUITES",
+    techStack: [
+      "iScripts.com",
+      "AppReseller.com",
+      "SaaS Platforms",
+      "Mobile & Social APIs",
+      "AI & NLP",
+      "IoT & Blockchain",
     ],
-    offerings: [
-      {
-        title: "Exclusive Full-Time Engineers",
-        description:
-          "Scale from one senior specialist to a multi-disciplinary squad working solely on your product backlog.",
-      },
-      {
-        title: "Complimentary Project Management",
-        description:
-          "Dedicated in-house PMs act as your customer champion, handling weekly reporting and sprint ceremonies without extra PM billing.",
-      },
-      {
-        title: "On-Demand Cross-Functional Support",
-        description:
-          "Tap into Armia's UX/UI experts, QA automation engineers, System Architects, and DevOps specialists as milestones demand.",
-      },
-      {
-        title: "Transparent Weekly Cadence",
-        description:
-          "Direct Slack/Teams collaboration, weekly live progress reviews, and predictable monthly capacity.",
-      },
-    ],
-    techStack: ["Dedicated Pods", "Agile Sprints", "QA Automation", "DevOps", "US + India Overlap"],
-    engagementNote: "Monthly dedicated pod • 1 to 15+ full-time engineers",
+    engagementNote: "Custom from-scratch build or iScripts/AppReseller customization",
   },
   {
     slug: "development-services",
     num: "04",
-    title: "Software Product & Custom Engineering",
-    shortTitle: "Product Engineering",
-    badge: "IDEA TO LAUNCH • OPEN SOURCE MODS",
-    tagline: "Full-lifecycle software product engineering and open-source customization.",
+    title: "Development Services",
+    shortTitle: "Dev Services",
+    badge: "CUSTOM SOFTWARE • OPEN SOURCE • PRODUCT BUILD",
+    tagline:
+      "End-to-end engineering across custom apps, e-commerce, software products, open-source customization, and mobile.",
     summary:
-      "Turn raw product concepts into viable, scalable software—or customize proven open-source platforms to launch faster at lower cost.",
+      "Complete development capabilities covering custom software solutions, high-converting e-commerce, new software products, open-source modifications, and mobile apps.",
     description:
-      "Whether building a proprietary software product from scratch or adapting an existing open-source foundation to your exact workflows, Armia guides teams from requirements discovery through architecture, implementation, QA hardening, and production launch.",
+      "From unique enterprise software requirements and new software product concepts to adapting proven open-source foundations instead of reinventing the wheel, Armia works alongside you from requirement discovery through implementation, launch, and ongoing maintenance.",
     image: "/images/services/development-services.png",
+    highlightsTitle: "SIX CORE DEVELOPMENT SERVICES",
     highlights: [
-      "Concept-to-launch software product engineering",
-      "Strategic open-source platform evaluation & customization",
-      "Legacy monolith decoupling & database optimization",
-      "Automated testing, CI/CD pipelines & release governance",
+      "Custom Application Development",
+      "E-Commerce Development",
+      "Software Product Development",
+      "Website Design and E-Commerce",
+      "Open Source Modification",
+      "Mobile Application Development",
     ],
     offerings: [
+      {
+        title: "Custom Application Development",
+        description:
+          "Do you have a unique need to develop software solutions? We will work with you to enhance your requirements and to develop and maintain your custom software solution.",
+      },
+      {
+        title: "E-Commerce Development",
+        description:
+          "We can create high converting ecommerce sites that sell physical products, downloadable items, subscriptions, multiple vendor, multiple seller, distributed ecommerce platforms, drop ship ecommerce etc.",
+        href: "/products/marketplaces",
+        ctaLabel: "Explore E-Commerce Solutions",
+      },
       {
         title: "Software Product Development",
         description:
-          "Transform product hypotheses into production-ready web, cloud, and mobile software built for long-term maintainability.",
+          "Have a software product idea? We will work with you to turn it into a viable product from idea to implementation and beyond.",
       },
       {
-        title: "Open-Source Modification",
+        title: "Website Design and E-Commerce",
         description:
-          "Avoid reinventing commodity infrastructure—we evaluate, customize, and harden open-source foundations to fit your exact goals.",
+          "We understand you want to create a website that sells. We will work with you to create websites that can be found by your ideal customers and help you turn them into customers.",
+        href: "/services/ecommerce-design",
+        ctaLabel: "View Ecommerce Web Design",
       },
       {
-        title: "Legacy Modernization",
+        title: "Open Source Modification",
         description:
-          "Refactor aging codebases into clean, modular services and modern UIs without disrupting live customer operations.",
+          "In many cases it's better to modify an open source solution than it is to create a software solution from scratch. We can work with you to identify and customize open source solutions to meet your project goals.",
       },
       {
-        title: "Quality Assurance & Security Hardening",
+        title: "Mobile Application Development",
         description:
-          "Comprehensive functional, load, and security testing ensuring production readiness before every release.",
+          "You might have the next killer app or you are trying to create a mobile app to go with your existing web app. Either way we can help turn that into a reality, fast and efficiently.",
+        href: "/services/mobile-app-development",
+        ctaLabel: "View Mobile Development",
       },
     ],
-    techStack: ["TypeScript", "Python", "PHP", "Docker", "CI/CD", "Automated QA"],
-    engagementNote: "Fixed-price milestone quotes or time-and-materials",
-  },
-  {
-    slug: "ecommerce-design",
-    num: "05",
-    title: "E-Commerce & Marketplace Design",
-    shortTitle: "E-Commerce",
-    badge: "MULTI-VENDOR • DROPSHIP • CHECKOUT",
-    tagline: "High-converting online stores, multi-vendor marketplaces, and custom checkouts.",
-    summary:
-      "Custom e-commerce storefronts and multi-seller marketplaces supporting physical goods, digital downloads, subscriptions, and dropship workflows.",
-    description:
-      "We engineer e-commerce experiences built to convert—supporting unlimited products and categories, secure global checkouts, multi-vendor commission splits, and subscription billing. Leverage our own iScripts MultiCart core or leading platforms like Shopify, Magento, and WooCommerce.",
-    image: "/images/services/ecommerce-design.png",
-    highlights: [
-      "Multi-vendor, multi-seller & distributed e-commerce builds",
-      "Dropshipping, digital downloads & recurring subscriptions",
-      "iScripts MultiCart, Shopify, WooCommerce & Magento expertise",
-      "Conversion-focused UX, SEO structure & payment security",
+    stackTitle: "PRACTICE PILLARS",
+    techStack: [
+      "Custom Applications",
+      "E-Commerce",
+      "Software Products",
+      "Website Design",
+      "Open Source Mods",
+      "Mobile Apps",
     ],
-    offerings: [
-      {
-        title: "Multi-Vendor Marketplace Builds",
-        description:
-          "Custom vendor portals, split payouts, dynamic commissions, and unified catalogs powered by iScripts MultiCart or bespoke stacks.",
-      },
-      {
-        title: "Custom Storefront Design & UX",
-        description:
-          "Responsive, fast-loading product discovery and frictionless checkout flows engineered to maximize order conversion.",
-      },
-      {
-        title: "Platform Flexibility",
-        description:
-          "Deep implementation experience across iScripts MultiCart, Magento Enterprise/Community, WooCommerce, and Shopify.",
-      },
-      {
-        title: "ERP, Shipping & Tax Integrations",
-        description:
-          "Real-time carrier rates, automated tax calculation, inventory synchronization, and CRM webhooks.",
-      },
-    ],
-    techStack: ["iScripts MultiCart", "Shopify", "Magento", "WooCommerce", "Stripe", "Next.js"],
-    engagementNote: "Custom build or rapid iScripts marketplace customization",
-  },
-  {
-    slug: "ai-cloud-engineering",
-    num: "06",
-    title: "AI, Data & Cloud Engineering",
-    shortTitle: "AI & Cloud",
-    badge: "RAG • AGENTIC AI • AWS / GCP",
-    tagline: "Production LLM pipelines, autonomous agents, and elastic multi-region cloud.",
-    summary:
-      "Enterprise AI integration, domain-adapted RAG systems, autonomous multi-agent workflows, and Zero-Trust Kubernetes cloud infrastructure.",
-    description:
-      "We embed production-grade artificial intelligence and resilient cloud engineering into operational systems—combining enterprise RAG pipelines and agentic orchestration with automated Terraform Infrastructure-as-Code and multi-region AWS, Azure, and GCP deployments.",
-    image: "/images/services/ai-cloud-engineering.png",
-    highlights: [
-      "Enterprise RAG pipelines & private knowledge retrieval",
-      "Autonomous multi-agent workflows & tool orchestration",
-      "Multi-region Kubernetes on AWS, Azure & Google Cloud",
-      "Zero-Trust security, SOC-2 readiness & CI/CD GitOps",
-    ],
-    offerings: [
-      {
-        title: "Enterprise RAG & Custom AI Agents",
-        description:
-          "Connect foundation models securely to proprietary databases and documents with citation guardrails and zero data retention.",
-      },
-      {
-        title: "Agentic Workflow Automation",
-        description:
-          "Multi-step autonomous agents that triage support, generate technical specifications, and automate operational back-office flows.",
-      },
-      {
-        title: "Cloud Migration & Kubernetes",
-        description:
-          "Containerized topologies with automated failover, horizontal scaling, and 40%+ cloud cost optimization.",
-      },
-      {
-        title: "DevOps & Infrastructure as Code",
-        description:
-          "Reproducible Terraform stacks, automated canary deployments, and observability telemetry.",
-      },
-    ],
-    techStack: ["OpenAI / LLMs", "Python", "AWS / GCP", "Kubernetes", "Terraform", "Vector DBs"],
-    engagementNote: "AI readiness sprint or full cloud transformation",
+    engagementNote: "Fixed-price quote or dedicated development team",
   },
   {
     slug: "startup-consulting",
-    num: "07",
-    title: "Startup Consulting & Venture Advisory",
+    num: "05",
+    title: "Startup Consulting",
     shortTitle: "Startup Consulting",
-    badge: "LISTEN • ADVISE • CREATE • DELIVER",
-    tagline: "Evidence-based product strategy, MVP scoping, and cost-efficient launch execution.",
+    badge: "WE LISTEN • WE ADVISE • WE CREATE • WE DELIVER",
+    tagline:
+      "Giving back startup ecosystem experience to help founders plan, build, and grow successful products.",
     summary:
-      "Dedicated advisory for founders at every stage—combining your domain insight with 20+ years of software venture engineering.",
+      "Dedicated support at every stage of startup maturity—built around four clear disciplines: We Listen, We Advise, We Create, and We Deliver.",
     description:
-      "Building a successful product takes more than writing code. Regardless of your startup's maturity, Armia partners closely with founders through our four-step discipline: We Listen, We Advise, We Create, and We Deliver—aligning customer discovery, unit economics, and technical architecture to keep burn low and product quality high.",
+      "We believe in giving back what we have learned from the startup ecosystem. No matter the maturity of your startup, we have a dedicated solution—pairing your market and customer knowledge with our passionate product engineering team to support every aspect of building a successful business.",
     image: "/images/services/startup-consulting.png",
+    highlightsTitle: "THE FOUR-PART CONSULTING PROCESS",
     highlights: [
-      "We Listen — product, market & customer discovery alignment",
-      "We Advise — TCO reduction & superior customer experience",
-      "We Create — rapid prototyping & multidisciplinary MVP build",
-      "We Deliver — evidence-based iteration & consistent quality",
+      "We Listen — enhancing founder knowledge via client development & interviews",
+      "We Advise — keeping costs down while shaping superior customer experiences",
+      "We Create — combining the right cocktail of people & skills into real tools",
+      "We Deliver — evidence-based iteration yielding consistent world-class quality",
     ],
     offerings: [
       {
-        title: "01 / We Listen",
+        title: "We Listen",
         description:
-          "We respect that you know your market best—enhancing your domain insight through structured client development and user discovery.",
+          "You know best when it comes to your product, your market, and potential customers. That's why we listen to you without imposing our ideas first—taking your knowledge and adding our expertise through client development and customer interviews.",
       },
       {
-        title: "02 / We Advise",
+        title: "We Advise",
         description:
-          "Combine our two decades of engineering lessons with your vision to avoid costly architectural detours and sharpen UX.",
+          "By combining our experience with yours, we not only keep costs down but create superior customer experiences. From here, we can craft a clear plan or fully-fledged product.",
       },
       {
-        title: "03 / We Create",
+        title: "We Create",
         description:
-          "Assemble the right blend of architects, product designers, and engineers to turn validated plans into working software.",
+          "At the heart of everything, we're creators passionate about building tools and products that improve people's lives. Whatever the challenge, we mix the perfect cocktail of people and skills to make it a reality.",
       },
       {
-        title: "04 / We Deliver",
+        title: "We Deliver",
         description:
-          "Execute an evidence-based delivery process that measures what works and ships consistent, launch-ready quality.",
+          "Your customers want and deserve the best. We work on an evidence-based process—learning from what works and what doesn't—to deliver world-class solutions of consistent quality across processes and outputs.",
       },
     ],
-    techStack: ["MVP Roadmaps", "Architecture Audits", "TCO Modeling", "AI Idea Validator"],
-    engagementNote: "Advisory workshops, technical due diligence & MVP pods",
+    stackTitle: "CONSULTING FOCUS",
+    techStack: [
+      "Client Development",
+      "Customer Interviews",
+      "Cost Control",
+      "Product Engineering",
+      "Evidence-Based Delivery",
+    ],
+    engagementNote: "Startup MVP consulting, scoping & dedicated build pods",
+  },
+  {
+    slug: "web-hosting-support",
+    num: "06",
+    title: "Web Hosting Support",
+    shortTitle: "Hosting Support",
+    badge: "POWERED BY SUPPORTPRO.COM • 24/7 OPS",
+    tagline:
+      "Transparent white-label technical support & server operations for small and large hosting companies.",
+    summary:
+      "World-class web hosting technical support under SupportPRO.com—handling your hosting clients transparently as your own team at competitive rates.",
+    description:
+      "Under www.SupportPRO.com, Armia Systems delivers transparent technical support designed primarily for small and large web hosting companies. Rather than draining internal time on customer tickets and server issues, SupportPRO cares for your clients so your customers never believe another company is involved—improving retention and letting your team focus on revenue growth.",
+    image: "/images/services/web-hosting-support.png",
+    highlightsTitle: "MAIN SERVICES OFFERED BY SUPPORTPRO",
+    highlights: [
+      "Dedicated Staff",
+      "Live Chat Support",
+      "Server Administration",
+      "Ticket Support",
+      "Server Monitoring/Reboot",
+      "Programming Service",
+      "Data Center Support",
+      "Server Security Administration",
+      "Server Migration/Backup Restoration",
+      "Hourly Administration Jobs",
+    ],
+    offerings: [
+      {
+        title: "Complete White-Label Transparency",
+        description:
+          "Once you sign up for a technical support plan, trained and experienced engineers serve your customers seamlessly so end clients have no reason to believe another company handles support.",
+      },
+      {
+        title: "Customer Retention Focus",
+        description:
+          "Acquiring new hosting clients is far harder than retaining existing ones. High-quality technical support keeps existing accounts satisfied and stops churn before it impacts revenue.",
+      },
+      {
+        title: "Dedicated Staff, Live Chat & Tickets",
+        description:
+          "Free your staff to focus on business development while dedicated engineers resolve live chat inquiries and support ticket queues promptly under competitive pricing plans.",
+      },
+      {
+        title: "Server Admin, Security & Data Centers",
+        description:
+          "Full infrastructure operations spanning Server Administration, Server Monitoring/Reboot, Security Administration, Migrations/Backup Restoration, Programming Service, Data Center Support, and Hourly Administration Jobs.",
+      },
+    ],
+    stackTitle: "SUPPORTPRO DIVISION",
+    techStack: [
+      "www.SupportPRO.com",
+      "Dedicated Staff",
+      "Live Chat & Tickets",
+      "Server Security",
+      "Data Center Support",
+      "Hourly Admin",
+    ],
+    engagementNote: "Transparent monthly support plans or hourly administration",
+  },
+  {
+    slug: "ecommerce-design",
+    num: "07",
+    title: "Website Design and E-commerce",
+    shortTitle: "Ecommerce Design",
+    badge: "SHOPPING CART SOFTWARE • CUSTOM STOREFRONTS",
+    tagline:
+      "Affordable e-commerce websites & marketplaces with unlimited products, secure checkout & custom cart design.",
+    summary:
+      "Custom storefronts and marketplaces built from scratch or adapted using iScripts Multicart, iScripts VistaCart, Magento, WooCommerce, Shopify, and OpenCart.",
+    description:
+      "Whether launching a new online store or building a full marketplace, we deliver professional e-commerce design with unlimited products, categories, secure checkout, and support for selling products, subscriptions, or services. We customize leading open-source and commercial platforms alongside our own shopping cart products on www.iScripts.com.",
+    image: "/images/services/ecommerce-design.png",
+    highlightsTitle: "CUSTOM SHOPPING CART SOLUTIONS & PROGRAMS",
+    highlights: [
+      "Facebook Store Applications",
+      "Mobile Commerce Applications",
+      "Multi-Channel E-commerce Websites",
+      "Multi-Vendor Marketplaces",
+      "On-Demand Service Marketplaces",
+      "Local Commerce Applications",
+      "POS Integrations with E-commerce",
+      "Inventory Management Across Different Online and Offline Storefronts",
+      "Online Store Builder Applications",
+      "Distributed E-commerce Platforms with Different Storefronts, Channels, and Suppliers",
+    ],
+    offerings: [
+      {
+        title: "Shopping Cart Software",
+        description:
+          "We select and customize the right engine for every project—including iScripts Multicart, Magento Enterprise, Magento Community Edition, WooCommerce, Shopify Websites and Apps, iScripts VistaCart, and OpenCart.",
+      },
+      {
+        title: "Custom Shopping Cart Solutions",
+        description:
+          "In addition to bespoke web design and custom themes, we build custom commerce applications from scratch or tailor off-the-shelf open-source carts with exact business-specific workflows.",
+      },
+      {
+        title: "iScripts Commerce Products",
+        description:
+          "Adapt turnkey products from www.iScripts.com—spanning multi-vendor shopping carts, drop ship carts, distributed e-commerce platforms, barter website software, and recurring billing applications.",
+        href: "/products/marketplaces",
+        ctaLabel: "Explore iScripts Storefronts",
+      },
+      {
+        title: "Multi-Channel, POS & Inventory Sync",
+        description:
+          "Connect brick-and-mortar POS systems with unified inventory tracking across online and offline storefronts, regional/local commerce apps, mobile commerce, and multi-supplier networks.",
+      },
+    ],
+    stackTitle: "SHOPPING CART PLATFORMS",
+    techStack: [
+      "iScripts Multicart",
+      "Magento Enterprise",
+      "Magento Community Edition",
+      "WooCommerce",
+      "Shopify Websites and Apps",
+      "iScripts VistaCart",
+      "OpenCart",
+    ],
+    engagementNote: "Custom web design, themes & open-source cart modifications",
   },
   {
     slug: "iot-platform",
     num: "08",
-    title: "IoT & Connected Device Platforms",
+    title: "IoT Platform",
     shortTitle: "IoT Platform",
-    badge: "SMART HOME • SMART OFFICE • AI VISION",
-    tagline: "Interconnected hardware ecosystems, telemetry clouds, and vision-enabled IoT.",
+    badge: "SMART HOMES • SMART OFFICE • AI & VISION",
+    tagline:
+      "Inter-connected device ecosystems bridging Smart Homes, Smart Office, Artificial Intelligence & Vision.",
     summary:
-      "End-to-end IoT software platforms for Smart Homes, Smart Offices, and industrial sensor networks paired with AI and computer vision.",
+      "IoT implementation expertise and partner co-development for Smart Homes, Smart Office, and commercial industry applications.",
     description:
-      "We help fast-moving hardware and industrial innovators build the cloud intelligence, device communication protocols, and mobile control apps behind Smart Home, Smart Office, and commercial IoT ecosystems—bridging real-time sensor inputs with AI and vision analytics.",
+      "The Internet of Things is moving the current wave of hardware and software innovation. We deliver technology for Smart Homes, Smart Office, and diverse industry applications—partnering with fast-moving companies channeling their growth into connected devices that communicate and feed vital inputs into computer-aided systems and Artificial Intelligence & Vision workflows.",
     image: "/images/services/iot-platform.png",
+    highlightsTitle: "IOT EXPERTISE & INDUSTRY VISION",
     highlights: [
-      "Smart Home, Smart Office & commercial IoT architectures",
-      "Real-time device-to-cloud telemetry & fleet control",
-      "AI & Computer Vision integration on edge and cloud",
-      "Companion iOS/Android control apps & admin consoles",
+      "Smart Homes connected device platforms",
+      "Smart Office automation & industry applications",
+      "Co-development partnerships with fast-moving IoT companies",
+      "Inter-connected devices feeding inputs to computer-aided systems & AI/Vision",
     ],
     offerings: [
       {
-        title: "Smart Home & Office Ecosystems",
+        title: "Smart Homes & Smart Office",
         description:
-          "Unified device provisioning, automation rules, and intuitive mobile dashboards for residential and commercial spaces.",
+          "We build IoT technology designed for Smart Homes, Smart Office environments, and commercial applications across industries investing in connected devices.",
       },
       {
-        title: "Device Telemetry & Cloud Ingestion",
+        title: "Fast-Moving IoT Partnerships",
         description:
-          "Reliable MQTT/WebSocket ingestion pipelines processing continuous sensor streams at scale.",
+          "We partner directly with fast-moving companies channeling their growth in IoT, bringing deep implementation expertise in shipping connected products and services.",
       },
       {
-        title: "AI & Computer Vision Intelligence",
+        title: "Inter-Connected Device Systems",
         description:
-          "Pair connected cameras and sensors with machine learning models to automate anomaly detection and real-world decisions.",
+          "Inter-connected devices capable of communicating with each other and supplying vital real-time inputs to computer-aided systems solve critical real-world operational challenges.",
       },
       {
-        title: "Partner Co-Engineering",
+        title: "Artificial Intelligence & Vision",
         description:
-          "Collaborate directly with firmware and hardware teams on APIs, OTA updates, and user portals.",
+          "As advances in Artificial Intelligence and Vision resolve key technical hurdles, we help a new wave of developers and innovators turn interconnected hardware and machines into the next big product.",
       },
     ],
-    techStack: ["MQTT", "AWS IoT", "Computer Vision", "Edge AI", "WebSockets", "Mobile Apps"],
-    engagementNote: "Custom IoT cloud platform & companion mobile apps",
-  },
-  {
-    slug: "web-hosting-support",
-    num: "09",
-    title: "Web Hosting & 24/7 Infrastructure Support",
-    shortTitle: "Hosting Support",
-    badge: "POWERED BY SUPPORTPRO • 24/7 OPS",
-    tagline: "Transparent white-label technical support, server admin, and data center ops.",
-    summary:
-      "World-class 24/7 server administration, live chat, ticket support, security hardening, and migrations delivered transparently under SupportPRO.",
-    description:
-      "Delivered through Armia's specialized SupportPRO division, we take care of your hosting customers as seamlessly as your own in-house team. Free your internal leaders to focus on growth and customer acquisition while our trained engineers deliver 24/7 ticket/chat support, server monitoring, security hardening, and data center operations.",
-    image: "/images/services/web-hosting-support.png",
-    highlights: [
-      "100% transparent white-label live chat & ticket support",
-      "24/7 server monitoring, reboot & incident remediation",
-      "Server security administration, patching & hardening",
-      "Zero-downtime server migrations, backups & data center ops",
+    stackTitle: "IOT FOCUS AREAS",
+    techStack: [
+      "Smart Homes",
+      "Smart Office",
+      "Industry IoT",
+      "Inter-Connected Devices",
+      "Artificial Intelligence",
+      "Computer Vision",
     ],
-    offerings: [
-      {
-        title: "Dedicated Staff, Live Chat & Ticket Support",
-        description:
-          "Trained technical support engineers resolving L1–L3 hosting tickets and live chats transparently under your brand.",
-      },
-      {
-        title: "Server Administration & Monitoring",
-        description:
-          "Proactive 24/7 server health monitoring, automated reboots, performance tuning, and OS maintenance.",
-      },
-      {
-        title: "Server Security & Hardening",
-        description:
-          "Firewall governance, vulnerability patching, malware mitigation, and proactive intrusion defense.",
-      },
-      {
-        title: "Data Center Support & Migrations",
-        description:
-          "Hands-on programming support, zero-downtime server migrations, and verified backup recovery drills.",
-      },
-    ],
-    techStack: ["SupportPRO", "cPanel / WHM", "Linux / Cloud", "24/7 NOC", "Security Ops"],
-    engagementNote: "Dedicated support plans or per-server SLA coverage",
+    engagementNote: "IoT product & service implementation partnerships",
   },
 ];

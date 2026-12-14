@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Brain,
   Code2,
   Compass,
@@ -24,7 +23,6 @@ import { GridLines } from "@/components/ui/GridLines";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { TechStackIcon } from "@/components/technology/TechStackIcon";
 import {
-  PROPRIETARY_ACCELERATORS,
   TECH_CATEGORIES,
   TECH_PRINCIPLES,
   TECHNOLOGY_HERO,
@@ -268,64 +266,9 @@ export function TechnologyPageView() {
       </section>
 
       {/* ═════════════════════════════════════════════════════════════════════
-          3. PROPRIETARY ACCELERATORS (iScripts & Icarus)
+          3. PROPRIETARY ACCELERATORS (iScripts & Icarus) — Hidden per request
       ══════════════════════════════════════════════════════════════════════ */}
-      <section
-        id="technology-accelerators"
-        data-theme="section"
-        className="relative z-10 w-full py-12 sm:py-16 border-b border-white/[0.08]"
-      >
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-0">
-          <div className="w-full md:w-[78.0%] md:ml-[10.8%]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 sm:mb-10">
-              <div className="lg:col-span-7">
-                <SectionEyebrow number="02" label="PROPRIETARY ACCELERATORS" className="!mb-3.5" />
-                <h2 className="font-sans text-[clamp(1.85rem,3.4vw,3.2rem)] font-light tracking-[-0.03em] leading-[1.05] text-white">
-                  Launch faster with{" "}
-                  <span className="text-brand-accent font-normal">Armia frameworks.</span>
-                </h2>
-              </div>
-              <p
-                className="lg:col-span-5 lg:border-l lg:pl-7 pb-1 font-sans text-base text-[#5a5a5a] dark:text-[#a2a2a1] leading-[1.7]"
-                style={{ borderColor: "var(--border)" }}
-              >
-                Beyond open-source stacks, our in-house product engines eliminate repetitive setup so teams move directly to custom features.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {PROPRIETARY_ACCELERATORS.map((item) => (
-                <div
-                  key={item.name}
-                  className="rounded-2xl sm:rounded-3xl border border-white/[0.09] bg-[#0d0d0d] p-6 sm:p-8 flex flex-col justify-between gap-6"
-                >
-                  <div>
-                    <span className="inline-block font-mono text-xs tracking-[0.14em] uppercase text-brand-accent font-semibold mb-3">
-                      {item.badge}
-                    </span>
-                    <h3 className="font-sans text-2xl font-normal text-white tracking-tight mb-3">
-                      {item.name}
-                    </h3>
-                    <p className="font-sans text-base text-[#5a5a5a] dark:text-[#a2a2a1] leading-[1.7]">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/[0.08]">
-                    <Link
-                      href={item.href}
-                      className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.1em] text-brand-accent hover:opacity-80 transition-opacity group"
-                    >
-                      <span>{item.cta}</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* <section id="technology-accelerators" ...> */}
 
       {/* ═════════════════════════════════════════════════════════════════════
           4. ARCHITECTURE PRINCIPLES & CTA STRIP
