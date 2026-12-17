@@ -6,9 +6,9 @@ import { ScrollProgressProvider } from "@/components/parallax/ScrollProgressProv
 import { SmoothScrollProvider } from "@/components/parallax/SmoothScrollProvider";
 
 export const metadata: Metadata = {
-  title: "Careers at Armia | Software Jobs in Infopark Kochi & Chicago",
+  title: "Careers at Armia | Software Jobs in Infopark Kochi & Illinois",
   description:
-    "Explore current software engineering, AI/ML, React Native, QA automation, Linux server administration, and business growth openings at Armia Systems in Infopark Kochi.",
+    "Explore current software engineering, AI/ML, React Native, QA automation, Linux server administration, digital marketing, and business growth openings at Armia Systems in Infopark Kochi and Deerfield, Illinois.",
   keywords: [
     "Armia Systems Careers",
     "Infopark Kochi Software Jobs",

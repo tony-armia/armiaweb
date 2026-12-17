@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   MapPin,
   Briefcase,
+  Calendar,
+  Clock,
   ChevronDown,
   Users,
   BookOpen,
@@ -20,6 +22,12 @@ import {
   X,
   Mail,
   Search,
+  Heart,
+  Shield,
+  GraduationCap,
+  TrendingUp,
+  Award,
+  FileText,
 } from "lucide-react";
 import { GridLines } from "@/components/ui/GridLines";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -28,12 +36,14 @@ import { EASE_CUSTOM, VIEWPORT_ONCE } from "@/lib/motion";
 import {
   CAREERS_HERO,
   CAREERS_CTA,
+  EMPLOYEE_BENEFITS,
   JOB_DEPARTMENTS,
   JOB_OPENINGS,
   LIFE_AT_ARMIA,
   type JobDepartment,
   type JobOpening,
   type CulturePillar,
+  type EmployeeBenefit,
 } from "@/data/careers";
 
 const PILLAR_ICONS: Record<CulturePillar["iconKey"], React.ElementType> = {
@@ -44,21 +54,43 @@ const PILLAR_ICONS: Record<CulturePillar["iconKey"], React.ElementType> = {
   celebrate: PartyPopper,
 };
 
+const BENEFIT_ICONS: Record<EmployeeBenefit["iconKey"], React.ElementType> = {
+  calendar: Calendar,
+  heart: Heart,
+  shield: Shield,
+  graduation: GraduationCap,
+  trending: TrendingUp,
+  award: Award,
+  users: Users,
+  file: FileText,
+  medshield: Shield,
+};
+
 const GENERAL_ROLE_TITLE = "General Application / Open Talent Pool";
 
 export function CareersPageView() {
-  const [selectedDepartment, setSelectedDepartment] = useState<JobDepartment>("All");
+  const [selectedDepartment, setSelectedDepartment] =
+    useState<JobDepartment>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedJobId, setExpandedJobId] = useState<string | null>(
     JOB_OPENINGS[0]?.id ?? null
   );
+  const [showBenefits, setShowBenefits] = useState(false);
   const [applyRole, setApplyRole] = useState<string | null>(null);
   const { stop, start } = useSmoothScroll();
   const [applicant, setApplicant] = useState({
-    name: "",
+    jobTitle: "",
+    firstName: "",
+    lastName: "",
     email: "",
+    altEmail: "",
     phone: "",
     experience: "",
+    qualification: "",
+    skills: "",
+    certifications: "",
+    domain: "",
+    currentSalary: "",
     portfolio: "",
     note: "",
   });
@@ -72,9 +104,12 @@ export function CareersPageView() {
     const haystack = [
       job.title,
       job.department,
+      job.region,
       job.location,
       job.experience,
       job.qualification,
+      job.employmentType,
+      job.postedDate,
       job.summary,
       ...job.skills,
       ...job.responsibilities,
@@ -92,8 +127,38 @@ export function CareersPageView() {
 
   const getDeptCount = (dept: JobDepartment) =>
     JOB_OPENINGS.filter(
-      (j) => (dept === "All" || j.department === dept) && matchesSearch(j)
+      (j) =>
+        (dept === "All" || j.department === dept) &&
+        matchesSearch(j)
     ).length;
+
+  const syncExpandedForFilters = (
+    dept: JobDepartment,
+    qRaw: string
+  ) => {
+    const q = qRaw.trim().toLowerCase();
+    const firstMatch = JOB_OPENINGS.find((job) => {
+      if (dept !== "All" && job.department !== dept) return false;
+      if (!q) return true;
+      return [
+        job.title,
+        job.department,
+        job.region,
+        job.location,
+        job.experience,
+        job.qualification,
+        job.employmentType,
+        job.postedDate,
+        job.summary,
+        ...job.skills,
+        ...job.responsibilities,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+    setExpandedJobId(firstMatch?.id ?? null);
+  };
 
   useEffect(() => {
     if (!applyRole) return;
@@ -116,12 +181,16 @@ export function CareersPageView() {
 
   const openApplyModal = (roleTitle: string) => {
     setIsSubmitted(false);
+    setApplicant((prev) => ({
+      ...prev,
+      jobTitle: roleTitle === GENERAL_ROLE_TITLE ? "" : roleTitle,
+    }));
     setApplyRole(roleTitle);
   };
 
   const handleApplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!applicant.name.trim() || !applicant.email.trim()) return;
+    if (!applicant.firstName.trim() || !applicant.email.trim()) return;
     setIsSubmitted(true);
   };
 
@@ -129,10 +198,18 @@ export function CareersPageView() {
     setApplyRole(null);
     setIsSubmitted(false);
     setApplicant({
-      name: "",
+      jobTitle: "",
+      firstName: "",
+      lastName: "",
       email: "",
+      altEmail: "",
       phone: "",
       experience: "",
+      qualification: "",
+      skills: "",
+      certifications: "",
+      domain: "",
+      currentSalary: "",
       portfolio: "",
       note: "",
     });
@@ -274,6 +351,35 @@ export function CareersPageView() {
                 </p>
               </div>
             </motion.div>
+
+            {/* Compact 3-Column Careers Highlight Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: EASE_CUSTOM }}
+              className="live-border-card mt-5 sm:mt-6 rounded-2xl bg-[#0d0d0d] overflow-hidden"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+                {CAREERS_HERO.stats.map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className="px-5 py-4 sm:px-6 sm:py-4 flex items-center justify-between gap-4"
+                  >
+                    <div>
+                      <div className="font-sans text-lg sm:text-xl font-medium tracking-tight text-brand-accent leading-none">
+                        {stat.value}
+                      </div>
+                      <div className="font-mono text-xs tracking-[0.12em] uppercase text-[#5a5a5a] dark:text-[#a2a2a1] mt-2">
+                        {stat.label}
+                      </div>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-white/25 tracking-widest shrink-0">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -288,21 +394,23 @@ export function CareersPageView() {
       >
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-0">
           <div className="w-full md:w-[78.0%] md:ml-[10.8%]">
-            {/* Section Header + Search & Department Filter Bar */}
+            {/* Section Header + Search & Department/Location Filter Bar */}
             <div className="space-y-6 mb-8 sm:mb-10">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div>
                   <SectionEyebrow number="02" label="CURRENT OPENINGS" className="!mb-3" />
                   <h2 className="font-sans text-[clamp(1.85rem,3.4vw,3.1rem)] font-light tracking-[-0.03em] leading-[1.06] text-white">
-                    Open positions at{" "}
-                    <span className="text-brand-accent font-normal">Infopark Kochi.</span>
+                    Open positions in{" "}
+                    <span className="text-brand-accent font-normal">
+                      India &amp; USA.
+                    </span>
                   </h2>
                 </div>
 
                 {/* Live Job Search Input */}
                 <div className="w-full lg:w-[380px] xl:w-[420px]">
                   <label htmlFor="careers-job-search" className="sr-only">
-                    Search open positions by title, skill, or keyword
+                    Search open positions by title, skill, location, or keyword
                   </label>
                   <div className="relative flex items-center">
                     <Search
@@ -316,30 +424,12 @@ export function CareersPageView() {
                       onChange={(e) => {
                         const val = e.target.value;
                         setSearchQuery(val);
-                        const q = val.trim().toLowerCase();
-                        const firstMatch = JOB_OPENINGS.find((job) => {
-                          const deptOk =
-                            selectedDepartment === "All" ||
-                            job.department === selectedDepartment;
-                          if (!deptOk) return false;
-                          if (!q) return true;
-                          return [
-                            job.title,
-                            job.department,
-                            job.location,
-                            job.experience,
-                            job.qualification,
-                            job.summary,
-                            ...job.skills,
-                            ...job.responsibilities,
-                          ]
-                            .join(" ")
-                            .toLowerCase()
-                            .includes(q);
-                        });
-                        setExpandedJobId(firstMatch?.id ?? null);
+                        syncExpandedForFilters(
+                          selectedDepartment,
+                          val
+                        );
                       }}
-                      placeholder="Search role, skill, or stack..."
+                      placeholder="Search role, skill, location, or stack..."
                       className="w-full h-[46px] pl-11 pr-10 rounded-full bg-[#0d0d0d] border border-white/[0.12] focus:border-brand-accent font-sans text-sm text-[#111111] dark:text-white placeholder:text-[#5a5a5a] dark:placeholder:text-white/35 focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
                     />
                     {searchQuery && (
@@ -347,13 +437,10 @@ export function CareersPageView() {
                         type="button"
                         onClick={() => {
                           setSearchQuery("");
-                          const firstMatch =
-                            selectedDepartment === "All"
-                              ? JOB_OPENINGS[0]
-                              : JOB_OPENINGS.find(
-                                  (j) => j.department === selectedDepartment
-                                );
-                          setExpandedJobId(firstMatch?.id ?? null);
+                          syncExpandedForFilters(
+                            selectedDepartment,
+                            ""
+                          );
                         }}
                         aria-label="Clear job search"
                         className="absolute right-3 w-7 h-7 rounded-full flex items-center justify-center text-[#5a5a5a] dark:text-white/60 hover:text-brand-accent transition-colors cursor-pointer"
@@ -365,6 +452,7 @@ export function CareersPageView() {
                 </div>
               </div>
 
+              {/* Department Filter Tabs */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div
                   role="tablist"
@@ -382,12 +470,10 @@ export function CareersPageView() {
                         aria-selected={active}
                         onClick={() => {
                           setSelectedDepartment(dept);
-                          const firstMatch = JOB_OPENINGS.find(
-                            (j) =>
-                              (dept === "All" || j.department === dept) &&
-                              matchesSearch(j)
+                          syncExpandedForFilters(
+                            dept,
+                            searchQuery
                           );
-                          setExpandedJobId(firstMatch?.id ?? null);
                         }}
                         className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono text-xs tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer border ${
                           active
@@ -429,10 +515,11 @@ export function CareersPageView() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_ONCE}
                     transition={{ duration: 0.4, delay: idx * 0.04, ease: EASE_CUSTOM }}
-                    className={`rounded-2xl border bg-[#0d0d0d] transition-colors duration-300 overflow-hidden ${isExpanded
+                    className={`rounded-2xl border bg-[#0d0d0d] transition-colors duration-300 overflow-hidden ${
+                      isExpanded
                         ? "border-brand-accent/45"
                         : "border-white/[0.09] hover:border-white/20"
-                      }`}
+                    }`}
                   >
                     {/* Card Header / Toggle Row */}
                     <div className="p-5 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -448,6 +535,10 @@ export function CareersPageView() {
                           <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/60">
                             <Briefcase className="w-3.5 h-3.5 text-brand-accent" />
                             {job.experience}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/55">
+                            <Calendar className="w-3.5 h-3.5 text-brand-accent" />
+                            Posted {job.postedDate}
                           </span>
                         </div>
 
@@ -471,8 +562,9 @@ export function CareersPageView() {
                         >
                           <span>{isExpanded ? "HIDE DETAILS" : "ROLE DETAILS"}</span>
                           <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? "rotate-180 text-brand-accent" : ""
-                              }`}
+                            className={`w-4 h-4 transition-transform duration-300 ${
+                              isExpanded ? "rotate-180 text-brand-accent" : ""
+                            }`}
                           />
                         </button>
 
@@ -501,7 +593,7 @@ export function CareersPageView() {
                             {/* Key Responsibilities */}
                             <div className="lg:col-span-7 space-y-3">
                               <div className="font-mono text-xs tracking-[0.14em] uppercase text-brand-accent font-semibold">
-                                KEY RESPONSIBILITIES
+                                RESPONSIBILITIES &amp; ROLE SCOPE
                               </div>
                               <ul className="space-y-2.5">
                                 {job.responsibilities.map((item) => (
@@ -522,7 +614,7 @@ export function CareersPageView() {
                             <div className="lg:col-span-5 space-y-5">
                               <div>
                                 <div className="font-mono text-xs tracking-[0.14em] uppercase text-brand-accent font-semibold mb-3">
-                                  PREFERRED SKILLS
+                                  SKILL SET &amp; PREFERRED EXPERIENCE
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                   {job.skills.map((skill) => (
@@ -536,7 +628,7 @@ export function CareersPageView() {
                                 </div>
                               </div>
 
-                              <div className="pt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                              <div className="pt-4 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                                 <div>
                                   <div className="font-mono text-[11px] uppercase tracking-wider text-[#5a5a5a] dark:text-[#a2a2a1]">
                                     QUALIFICATION
@@ -547,10 +639,27 @@ export function CareersPageView() {
                                 </div>
                                 <div>
                                   <div className="font-mono text-[11px] uppercase tracking-wider text-[#5a5a5a] dark:text-[#a2a2a1]">
-                                    COMPENSATION
+                                    SALARY / COMPENSATION
                                   </div>
                                   <div className="font-sans text-white font-medium mt-0.5">
                                     {job.compensation}
+                                  </div>
+                                </div>
+                                <div>
+                                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#5a5a5a] dark:text-[#a2a2a1]">
+                                    EMPLOYMENT TYPE
+                                  </div>
+                                  <div className="font-sans text-white font-medium mt-0.5 inline-flex items-center gap-1.5">
+                                    <Clock className="w-3.5 h-3.5 text-brand-accent" />
+                                    <span>{job.employmentType}</span>
+                                  </div>
+                                </div>
+                                <div>
+                                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#5a5a5a] dark:text-[#a2a2a1]">
+                                    JOB POSTED DATE
+                                  </div>
+                                  <div className="font-sans text-white font-medium mt-0.5">
+                                    {job.postedDate}
                                   </div>
                                 </div>
                               </div>
@@ -569,11 +678,11 @@ export function CareersPageView() {
                     NO MATCHING OPENINGS
                   </div>
                   <h3 className="font-sans text-xl sm:text-2xl font-light text-white">
-                    No positions matched &ldquo;{searchQuery.trim()}&rdquo;
+                    No positions matched
+                    {searchQuery.trim() ? ` “${searchQuery.trim()}”` : ""}
                     {selectedDepartment !== "All"
                       ? ` in ${selectedDepartment}`
-                      : ""}
-                    .
+                      : ""}.
                   </h3>
                   <p className="font-sans text-sm sm:text-base text-[#5a5a5a] dark:text-[#a2a2a1] max-w-lg mx-auto leading-relaxed">
                     Try another keyword or clear your filters—or upload your resume directly so our hiring team can reach out when a matching role opens.
@@ -607,7 +716,7 @@ export function CareersPageView() {
       </section>
 
       {/* ═════════════════════════════════════════════════════════════════════
-          3. LIFE @ ARMIA (BESPOKE PHOTO + 5 CULTURE PILLARS)
+          3. LIFE @ ARMIA (BESPOKE PHOTO + 5 CULTURE FACTORS + OPTIONAL BENEFITS DRAWER)
       ══════════════════════════════════════════════════════════════════════ */}
       <section
         id="careers-life"
@@ -693,6 +802,76 @@ export function CareersPageView() {
                 </div>
               </div>
             </div>
+
+            {/* Compact Collapsible Official India Employee Benefits Drawer */}
+            <div className="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08]">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div className="font-mono text-xs tracking-[0.14em] uppercase text-brand-accent font-semibold">
+                    INDIA BENEFITS PACKAGE &bull; CAREERS_BENEFITS.PHP
+                  </div>
+                  <p className="font-sans text-sm text-[#5a5a5a] dark:text-[#a2a2a1] mt-1">
+                    Comprehensive flexible benefits package covering all 9 statutory &amp; wellness programs.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-expanded={showBenefits}
+                  onClick={() => setShowBenefits((v) => !v)}
+                  className="inline-flex items-center gap-2.5 h-[42px] px-5 rounded-full border border-white/[0.15] hover:border-brand-accent/60 bg-[#0d0d0d] font-mono text-xs tracking-[0.12em] uppercase text-white hover:text-brand-accent transition-colors cursor-pointer"
+                >
+                  <span>
+                    {showBenefits
+                      ? "HIDE EMPLOYEE BENEFITS"
+                      : `VIEW EMPLOYEE BENEFITS (${String(EMPLOYEE_BENEFITS.length).padStart(2, "0")})`}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-brand-accent transition-transform duration-300 ${
+                      showBenefits ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {showBenefits && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: EASE_CUSTOM }}
+                    className="overflow-hidden"
+                  >
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pt-6">
+                      {EMPLOYEE_BENEFITS.map((benefit) => {
+                        const Icon = BENEFIT_ICONS[benefit.iconKey];
+                        return (
+                          <div
+                            key={benefit.id}
+                            className="rounded-2xl border border-white/[0.09] bg-[#0d0d0d] p-5 space-y-2.5"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="w-9 h-9 rounded-lg bg-brand-accent/10 border border-brand-accent/25 flex items-center justify-center text-brand-accent">
+                                <Icon className="w-4 h-4" />
+                              </div>
+                              <span className="font-mono text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-brand-accent font-semibold">
+                                {benefit.highlight}
+                              </span>
+                            </div>
+                            <h3 className="font-sans text-lg font-medium text-white">
+                              {benefit.title}
+                            </h3>
+                            <p className="font-sans text-sm text-[#5a5a5a] dark:text-[#a2a2a1] leading-relaxed">
+                              {benefit.description}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </section>
@@ -746,7 +925,7 @@ export function CareersPageView() {
       </section>
 
       {/* ═════════════════════════════════════════════════════════════════════
-          INLINE APPLICATION / UPLOAD RESUME MODAL
+          INLINE APPLICATION / UPLOAD RESUME MODAL (MATCHES UPLOAD_RESUME.PHP)
       ══════════════════════════════════════════════════════════════════════ */}
       <AnimatePresence>
         {applyRole && (
@@ -754,6 +933,7 @@ export function CareersPageView() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={resetAndClose}
             data-lenis-prevent
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6"
             role="dialog"
@@ -767,13 +947,14 @@ export function CareersPageView() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: EASE_CUSTOM }}
-              className="relative w-full max-w-xl rounded-2xl sm:rounded-3xl bg-[#0e0e0e] border border-white/15 p-6 sm:p-8 text-white shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-2xl rounded-2xl sm:rounded-3xl bg-[#0e0e0e] border border-white/15 p-6 sm:p-8 text-white shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
               style={{ backgroundColor: "#0e0e0e", color: "#ffffff" }}
             >
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-5">
                 <div>
                   <div className="font-mono text-xs uppercase tracking-[0.14em] text-brand-accent font-semibold mb-1">
-                    ARMIA RECRUITING • INFOPARK &amp; CHICAGO
+                    ARMIA RECRUITING &bull; KOCHI &amp; CHICAGO
                   </div>
                   <h3
                     id="apply-modal-title"
@@ -797,22 +978,44 @@ export function CareersPageView() {
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
                     <h4 className="font-sans text-xl font-medium text-white">
-                      Application prepared for {applyRole}
+                      Application prepared for{" "}
+                      {applicant.jobTitle.trim() || applyRole}
                     </h4>
                   </div>
                   <p className="font-sans text-sm sm:text-base text-white/75 leading-relaxed">
-                    Thank you, {applicant.name}. To ensure immediate delivery to our Kochi &amp; Chicago hiring coordinators, attach your resume and send directly to{" "}
+                    Thank you, {applicant.firstName}. Attach your resume (
+                    <span className="font-mono text-white/90">
+                      .doc, .docx, or .pdf
+                    </span>
+                    ) and send directly to{" "}
                     <span className="text-brand-accent font-mono">
                       {CAREERS_CTA.email}
-                    </span>
-                    .
+                    </span>{" "}
+                    for confidential review.
                   </p>
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <a
                       href={`mailto:${CAREERS_CTA.email}?subject=${encodeURIComponent(
-                        `Application: ${applyRole}`
+                        `Application: ${applicant.jobTitle.trim() || applyRole}`
                       )}&body=${encodeURIComponent(
-                        `Name: ${applicant.name}\nEmail: ${applicant.email}\nPhone: ${applicant.phone}\nExperience: ${applicant.experience}\nPortfolio/LinkedIn: ${applicant.portfolio}\nResume File: ${resumeName || "Attached"}\n\nNote:\n${applicant.note}`
+                        [
+                          `Position: ${applicant.jobTitle.trim() || applyRole}`,
+                          `Name: ${applicant.firstName} ${applicant.lastName}`.trim(),
+                          `Email: ${applicant.email}`,
+                          applicant.altEmail ? `Alternate Email: ${applicant.altEmail}` : "",
+                          `Phone: ${applicant.phone}`,
+                          `Experience: ${applicant.experience}`,
+                          `Highest Qualification: ${applicant.qualification}`,
+                          `Skill Set: ${applicant.skills}`,
+                          applicant.certifications ? `Certifications: ${applicant.certifications}` : "",
+                          applicant.domain ? `Domain: ${applicant.domain}` : "",
+                          applicant.currentSalary ? `Current Salary: ${applicant.currentSalary}` : "",
+                          applicant.portfolio ? `LinkedIn/Portfolio: ${applicant.portfolio}` : "",
+                          `Resume File: ${resumeName || "Attached"}`,
+                          applicant.note ? `\nNote:\n${applicant.note}` : "",
+                        ]
+                          .filter(Boolean)
+                          .join("\n")
                       )}`}
                       className="inline-flex items-center gap-2 h-[44px] px-5 rounded-full bg-brand-accent hover:bg-[#ff4500] text-white font-mono text-xs tracking-[0.12em] uppercase font-semibold transition-colors"
                     >
@@ -830,32 +1033,74 @@ export function CareersPageView() {
                 </div>
               ) : (
                 <form onSubmit={handleApplySubmit} className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="apply-job-title"
+                      className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                    >
+                      Job Title *
+                    </label>
+                    <input
+                      id="apply-job-title"
+                      type="text"
+                      required
+                      value={applicant.jobTitle}
+                      onChange={(e) =>
+                        setApplicant({ ...applicant, jobTitle: e.target.value })
+                      }
+                      placeholder="e.g. Software Engineer, Support Engineer"
+                      className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
-                        htmlFor="apply-name"
+                        htmlFor="apply-first-name"
                         className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
                       >
-                        Full Name *
+                        First Name *
                       </label>
                       <input
-                        id="apply-name"
+                        id="apply-first-name"
                         type="text"
                         required
-                        value={applicant.name}
+                        value={applicant.firstName}
                         onChange={(e) =>
-                          setApplicant({ ...applicant, name: e.target.value })
+                          setApplicant({ ...applicant, firstName: e.target.value })
                         }
-                        placeholder="Your full name"
+                        placeholder="First name"
                         className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
                       />
                     </div>
                     <div>
                       <label
+                        htmlFor="apply-last-name"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Last Name *
+                      </label>
+                      <input
+                        id="apply-last-name"
+                        type="text"
+                        required
+                        value={applicant.lastName}
+                        onChange={(e) =>
+                          setApplicant({ ...applicant, lastName: e.target.value })
+                        }
+                        placeholder="Last name"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
                         htmlFor="apply-email"
                         className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
                       >
-                        Email Address *
+                        Email *
                       </label>
                       <input
                         id="apply-email"
@@ -869,6 +1114,24 @@ export function CareersPageView() {
                         className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
                       />
                     </div>
+                    <div>
+                      <label
+                        htmlFor="apply-alt-email"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Alternate Email
+                      </label>
+                      <input
+                        id="apply-alt-email"
+                        type="email"
+                        value={applicant.altEmail}
+                        onChange={(e) =>
+                          setApplicant({ ...applicant, altEmail: e.target.value })
+                        }
+                        placeholder="alternate@domain.com"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -877,11 +1140,12 @@ export function CareersPageView() {
                         htmlFor="apply-phone"
                         className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
                       >
-                        Phone Number
+                        Phone *
                       </label>
                       <input
                         id="apply-phone"
                         type="tel"
+                        required
                         value={applicant.phone}
                         onChange={(e) =>
                           setApplicant({ ...applicant, phone: e.target.value })
@@ -895,16 +1159,124 @@ export function CareersPageView() {
                         htmlFor="apply-exp"
                         className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
                       >
-                        Total Experience
+                        Experience *
                       </label>
                       <input
                         id="apply-exp"
                         type="text"
+                        required
                         value={applicant.experience}
                         onChange={(e) =>
                           setApplicant({ ...applicant, experience: e.target.value })
                         }
-                        placeholder="e.g. 3.5 years"
+                        placeholder="e.g. 5 yrs 9 months"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="apply-qual"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Highest Qualification *
+                      </label>
+                      <input
+                        id="apply-qual"
+                        type="text"
+                        required
+                        value={applicant.qualification}
+                        onChange={(e) =>
+                          setApplicant({
+                            ...applicant,
+                            qualification: e.target.value,
+                          })
+                        }
+                        placeholder="e.g. MCA, B.Tech"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="apply-skills"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Skill Set *
+                      </label>
+                      <input
+                        id="apply-skills"
+                        type="text"
+                        required
+                        value={applicant.skills}
+                        onChange={(e) =>
+                          setApplicant({ ...applicant, skills: e.target.value })
+                        }
+                        placeholder="e.g. PHP, React Native, Linux Admin"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label
+                        htmlFor="apply-domain"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Domain
+                      </label>
+                      <input
+                        id="apply-domain"
+                        type="text"
+                        value={applicant.domain}
+                        onChange={(e) =>
+                          setApplicant({ ...applicant, domain: e.target.value })
+                        }
+                        placeholder="e.g. Web Hosting, SaaS"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="apply-certs"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Certifications
+                      </label>
+                      <input
+                        id="apply-certs"
+                        type="text"
+                        value={applicant.certifications}
+                        onChange={(e) =>
+                          setApplicant({
+                            ...applicant,
+                            certifications: e.target.value,
+                          })
+                        }
+                        placeholder="e.g. RHCE, CCNA"
+                        className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="apply-salary"
+                        className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
+                      >
+                        Current Salary
+                      </label>
+                      <input
+                        id="apply-salary"
+                        type="text"
+                        value={applicant.currentSalary}
+                        onChange={(e) =>
+                          setApplicant({
+                            ...applicant,
+                            currentSalary: e.target.value,
+                          })
+                        }
+                        placeholder="Optional"
                         className="w-full rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent"
                       />
                     </div>
@@ -934,14 +1306,14 @@ export function CareersPageView() {
                       htmlFor="apply-resume"
                       className="block font-mono text-xs uppercase tracking-wider text-white/70 mb-1.5"
                     >
-                      Resume / CV (PDF or DOCX)
+                      Upload Resume (doc, docx, or pdf)
                     </label>
                     <label
                       htmlFor="apply-resume"
                       className="flex items-center justify-between gap-3 w-full rounded-xl bg-white/[0.04] border border-dashed border-white/25 hover:border-brand-accent px-4 py-3 text-sm text-white/75 cursor-pointer transition-colors"
                     >
                       <span className="truncate font-sans">
-                        {resumeName || "Choose resume file..."}
+                        {resumeName || "Choose resume file (.doc, .docx, .pdf)..."}
                       </span>
                       <Upload className="w-4 h-4 text-brand-accent shrink-0" />
                     </label>
@@ -965,7 +1337,7 @@ export function CareersPageView() {
                     </label>
                     <textarea
                       id="apply-note"
-                      rows={3}
+                      rows={2}
                       value={applicant.note}
                       onChange={(e) =>
                         setApplicant({ ...applicant, note: e.target.value })

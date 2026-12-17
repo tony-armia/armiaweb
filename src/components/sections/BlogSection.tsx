@@ -26,6 +26,7 @@ export function BlogSection() {
 
   return (
     <section
+      id="insights"
       ref={sectionRef}
       data-theme="section"
       className="relative w-full min-h-[100svh] select-none snap-section flex flex-col justify-between overflow-hidden py-10 md:py-14 transition-colors duration-400"
@@ -48,13 +49,13 @@ export function BlogSection() {
           <SectionEyebrow number="09" label="INSIGHTS" className="!mb-0" />
 
           {/* Right Action Link */}
-          <a
-            href="#blog"
+          <Link
+            href="/insights"
             className="font-mono text-[11px] lg:text-xs xl:text-[13px] text-brand-accent tracking-[0.07em] lg:tracking-[0.09em] uppercase hover:opacity-75 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap group cursor-pointer w-fit"
           >
             <span>VIEW ALL ARTICLES</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </a>
+          </Link>
         </div>
 
         {/* Title + Center Engineering Monospace + Far Right Micro Meta — Unified Baseline Alignment */}

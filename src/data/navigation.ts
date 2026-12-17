@@ -4,7 +4,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: "COMPANY", href: "/company" },
   { label: "SERVICES", href: "/services" },
   { label: "PORTFOLIO", href: "/portfolio" },
-  { label: "INSIGHTS", href: "#insights" },
+  { label: "INSIGHTS", href: "/insights" },
 ];
 
 export const HERO_STRIP_ITEMS: NavItem[] = [

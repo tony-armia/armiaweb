@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { label: "PRODUCTS", href: "/products" },
   { label: "TECHNOLOGY", href: "/technology" },
   { label: "PORTFOLIO", href: "/portfolio" },
+  { label: "INSIGHTS", href: "/insights" },
   { label: "CAREERS", href: "/careers" },
 ] as const;
 
@@ -197,7 +198,7 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   />
                 </div>
-              ) : pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" || pathname === "/careers" || pathname === "/portfolio" ? (
+              ) : pathname === "/products" || pathname === "/services" || pathname === "/company" || pathname === "/technology" || pathname === "/careers" || pathname === "/portfolio" || pathname === "/insights" ? (
                 <Link
                   href="/"
                   className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
@@ -252,6 +253,25 @@ export function Header() {
                     style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
                   >
                     ALL PRODUCTS
+                  </span>
+                </Link>
+              ) : pathname.startsWith("/insights/") ? (
+                <Link
+                  href="/insights"
+                  className={`hidden sm:inline-flex items-center gap-2 px-3 sm:px-3.5 h-[38px] sm:h-[42px] md:h-[44px] rounded-full border text-xs sm:text-base font-mono tracking-wide backdrop-blur-md transition-all duration-300 group ${pillBase}`}
+                  style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                >
+                  <span
+                    className="font-bold transition-transform duration-300 group-hover:-translate-x-0.5"
+                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                  >
+                    ←
+                  </span>
+                  <span
+                    className="text-xs sm:text-sm font-semibold tracking-wider transition-colors"
+                    style={{ color: isDark ? "#ffffff" : "#1a1a1a" }}
+                  >
+                    ALL INSIGHTS
                   </span>
                 </Link>
               ) : (

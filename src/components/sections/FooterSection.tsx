@@ -13,6 +13,7 @@ const FOOTER_LINKS = [
   { label: "Company Overview", href: "/company", externalArrow: true },
   { label: "Technologies", href: "/technology", externalArrow: true },
   { label: "Project Portfolio", href: "/portfolio", externalArrow: true },
+  { label: "Insights & Blog", href: "/insights", externalArrow: true },
   { label: "Careers & Openings", href: "/careers", externalArrow: true },
   { label: "Products & Platforms", href: "/products", externalArrow: true },
   { label: "Core Services", href: "/services", externalArrow: true },

@@ -37,28 +37,38 @@ import {
 
 const DIVISION_LOGOS: Record<
   string,
-  { src: string; alt: string; width: number; height: number; sizeClass: string }
+  {
+    src: string;
+    darkSrc: string;
+    alt: string;
+    width: number;
+    height: number;
+    sizeClass: string;
+  }
 > = {
   "armia-systems": {
     src: "/images/company/armia-logo.png",
+    darkSrc: "/images/company/armia-logo-dark.png",
     alt: "Armia Systems Logo",
-    width: 273,
-    height: 117,
-    sizeClass: "h-8 sm:h-9",
+    width: 497,
+    height: 171,
+    sizeClass: "h-9 sm:h-10",
   },
   iscripts: {
     src: "/images/company/iscripts-logo.png",
+    darkSrc: "/images/company/iscripts-logo-dark.png",
     alt: "iScripts Logo",
-    width: 263,
-    height: 113,
+    width: 473,
+    height: 151,
     sizeClass: "h-8 sm:h-9",
   },
   supportpro: {
     src: "/images/company/supportpro-logo.png",
+    darkSrc: "/images/company/supportpro-logo-dark.png",
     alt: "SupportPRO Logo",
-    width: 233,
-    height: 153,
-    sizeClass: "h-9 sm:h-10",
+    width: 401,
+    height: 221,
+    sizeClass: "h-11 sm:h-12",
   },
 };
 
@@ -253,33 +263,49 @@ export function CompanyPageView() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_ONCE}
                     transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_CUSTOM }}
-                    className="rounded-2xl sm:rounded-3xl border border-white/[0.09] bg-[#0d0d0d] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 hover:border-brand-accent/40 group"
+                    className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/[0.09] hover:border-brand-accent/45 bg-[#0d0d0d] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-6">
+                    {/* Subtle Top Hover Accent Hairline */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-brand-accent/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-brand-accent/[0.07] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    />
+
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-white/[0.08]">
                         {logo && (
-                          <div
-                            className="h-12 sm:h-13 px-3.5 py-2 rounded-xl border border-black/[0.08] shadow-sm inline-flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: "#ffffff" }}
-                          >
+                          <div className="h-12 flex items-center justify-start">
                             <Image
                               src={logo.src}
                               alt={logo.alt}
                               width={logo.width}
                               height={logo.height}
-                              className={`w-auto object-contain ${logo.sizeClass}`}
+                              unoptimized
+                              className={`block dark:hidden w-auto object-contain object-left ${logo.sizeClass}`}
+                            />
+                            <Image
+                              src={logo.darkSrc}
+                              alt={logo.alt}
+                              width={logo.width}
+                              height={logo.height}
+                              unoptimized
+                              className={`hidden dark:block w-auto object-contain object-left ${logo.sizeClass}`}
                             />
                           </div>
                         )}
-                        <span className="font-mono text-sm font-semibold text-brand-accent tracking-wider">
+                        <span className="px-2.5 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/25 font-mono text-xs font-semibold text-brand-accent tracking-wider shrink-0">
                           /{div.num}
                         </span>
                       </div>
 
-                      <h3 className="font-sans text-2xl font-normal text-white tracking-tight mb-1">
+                      <h3 className="font-sans text-2xl font-normal text-white group-hover:text-brand-accent transition-colors duration-300 tracking-tight mb-1.5">
                         {div.name}
                       </h3>
-                      <p className="font-mono text-xs sm:text-sm tracking-wide text-brand-accent mb-4">
+                      <p className="font-mono text-xs sm:text-[13px] tracking-wide text-brand-accent mb-4">
                         {div.role}
                       </p>
                       <p className="font-sans text-base text-[#5a5a5a] dark:text-[#a2a2a1] leading-[1.7] mb-6">
@@ -292,20 +318,24 @@ export function CompanyPageView() {
                             key={bullet}
                             className="font-sans text-sm sm:text-[15px] text-white/80 flex items-start gap-2.5"
                           >
-                            <span className="text-brand-accent font-mono font-semibold">+</span>
+                            <span className="text-brand-accent font-mono font-semibold mt-0.5">+</span>
                             <span>{bullet}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="pt-5 border-t border-white/[0.08]">
+                    <div className="relative z-10 pt-5 border-t border-white/[0.08]">
                       <Link
                         href={div.href}
-                        className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.1em] text-brand-accent hover:opacity-80 transition-opacity group/link"
+                        className="inline-flex items-center justify-between w-full font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-brand-accent font-semibold group/link"
                       >
-                        <span>{div.ctaLabel}</span>
-                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        <span className="group-hover/link:opacity-80 transition-opacity">
+                          {div.ctaLabel}
+                        </span>
+                        <span className="w-7 h-7 rounded-full border border-brand-accent/35 bg-brand-accent/10 group-hover/link:bg-brand-accent group-hover/link:border-brand-accent group-hover/link:text-white flex items-center justify-center transition-all duration-300">
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        </span>
                       </Link>
                     </div>
                   </motion.div>
